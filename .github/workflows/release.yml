@@ -116,7 +116,7 @@ jobs:
           cp app/build/outputs/apk/modern/release/app-modern-release.apk "dist/$APK"
           "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "dist/$APK" | grep -i "SHA-256" | head -1
           (cd dist && sha256sum "$APK" > "$APK.sha256")
-          (cd app/src/main/assets/wow/addons && zip -qr "$GITHUB_WORKSPACE/dist/ForeverGo-addon-$TAG.zip" ForeverGo)
+          (cd app/src/main/assets/wow/addons && zip -qr "$GITHUB_WORKSPACE/dist/ForeverGo-addon-$TAG.zip" ForeverGo ForeverGo_Touch ForeverGo_Controller)
 
       - name: Publish the release
         uses: softprops/action-gh-release@v2
