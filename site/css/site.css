@@ -107,6 +107,28 @@ h3 { font-family: var(--serif); font-weight: 400; color: var(--gold-hi); font-si
 .shotwrap { margin: clamp(28px, 5vw, 56px) 0 0; padding-bottom: 4px; }
 .shotwrap figcaption { text-align: center; color: var(--ash); font-size: .9rem; padding-top: 14px; }
 .device .zoom img { display: block; }
+/* Controller mode: two grips clamp the phone's sides and curve into handles below it. */
+.device { position: relative; }
+/* The phone spans viewBox y 8..308 of 360: the rail covers it exactly, with an 8-unit lip above and below. */
+.grip { position: absolute; top: calc(-8% / 3); height: 120%; aspect-ratio: 140 / 360; z-index: 1; opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 14px 22px rgb(0 0 0 / .55)); }
+.grip-l { right: calc(100% - 10px); transform: translateX(-40%); }
+.grip-r { left: calc(100% - 10px); transform: translateX(40%); }
+.shotwrap.pad .grip { opacity: 1; transform: none; }
+/* Each grip is about a quarter of the phone's width: on screens too narrow for both, the phone gives way. */
+.shotwrap .device { transition: max-width .45s cubic-bezier(.2, .8, .2, 1); }
+.shotwrap.pad .device { max-width: min(1040px, 100vw / 1.55); }
+.g-body { fill: #111a20; stroke: rgb(198 175 141 / .5); stroke-width: 1.5; }
+.g-rail { fill: #05090c; }
+.g-well { fill: #080e12; stroke: rgb(198 175 141 / .2); }
+.g-ring { fill: none; stroke: rgb(198 175 141 / .55); stroke-width: 2; }
+.g-cap, .g-dark, .g-led { fill: #1b262d; stroke: rgb(198 175 141 / .4); stroke-width: 1.2; }
+.grip text { fill: var(--gold-hi); font: 700 12px Manrope, system-ui, sans-serif; text-anchor: middle; }
+.modes { display: flex; width: max-content; margin: 0 auto 18px; border: 1px solid var(--gold); border-radius: 3px; overflow: hidden; }
+.modes button { min-height: 40px; padding: 0 24px; font: inherit; font-weight: 700; color: var(--gold-hi); background: rgb(7 14 20 / .55); border: 0; cursor: pointer; }
+.modes button + button { border-left: 1px solid var(--gold); }
+.modes button:hover { color: var(--bone); background: rgb(198 175 141 / .12); }
+.modes button[aria-pressed="true"] { color: var(--bone); background: linear-gradient(180deg, var(--action-hi), var(--action)); }
+.modes button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: -2px; }
 
 /* Strip, after the WoW Forever free-trial bar */
 .strip { background: linear-gradient(90deg, #0d2a36, #123947 50%, #0d2a36); border-block: 1px solid rgb(198 175 141 / .3); margin-top: clamp(36px, 5vw, 64px); }

@@ -38,3 +38,31 @@
 		if (key === 'ArrowRight') show(at + 1);
 	});
 }
+
+{
+	const shot = document.getElementById('hero-shot');
+	const modes = [...document.querySelectorAll('.modes button')];
+	let touched = false;
+
+	const pick = (button) => {
+		const { src, alt, cap, mode } = button.dataset;
+		modes.forEach((b) => b.setAttribute('aria-pressed', b === button));
+		shot.closest('.shotwrap').classList.toggle('pad', mode === 'pad');
+		shot.href = src;
+		Object.assign(shot.querySelector('img'), { src, alt });
+		document.getElementById('hero-cap').textContent = cap;
+	};
+
+	modes.forEach((button) => button.addEventListener('click', () => { touched = true; pick(button); }));
+
+	// One look at the controller on first load, then back to touch; a click or reduced motion cancels it.
+	const [phone, pad] = modes;
+	if (pad && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const preload = new Image();
+		preload.onload = () => {
+			setTimeout(() => touched || pick(pad), 1200);
+			setTimeout(() => touched || pick(phone), 3800);
+		};
+		preload.src = pad.dataset.src;
+	}
+}
