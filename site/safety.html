@@ -72,6 +72,23 @@
 				<p>VirusTotal scan per release: linked on every release page.</p>
 			</div>
 
+			<h2 class="title">Your Battle.net Login</h2>
+
+			<div class="panel">
+				<p>Your login only ever goes to Blizzard. Nothing in ForeverGo sends your email or password anywhere else, and our one server, the addon proxy, never sees them. You choose how the game signs in under Settings, Account, Sign-in method.</p>
+
+				<h3>Battle.net Sign-in Page</h3>
+				<p>You sign in on Blizzard's own page, shown inside the app. ForeverGo reads only the one-time ticket Blizzard hands back at the end, and turns it into a session for the game, the way the Battle.net app does. Your password isn't saved, and the session never goes into files or logs. This option is still experimental and works for WoW Forever.</p>
+
+				<h3>Saved Login</h3>
+				<p>Your email and password are stored encrypted on your phone, with a key kept in Android's Keystore (hardware-backed where your phone has it). The Windows game client reads its login from a file, so when you press Play the app writes it to <code>login.txt</code> in the game folder, then wipes it once you're in the game, when you leave, or after 10 minutes at most. Forget login, under Battle.net login, deletes the saved copy.</p>
+
+				<h3>Protect Your Account</h3>
+				<p>Turn on the Battle.net Authenticator (Battle.net, <a href="https://account.battle.net/security">Account Settings, Security</a>) before you sign in on any new device or app, this one included. With it on, a password alone can't get into your account.</p>
+
+				<p>Read the code yourself: <a href="https://github.com/racha/ForeverGo/blob/main/app/src/main/java/app/gamenative/wow/LoginVault.kt">LoginVault.kt</a> (the encrypted login), <a href="https://github.com/racha/ForeverGo/blob/main/app/src/main/java/app/gamenative/ui/screen/wow/BattleNetSignIn.kt">BattleNetSignIn.kt</a> (the login file), <a href="https://github.com/racha/ForeverGo/blob/main/app/src/main/java/app/gamenative/ui/screen/wow/auth/BattleNetBrowserLogin.kt">BattleNetBrowserLogin.kt</a> (the sign-in page).</p>
+			</div>
+
 			<h2 class="title">Permissions</h2>
 			<div class="scroll">
 				<table>
