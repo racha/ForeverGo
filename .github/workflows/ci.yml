@@ -35,8 +35,10 @@ jobs:
       - name: Lua specs
         run: bash app/src/test/lua/run_all.sh
 
-      # The secrets plugin needs a local.properties; CI has no keys, so it only names the SDK.
+      # The secrets plugin needs a local.properties; CI has no keys, so it only names the SDK. The browser-login helper
+      # is built only by the release workflow; the tests just copy it, so an empty stand-in is enough here.
       - name: Unit tests
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+          touch app/src/main/assets/wow-session-bridge.exe
           ./gradlew testModernDebugUnitTest --no-daemon
