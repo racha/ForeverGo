@@ -1,12 +1,12 @@
 <div align="center">
 
+<img src=".github/readme/crest.svg" alt="ForeverGo crest" width="160">
+
 # ForeverGo
 
 **World of Warcraft: Forever on Snapdragon Android phones, with a touch UI.**
 
-<img src=".github/readme/home.jpg" alt="The ForeverGo launcher home screen" width="900">
-
-<!-- Screenshots go in .github/readme/<name>.jpg (landscape, 1600 px wide). -->
+<img src=".github/readme/home.jpg" alt="ForeverGo in Silverpine Forest: unit frames, quests, minimap, move stick and spell wheel" width="900">
 
 [Website](https://racha.github.io/ForeverGo) · [Download](https://github.com/racha/ForeverGo/releases/latest) · [License: GPL-3.0](LICENSE)
 
