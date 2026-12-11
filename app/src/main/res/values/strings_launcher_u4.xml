@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_setup">Setup</string>
+    <string name="fw_allowed">Allowed</string>
+    <string name="fw_hold_b_to_leave">Hold B to leave</string>
+    <string name="fw_press">Press</string>
+    <string name="fw_from">From</string>
+    <string name="fw_in_the_game">In the game</string>
+</resources>

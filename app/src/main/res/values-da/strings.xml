@@ -1,0 +1,742 @@
+﻿<resources>
+    <string name="app_name">ForeverGo</string>
+    <string name="cancel">Annullér</string>
+
+    <!-- Library Tabs -->
+
+    <!-- Winlator -->
+    <string name="stability">Stabilitet</string>
+    <string name="compatibility">Kompatibilitet</string>
+    <string name="intermediate">Mellemtrin</string>
+    <string name="performance">Ydelse</string>
+    <string name="denuvo">Denuvo</string>
+    <string name="extreme">Extreme</string>
+    <string name="unity">Unity</string>
+    <string name="unity_mono_bleeding_edge">Unity Mono Bleeding Edge</string>
+
+    <!-- Winlator: Win Components -->
+    <string name="ok">Ok</string>
+    <string name="game_executable_not_found_title">Kan ikke starte</string>
+    <string name="game_executable_not_found">Den eksekverbare fil kunne ikke vælges automatisk. Angiv stien til den eksekverbare fil i containerindstillinger.</string>
+    <string name="tools_wine_processes_running_hint">%1$d kører, tryk/klik på en proces for at lukke den</string>
+    <string name="tools_wine_processes_empty">Ingen kørende EXE-filer fundet.</string>
+    <string name="exit_game">Afslut</string>
+    <string name="keyboard">Tastatur</string>
+    <string name="resume_game">Genoptag spil</string>
+    <string name="quick_menu_title">Hurtig menu</string>
+    <string name="quick_menu_back">Tilbage</string>
+    <string name="display_brightness">Skærmens lysstyrke</string>
+    <string name="screen_effects_color_adjustments">Farvejusteringer</string>
+    <string name="screen_effects_shader_toggles">Shader-effekter</string>
+    <string name="screen_effects_brightness">Lysstyrke</string>
+    <string name="screen_effects_contrast">Kontrast</string>
+    <string name="screen_effects_gamma">Gamma</string>
+    <string name="screen_effects_toon">Tegneserie-kontur</string>
+    <string name="screen_effects_toon_description">Tilføjer mørke konturer for et cel-shadet udseende.</string>
+    <string name="screen_effects_fxaa">FXAA</string>
+    <string name="screen_effects_fxaa_description">Udglatter takkede kanter med en let efterbehandlet anti-aliasing-effekt.</string>
+    <string name="screen_effects_vivid">Vivid</string>
+    <string name="screen_effects_vivid_description">Tilføjer bloom og øget kontrast for et mere slagkraftigt billede.</string>
+    <string name="screen_effects_crt">CRT</string>
+    <string name="screen_effects_crt_description">Tilføjer scanlines og let kromatisk aberration.</string>
+    <string name="screen_effects_ntsc">NTSC</string>
+    <string name="screen_effects_ntsc_description">Tilføjer retro komposit-tv-forvrængning, blødning og scanlines.</string>
+    <string name="screen_effects_reset">Nulstil</string>
+    <string name="performance_hud">Ydelses-HUD</string>
+    <string name="performance_hud_description">Vis eller skjul overlayet i spillet.</string>
+    <string name="performance_hud_fps_limiter">FPS-begrænser</string>
+    <string name="performance_hud_fps_limiter_target">Mål-FPS</string>
+    <string name="performance_hud_fps_limiter_value">%1$d FPS</string>
+    <string name="performance_hud_fps_limiter_lsfg_base">Begrænser basisframeraten. Skærmraten er grænsen gange LSFG-multiplikatoren.</string>
+    <string name="performance_hud_presets">Forudindstillinger</string>
+    <string name="performance_hud_preset_fps_only">1</string>
+    <string name="performance_hud_preset_essential">2</string>
+    <string name="performance_hud_preset_battery">3</string>
+    <string name="performance_hud_preset_full">4</string>
+    <string name="performance_hud_appearance">Udseende</string>
+    <string name="performance_hud_size">Størrelse</string>
+    <string name="performance_hud_size_small">S</string>
+    <string name="performance_hud_size_medium">M</string>
+    <string name="performance_hud_size_large">L</string>
+    <string name="performance_hud_background_opacity">Baggrundsopacitet</string>
+    <string name="performance_hud_color_intensity">Farveintensitet</string>
+    <string name="performance_hud_text_outline">Tekstkontur</string>
+    <string name="performance_hud_percentage_value">%1$d%%</string>
+    <string name="performance_hud_metrics">Viste målinger</string>
+    <string name="performance_hud_frame_rate">Billedhastighed</string>
+    <string name="performance_hud_frame_rate_graph">FPS-graf</string>
+    <string name="performance_hud_cpu_usage">CPU-forbrug</string>
+    <string name="performance_hud_cpu_usage_graph">CPU-graf</string>
+    <string name="performance_hud_gpu_usage">GPU-forbrug</string>
+    <string name="performance_hud_gpu_usage_graph">GPU-graf</string>
+    <string name="performance_hud_ram_usage">RAM-forbrug</string>
+    <string name="performance_hud_battery_level">Batteriniveau</string>
+    <string name="performance_hud_power_draw">Strømforbrug</string>
+    <string name="performance_hud_runtime_left">Resterende tid</string>
+    <string name="performance_hud_battery_temperature">Batteritemperatur</string>
+    <string name="performance_hud_clock_time">Klokkeslæt</string>
+    <string name="performance_hud_cpu_temperature">CPU-temperatur</string>
+    <string name="performance_hud_gpu_temperature">GPU-temperatur</string>
+
+    <!-- Controller Binding Dialog -->
+
+    <!-- Element Editor Dialog -->
+
+    <!-- Physical Controller Config -->
+
+    <!-- Library & Game Management -->
+
+    <!-- Login & Connection -->
+
+    <!-- Profile & Menu -->
+    <string name="close">Luk</string>
+
+    <!-- System menu platform actions -->
+
+    <!-- Container Configuration: General -->
+
+    <!-- Container Configuration: Graphics -->
+
+    <!-- Container Configuration: Emulation -->
+
+    <!-- Container Configuration: Input -->
+    <string name="shooter_mode_on">Aktiver mus</string>
+    <string name="shooter_mode_off">Aktiver sticks</string>
+
+    <!-- Gesture Settings Dialog -->
+
+    <!-- Shooter Mode -->
+
+    <!-- Container Configuration: Rendering -->
+
+    <!-- Container Configuration: Management -->
+
+    <!-- Dialogs -->
+
+    <!-- Driver Manager -->
+
+    <!-- Contents Manager -->
+
+    <!-- Settings: Performance Group -->
+
+    <!-- Settings: Emulation Group -->
+
+    <!-- Settings: Debug Group -->
+
+    <!-- Settings: Info Group -->
+
+    <!-- Settings: Interface Group -->
+
+    <!-- Settings: Downloads Group -->
+
+    <string name="main_installing_glibc">Installerer glibc-komponenter...</string>
+    <string name="main_installing_bionic">Installerer Bionic-komponenter...</string>
+    <string name="main_loading">Indlæser...</string>
+
+    <!-- Best Config Compatibility Messages -->
+
+    <!-- Best Config Toast Messages -->
+
+    <string name="back">Tilbage</string>
+
+    <!-- Options Panel -->
+
+    <!-- Game Options Panel -->
+
+    <!-- System Menu -->
+
+    <!-- Gamepad Actions -->
+
+    <!-- Search -->
+
+    <!-- Custom Games -->
+
+    <!-- Toast -->
+
+    <!-- Settings additions -->
+
+    <!-- Misc additions -->
+
+    <!-- Amazon Games Integration -->
+
+    <!-- Library: source not logged in splash -->
+    <string name="download_failed_title">Download mislykkedes</string>
+    <string name="download_failed_message">En nødvendig fil kunne ikke downloades. Kontrollér din netværksforbindelse, og prøv igen.</string>
+    <string name="install_failed_title">Installation mislykkedes</string>
+    <string name="install_failed_message">Systemfiler kunne ikke installeres. Prøv igen. Hvis problemet fortsætter, prøv et andet netværk eller brug en VPN.</string>
+
+    <!-- Workshop -->
+
+    <!-- Recommendations -->
+    <!-- HLTB (How Long To Beat) -->
+
+    <!-- LSFG-VK frame generation -->
+    <string name="lsfg_multiplier">Billedmultiplikator</string>
+    <string name="lsfg_flow_scale">Flow-skala</string>
+    <string name="lsfg_flow_scale_desc">Lavere er mere stabilt; højere er mere flydende men kan give artefakter.</string>
+    <string name="lsfg_performance_mode">Ydelsestilstand</string>
+    <string name="lsfg_present_mode">Præsentationstilstand</string>
+    <string name="lsfg_present_mode_desc">Mailbox anbefales. FIFO fungerer også, når outputbilledraten (fps-grænse × multiplikator) matcher skærmens opdateringshastighed; under opdateringshastigheden kan FIFO se hakkende ud.</string>
+    <string name="lsfg_backend">Backend</string>
+    <string name="lsfg_backend_desc">Legacy kører lsfg-vk-laget inde i spillet; Native kører billedgenerering i WoW Forever-rendereren</string>
+    <string name="lsfg_backend_legacy">Legacy (lag)</string>
+    <string name="lsfg_backend_native">Native (renderer)</string>
+    <string name="lsfg_performance_mode_desc">Reducerer kvalitet for højere gennemstrømning</string>
+    <!-- Game Launch Tips -->
+
+    <!-- Frontend Sync Settings -->
+    <string name="screen_effects_upscaling">Opskalering</string>
+    <string name="screen_effects_basic_scaling">Grundlæggende skalering</string>
+    <string name="screen_effects_scaling_mode_none">Ingen skalering</string>
+    <string name="screen_effects_scaling_mode_none_desc">Ingen skalering.</string>
+    <string name="screen_effects_scaling_mode_nearest">Nærmeste</string>
+    <string name="screen_effects_scaling_mode_nearest_desc">Skarpe pixels (retro).</string>
+    <string name="screen_effects_scaling_mode_linear">Lineær</string>
+    <string name="screen_effects_scaling_mode_linear_desc">Blød skalering.</string>
+    <string name="screen_effects_scaling_mode_fill">Udfyld</string>
+    <string name="screen_effects_scaling_mode_fill_desc">Fylder skærmen, beskærer kanterne.</string>
+    <string name="screen_effects_scaling_mode_stretch">Stræk</string>
+    <string name="screen_effects_scaling_mode_stretch_desc">Fylder skærmen, ignorerer billedformat.</string>
+    <string name="screen_effects_scaling_mode_fsr">FSR</string>
+    <string name="screen_effects_scaling_mode_fsr_desc">Skarp superopløsnings-opskalering.</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect">FSR Fit</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect_desc">FSR, bevarer billedformat.</string>
+    <string name="screen_effects_scaling_mode_dls">DLS</string>
+    <string name="screen_effects_scaling_mode_dls_desc">Skarphed / klarhed.</string>
+    <string name="screen_effects_scaling_mode_natural">Naturlig</string>
+    <string name="screen_effects_scaling_mode_natural_desc">Varmere farvetone.</string>
+    <string name="screen_effects_fsr_sharpness">FSR-skarphed</string>
+    <string name="screen_effects_fsr_sharpness_value">%1$d/5</string>
+
+    <!-- Shooter Mode Improvements -->
+
+    <!-- Sponsorship (featured slot) -->
+    <!-- Bionic FG (AI) Frame Generation -->
+
+    <!-- Power Control -->
+
+    <!-- ForeverGo -->
+    <string name="fw_1_s_installed">%1$s installeret</string>
+    <string name="fw_1_s_installed_2_s_updates">%1$s installeret · %2$s opdateringer</string>
+    <string name="fw_64_bit_arm_processor">64-bit ARM-processor</string>
+    <string name="fw_a_new_version_of_wow_foreverywhere_is">En ny version af ForeverGo er tilgængelig.</string>
+    <string name="fw_a_select_b_back">"A  Vælg      B  Tilbage"</string>
+    <string name="fw_about">Om</string>
+    <string name="fw_about_project">Uofficielt fællesskabsprojekt, ikke tilknyttet Blizzard Entertainment. Spillet hentes fra Blizzards egne servere og kræver din egen Battle.net-konto. Baseret på jaredgei/wow-forever-android (GPL-3.0).</string>
+    <string name="fw_account">Konto</string>
+    <string name="fw_account_name">Kontonavn</string>
+    <string name="fw_add_addon">Tilføj addon</string>
+    <string name="fw_add_addon_explanation">Indsæt et link til et GitHub-repository, eller vælg .zip-filen til et CurseForge- eller GitHub-addon på denne enhed.</string>
+    <string name="fw_add_an_addon">Tilføj et addon</string>
+    <string name="fw_addon_accept">Acceptér</string>
+    <string name="fw_addon_action_done">%1$s: færdig.</string>
+    <string name="fw_addon_action_failed">%1$s mislykkedes: %2$s</string>
+    <string name="fw_addon_dismiss">Afvis</string>
+    <string name="fw_addon_dismissing">Afviser forslag til %1$s</string>
+    <string name="fw_addon_file_unreadable">kunne ikke åbne filen</string>
+    <string name="fw_addon_for_classic">Lavet til Classic. Det virker måske ikke i Forever.</string>
+    <string name="fw_addon_for_forever">Lavet til WoW Forever</string>
+    <string name="fw_addon_for_version">Lavet til %1$s</string>
+    <string name="fw_addon_installing">Installerer %1$s</string>
+    <string name="fw_addon_installing_link">Installerer fra link</string>
+    <string name="fw_addon_job_downloading">Henter %1$s MB</string>
+    <string name="fw_addon_job_downloading_of">Henter %1$s af %2$s MB</string>
+    <string name="fw_addon_job_failed">Mislykkedes</string>
+    <string name="fw_addon_job_failed_because">Sidste forsøg mislykkedes: %1$s</string>
+    <string name="fw_addon_job_percent">%1$d%%</string>
+    <string name="fw_addon_job_queued">I kø</string>
+    <string name="fw_addon_job_unpacking">Udpakker</string>
+    <string name="fw_addon_jobs_failed">%1$d mislykkedes (%2$s)</string>
+    <string name="fw_addon_jobs_installed">%1$d installeret</string>
+    <string name="fw_addon_jobs_installing">Installerer addons · %1$d af %2$d færdige</string>
+    <string name="fw_addon_jobs_updated">%1$d opdateret</string>
+    <string name="fw_addon_jobs_updating">Opdaterer addons · %1$d af %2$d færdige</string>
+    <string name="fw_addon_linking">Forbinder %1$s</string>
+    <string name="fw_addon_not_linked">Ikke forbundet</string>
+    <string name="fw_addon_downloads">%1$s downloads</string>
+    <string name="fw_addon_not_linked_explanation">Dette addon er ikke forbundet til CurseForge eller GitHub, så det har hverken detaljer eller opdateringer. Find det på CurseForge for at forbinde det.</string>
+    <string name="fw_addon_other">Andet…</string>
+    <string name="fw_addon_pick_project">Vælg det CurseForge-addon, som %1$s hører til.</string>
+    <string name="fw_addon_removing">Fjerner %1$s</string>
+    <string name="fw_addon_sites_unreachable">Kunne ikke nå addon-siderne. Tjek din forbindelse.</string>
+    <string name="fw_addon_suggestion">Forbind til %1$s af %2$s (CurseForge)?</string>
+    <string name="fw_addon_updating">Opdaterer %1$s</string>
+    <string name="fw_addon_version_unknown">Ingen spilversion angivet. Det virker måske ikke i %1$s.</string>
+    <string name="fw_addon_version_unknown_forever">Ingen spilversion angivet. Det virker måske ikke i Forever.</string>
+    <string name="fw_addons">Addons</string>
+    <string name="fw_addons_installed_count">Installeret: %1$s</string>
+    <string name="fw_addons_require_game">Installér eller find %1$s først. Addons lægges i spillets mappe.</string>
+    <string name="fw_adopted_storage_path_too_long">Spillet kan ikke starte, når appen er installeret på et SD-kort sat op som internt lager: stierne er for lange til spillets vindue. Flyt appen til telefonens eget lager (Indstillinger > Apps > ForeverGo > Lager > Skift), og prøv igen.</string>
+    <string name="fw_all_categories">Alle kategorier</string>
+    <string name="fw_all_game_data_is_on_this_device">Alle spildata er på denne enhed, så spillet henter ikke verdensdata, mens du spiller. Efter en spilopdatering henter det kun de nye filer.</string>
+    <string name="fw_allow_app_installs">Tillad installation af apps</string>
+    <string name="fw_allow_file_access">Tillad adgang til filer</string>
+    <string name="fw_allowed">Tilladt</string>
+    <string name="fw_also_installs">Installerer også</string>
+    <string name="fw_app">App</string>
+    <string name="fw_app_1_s_available">App %1$s tilgængelig</string>
+    <string name="fw_app_update">App-opdatering</string>
+    <string name="fw_app_update_1_s">App-opdatering %1$s</string>
+    <string name="fw_app_update_download_failed">Hentning af opdatering mislykkedes</string>
+    <string name="fw_app_update_downloading_message">Du kan skjule dette og blive ved med at bruge appen. Androids installationsdialog åbner, når hentningen er færdig.</string>
+    <string name="fw_app_update_downloading_title">Henter %1$s</string>
+    <string name="fw_app_update_megabytes">%1$d af %2$d MB</string>
+    <string name="fw_app_update_progress">Henter %1$d%%</string>
+    <string name="fw_app_v_1_s">App v%1$s</string>
+    <string name="fw_automatic_for_this_device">Automatisk, til denne enhed</string>
+    <string name="fw_back">Tilbage</string>
+    <string name="fw_back_2">Tilbage</string>
+    <string name="fw_back_to_list">Tilbage til listen</string>
+    <string name="fw_battle_net_login">Battle.net-login</string>
+    <string name="fw_bgs_attempt_inactive">Battle.net-loginforsøget er ikke længere aktivt.</string>
+    <string name="fw_bgs_connection_closed">Battle.net lukkede loginforbindelsen. Prøv igen.</string>
+    <string name="fw_bgs_connection_ended">Forbindelsen til Battle.net blev afsluttet. Tjek din forbindelse, og prøv igen.</string>
+    <string name="fw_bgs_identity_unavailable">Den installerede klients eller enhedens identitet er ikke tilgængelig.</string>
+    <string name="fw_bgs_invalid_message">Battle.net returnerede en ugyldig protokolbesked.</string>
+    <string name="fw_bgs_no_browser_sign_in">Battle.net tilbød ikke login via browser.</string>
+    <string name="fw_bgs_no_response">Battle.net svarede ikke i tide. Prøv igen.</string>
+    <string name="fw_bgs_not_accepted">Battle.net accepterede ikke login. Log ind igen.</string>
+    <string name="fw_bgs_queue_timeout">Battle.nets loginkø tog for lang tid. Prøv igen senere.</string>
+    <string name="fw_bgs_ticket_invalid">Billetten til login via browser er ugyldig.</string>
+    <string name="fw_bgs_unsupported_challenge">Battle.net kræver en loginudfordring, der ikke understøttes.</string>
+    <string name="fw_blocked_login">Blokeret login</string>
+    <string name="fw_booting_game">Starter World of Warcraft...</string>
+    <string name="fw_browse">Gennemse</string>
+    <string name="fw_browse_and_install_addons">Gennemse og installér addons</string>
+    <string name="fw_browser_login_bad_address">Battle.net returnerede en loginadresse, der ikke understøttes.</string>
+    <string name="fw_browser_login_bad_redirect">Login forsøgte at åbne en adresse, der ikke understøttes. Annullér, og prøv igen.</string>
+    <string name="fw_browser_login_build_unavailable">Battle.net accepterer ikke denne spilversion endnu. Prøv igen senere.</string>
+    <string name="fw_browser_login_failed">Battle.net-login mislykkedes. Prøv igen.</string>
+    <string name="fw_browser_login_finishing">Fuldfører Battle.net-login…</string>
+    <string name="fw_browser_login_forever_only">Loginsiden virker kun til WoW Forever, ikke de andre spilversioner.</string>
+    <string name="fw_browser_login_helper_stopped">Wine-loginhjælperen stoppede, før login var færdigt (status %1$d). Se _forever_/Logs/BrowserLogin.log i din spilmappe.</string>
+    <string name="fw_browser_login_insecure">Loginsidens sikre forbindelse kunne ikke bekræftes.</string>
+    <string name="fw_browser_login_launching">Starter WoW med Battle.net-sessionen…</string>
+    <string name="fw_browser_login_load_failed">Loginsiden kunne ikke indlæses. Tjek din forbindelse, og prøv igen.</string>
+    <string name="fw_browser_login_no_build">Kan ikke læse den installerede spilversion til browserlogin.</string>
+    <string name="fw_browser_login_no_drive">Kan ikke finde spildrevet til browserlogin.</string>
+    <string name="fw_browser_login_note">Når du trykker på Spil, åbnes Battle.nets egen loginside. Log ind der, og gennemfør de koder eller kontroller, den beder om, så starter spillet logget ind. Hvert trin skrives til _forever_/Logs/BrowserLogin.log i din spilmappe.</string>
+    <string name="fw_browser_login_page_failed">Battle.net kunne ikke fuldføre denne loginside. Prøv igen senere.</string>
+    <string name="fw_browser_login_path_spaces">Spilstien må ikke indeholde mellemrum ved browserlogin.</string>
+    <string name="fw_browser_login_prepare_failed">Kan ikke forberede browserlogin.</string>
+    <string name="fw_browser_login_protect_failed">Kan ikke beskytte browserloginanmodningen.</string>
+    <string name="fw_browser_login_rejected">Battle.net afviste login (status %1$d).</string>
+    <string name="fw_browser_login_remove_file">Fjern den gamle login.txt, før du bruger browserlogin.</string>
+    <string name="fw_browser_login_saved_password">Loginsiden bruger ikke din gemte adgangskode, men den bliver på denne enhed, indtil du trykker på Glem login under Battle.net-login.</string>
+    <string name="fw_browser_login_sign_out">Log ud af Battle.net</string>
+    <string name="fw_browser_login_signed_out">Logget ud. Næste gang du trykker på Spil, spørger loginsiden, hvilken konto der skal bruges.</string>
+    <string name="fw_browser_login_start_failed">Browserlogin kunne ikke starte spillet. Prøv igen, eller skift tilbage til login med adgangskode i launcheren.</string>
+    <string name="fw_browser_login_starting">Starter Battle.net-browserlogin…</string>
+    <string name="fw_browser_login_timeout">Browserlogin fik timeout. Prøv igen.</string>
+    <string name="fw_browser_login_title">Battle.net-browserlogin</string>
+    <string name="fw_by_1_s">af %1$s</string>
+    <string name="fw_can_t_log_in">Kan du ikke logge ind?</string>
+    <string name="fw_cancel">Annullér</string>
+    <string name="fw_cancel_2">Annullér</string>
+    <string name="fw_cancel_download">Annullér hentning</string>
+    <string name="fw_category_action_bars">Handlingslinjer</string>
+    <string name="fw_category_auction">Auktion &amp; guld</string>
+    <string name="fw_category_bags">Tasker &amp; inventar</string>
+    <string name="fw_category_buffs">Buffs &amp; nedkøling</string>
+    <string name="fw_category_chat">Chat &amp; socialt</string>
+    <string name="fw_category_class">Klasse</string>
+    <string name="fw_category_combat">Kamp &amp; målere</string>
+    <string name="fw_category_interface">Brugerflade &amp; medier</string>
+    <string name="fw_category_libraries">Biblioteker</string>
+    <string name="fw_category_map">Kort &amp; navigation</string>
+    <string name="fw_category_other">Andet</string>
+    <string name="fw_category_pets">Mounts &amp; kæledyr</string>
+    <string name="fw_category_professions">Erhverv</string>
+    <string name="fw_category_pvp">PvP</string>
+    <string name="fw_category_quests">Quests &amp; levling</string>
+    <string name="fw_category_raids">Raids &amp; bosser</string>
+    <string name="fw_category_tooltips">Tooltips</string>
+    <string name="fw_category_unit_frames">Unit frames</string>
+    <string name="fw_change_login">Skift login</string>
+    <string name="fw_check_and_repair">Tjek og reparér</string>
+    <string name="fw_check_for_app_update">Søg efter appopdatering</string>
+    <string name="fw_checking">tjekker…</string>
+    <string name="fw_checking_for_game_updates">Søger efter spilopdateringer…</string>
+    <string name="fw_choose_a_zip_file">Vælg en .zip-fil</string>
+    <string name="fw_choose_another_file">Vælg en anden fil</string>
+    <string name="fw_choose_folder">Vælg mappe</string>
+    <string name="fw_choose_lossless_dll">Vælg Lossless.dll</string>
+    <string name="fw_choose_where_to_put_the_game_it">Vælg, hvor spillet skal ligge. Det skal bruge omkring 80 GB ledig plads.</string>
+    <string name="fw_clear">Ryd</string>
+    <string name="fw_clear_data">Ryd data</string>
+    <string name="fw_clear_data_confirmation">Dette sletter verdensdata i %1$s for alle WoW-versioner i den mappe. Dine indstillinger, addons og login bliver. Spillet henter dataene igen, mens du spiller, så de første sessioner indlæses langsomt.</string>
+    <string name="fw_clear_data_description">Hvis spillet stadig driller efter en reparation, så slet dets verdensdata, og start forfra. Det hentes igen, mens du spiller, omkring 67 GB, fra næste gang du trykker på Spil. Dine indstillinger, addons og login bliver.</string>
+    <string name="fw_clear_game_data">Ryd spildata</string>
+    <string name="fw_clear_game_data_2">Ryd spildata?</string>
+    <string name="fw_clearing_game_data">Rydder spildata…</string>
+    <string name="fw_close">Luk</string>
+    <string name="fw_close_the_game_to_clear_its_data">Luk spillet for at rydde dets data.</string>
+    <string name="fw_configuring_container">Konfigurerer %1$s-container…</string>
+    <string name="fw_connecting_blizzard">Forbinder til Blizzard CDN...</string>
+    <string name="fw_continue">Fortsæt</string>
+    <string name="fw_controller_test">Controllertest</string>
+    <string name="fw_controller_test_explanation">Tryk på hver knap, du vil teste. Hvert tryk vises nedenfor sammen med den enhed, det kom fra, og hvad spillet gør med det. Mens denne skærm er åben, tester knapperne kun, så hold B i to sekunder, eller tryk på Tilbage for at forlade den.</string>
+    <string name="fw_controls">Styring</string>
+    <string name="fw_controls_hint">Touch viser et magihjul, en bevægelsesstick og knapper på skærmen. Controller lader skærmen være fri til en gamepad. Gælder næste gang du trykker på Spil.</string>
+    <string name="fw_couldn_t_put_the_report_together_try">Kunne ikke samle rapporten. Prøv igen.</string>
+    <string name="fw_couldn_t_reach_github_to_check_for">Kunne ikke nå GitHub for at søge efter en opdatering. Prøv igen senere.</string>
+    <string name="fw_creating_prefix">Opretter miljøet til første start…</string>
+    <string name="fw_current_install">Nuværende installation</string>
+    <string name="fw_debug_logging_off">Fejlsøgningslog slået fra</string>
+    <string name="fw_debug_logging_on">Fejlsøgningslog slået til</string>
+    <string name="fw_debug_report_explanation">Ved andre problemer: slå fejlsøgningslog til, få problemet til at opstå igen, og del så en fejlsøgningsrapport på dit GitHub-issue. Spillet starter ikke af sig selv, mens logning er slået til, så det er ikke nok at åbne appen for at få spillets logs. Rapporten indeholder dine enhedsoplysninger, indstillinger og logs. E-mailadresser og dit gemte login fjernes fra den.</string>
+    <string name="fw_device">Enhed</string>
+    <string name="fw_device_incompatible_gpu">Ikke en Adreno-GPU: spillet kræver en Snapdragon-chip</string>
+    <string name="fw_device_welcome">%1$s, på denne enhed</string>
+    <string name="fw_download_all_game_data">Hent alle spildata</string>
+    <string name="fw_download_and_install">Hent og installér</string>
+    <string name="fw_download_complete">Hentning færdig.</string>
+    <string name="fw_download_everything">Hent alt</string>
+    <string name="fw_download_language">Hent %1$s</string>
+    <string name="fw_download_paused">Hentning sat på pause.</string>
+    <string name="fw_download_paused_everything_downloaded_so_far_is">Hentning sat på pause. Alt, der er hentet indtil nu, bliver gemt.</string>
+    <string name="fw_download_the_game_or_find_the_copy">Hent spillet, eller find den kopi, der allerede ligger på denne enhed.</string>
+    <string name="fw_downloading_all_game_data">Henter alle spildata</string>
+    <string name="fw_downloading_language">Henter sprogfiler...</string>
+    <string name="fw_downloading_language_progress">Henter sprogfiler... %1$d%%</string>
+    <string name="fw_downloading_the_game">Henter spillet</string>
+    <string name="fw_downloading_to">Henter fra Blizzards servere til %1$s. Du kan forlade appen: hentningen fortsætter og viser fremdrift i dine notifikationer.</string>
+    <string name="fw_downloading_wow_forever">Henter WoW Forever</string>
+    <string name="fw_email">E-mail</string>
+    <string name="fw_error_clear_data">Kunne ikke rydde spildata: %1$s</string>
+    <string name="fw_error_save_login">Kunne ikke gemme dit login på denne enhed. Du kan stadig logge ind i spillet.</string>
+    <string name="fw_error_wrong_game">Denne mappe indeholder %1$s, ikke %2$s.</string>
+    <string name="fw_everything_downloaded_so_far_is_kept_and">Alt, der er hentet indtil nu, bliver gemt, og et nyt forsøg fortsætter, hvor det stoppede.</string>
+    <string name="fw_extracting_dxvk">Udpakker DXVK ARM64…</string>
+    <string name="fw_extracting_proton">Udpakker Proton 11 ARM64EC (cirka 10 sekunder)…</string>
+    <string name="fw_files">Filer</string>
+    <string name="fw_files_already_downloaded_are_kept_and_checked">Filer, der allerede er hentet, bliver gemt og tjekket, når du prøver igen.</string>
+    <string name="fw_find_an_existing_copy">Find en eksisterende kopi</string>
+    <string name="fw_find_game">Find spil</string>
+    <string name="fw_find_game_permission">For at lede efter spillet og installere det skal appen have \"Adgang til alle filer\".</string>
+    <string name="fw_find_on_curseforge">Find på CurseForge</string>
+    <string name="fw_finish_or_cancel_the_download_to_clear">Afslut eller annullér hentningen for at rydde spildata.</string>
+    <string name="fw_finishing_update">Afslutter opdatering...</string>
+    <string name="fw_first_start_note">Første gang du starter spillet, henter det selv resten af sine verdensdata (omkring 67 GB) i baggrunden, så dine første sessioner kan indlæses langsomt. Lad det stå på loginskærmen på Wi-Fi for at gøre det hurtigere.</string>
+    <string name="fw_first_time_files">Henter filer til første start…</string>
+    <string name="fw_fix_a_blocked_login">Ret et blokeret login</string>
+    <string name="fw_folders">Mapper</string>
+    <string name="fw_forget_login">Glem login</string>
+    <string name="fw_found_installs">Fandt %1$d installationer. Vælg en for at bruge den, som den er, uden at hente igen.</string>
+    <string name="fw_frame_generation">Billedgenerering</string>
+    <string name="fw_frame_generation_after_crash">Billedgenerering er slået fra for denne start, fordi spillet crashede sidst, mens en grafikopdatering blev anvendt. Den er tilgængelig igen næste gang.</string>
+    <string name="fw_frame_generation_explanation">Lossless Scalings billedgenerering (LSFG) kan hæve billedhastigheden ved at tilføje genererede billeder, til gengæld for lidt inputforsinkelse. Den kræver Lossless.dll fra din egen kopi af Lossless Scaling på Steam: på din pc ligger den i Steam/steamapps/common/Lossless Scaling. Kopiér den til denne enhed, og vælg den her. Spilmenuen (Tilbage) har så en LSFG-fane til opsætning.</string>
+    <string name="fw_frame_generation_missing_shaders">Denne Lossless.dll mangler shaderne til billedgenerering, så spillet starter uden billedgenerering. Vælg den fra en aktuel Steam-installation af Lossless Scaling.</string>
+    <string name="fw_frame_generation_session_missing_shaders">Billedgenerering er slået fra i denne session: din Lossless.dll mangler de nødvendige shadere. Vælg en anden i Indstillinger.</string>
+    <string name="fw_free_space">%1$.0f GB ledig</string>
+    <string name="fw_from">Fra</string>
+    <string name="fw_full_download_explanation">Spillet henter normalt sine verdensdata, mens du spiller. På en langsom forbindelse betyder det lange indlæsningsskærme og manglende tekst eller figurer. Hent det hele nu i stedet, omkring 50 GB fra Blizzards servere.</string>
+    <string name="fw_game_account">Spilkonto</string>
+    <string name="fw_game_account_explanation">Hvis dit Battle.net-login har mere end én WoW-konto, for eksempel WoW1 og WoW2, så vælg den, du vil spille på. Battle.net-appen viser dem i sin kontomenu. En ændring gælder næste gang du starter spillet.</string>
+    <string name="fw_game_account_type_it">Hvis din har sit eget navn og ikke står på listen, så skriv det nedenfor.</string>
+    <string name="fw_game_files">Spilfiler</string>
+    <string name="fw_game_files_repair_description">Henter %1$s fra Blizzards servere. Reparation tjekker hver fil og henter kun det, der mangler eller er beskadiget.</string>
+    <string name="fw_game_language">Spilsprog</string>
+    <string name="fw_game_language_explanation">Sproget i spillets tekst og stemmer. Et sprog, spillet ikke har endnu, skal hentes først, og så starter spillet på det.</string>
+    <string name="fw_game_not_installed">Spillet er ikke installeret</string>
+    <string name="fw_game_options">Spilindstillinger</string>
+    <string name="fw_game_session_channel">Spillet kører</string>
+    <string name="fw_game_session_channel_description">Vises, mens World of Warcraft kører, så det bliver ved med at køre, når du skifter app.</string>
+    <string name="fw_game_session_text">Spillet kører stadig</string>
+    <string name="fw_game_session_exit">Afslut spil</string>
+    <string name="fw_game_up_to_date">Spillet er opdateret</string>
+    <string name="fw_game_update_1_s_available">Spilopdatering %1$s tilgængelig</string>
+    <string name="fw_game_version_unknown_offline">Spilversion ukendt (offline?)</string>
+    <string name="fw_get">Hent</string>
+    <string name="fw_get_started">Kom i gang</string>
+    <string name="fw_gpu_profile">%1$s-profil</string>
+    <string name="fw_graphics_driver">Grafikdriver</string>
+    <string name="fw_graphics_driver_add">Tilføj en driver (.zip)</string>
+    <string name="fw_graphics_driver_explanation">Den Vulkan-driver, spillet kører på. Automatisk vælger den, der virker bedst på denne enhed. Hvis spillet ikke starter eller ser forkert ud efter en ændring, så gå tilbage til Automatisk. Ændringer gælder næste gang du trykker på Spil.</string>
+    <string name="fw_graphics_driver_invalid">Den fil er ikke en driver: den skal være en adrenotools-driver-zip med en meta.json indeni.</string>
+    <string name="fw_graphics_driver_name_taken">En indbygget driver hedder allerede %1$s. Ret navnet i zip-filens meta.json, og tilføj den igen.</string>
+    <string name="fw_graphics_driver_read_failed">Kunne ikke læse den fil. Prøv at kopiere den til din enhed først.</string>
+    <string name="fw_graphics_driver_system">Denne enheds egen driver</string>
+    <string name="fw_graphics_driver_too_large">Den zip-fil er for stor til at være en driver.</string>
+    <string name="fw_hide">Skjul</string>
+    <string name="fw_hold_b_to_leave">Hold B for at forlade</string>
+    <string name="fw_home">Hjem</string>
+    <string name="fw_home_franchise">World of Warcraft</string>
+    <string name="fw_how_it_works">Sådan virker det</string>
+    <string name="fw_if_a_button_doesn_t_work_in">Hvis en knap ikke virker i spillet, viser controllertesten, hvad hvert tryk sender, og om spillet modtager det.</string>
+    <string name="fw_in_the_game">I spillet</string>
+    <string name="fw_input_devices">Inputenheder</string>
+    <string name="fw_install">Installér</string>
+    <string name="fw_install_1_s">Installér %1$s</string>
+    <string name="fw_install_1_s_2">Installér %1$s</string>
+    <string name="fw_install_fresh">Installér forfra</string>
+    <string name="fw_install_or_repair">Installér eller reparér</string>
+    <string name="fw_install_permission_message">Android skal have tilladelse til at installere opdateringen. Slå \"Tillad fra denne kilde\" til på næste skærm.</string>
+    <string name="fw_install_update">Installér opdatering</string>
+    <string name="fw_installed">Installeret</string>
+    <string name="fw_installing_driver">Installerer %1$s-driver…</string>
+    <string name="fw_internal_storage">Internt lager</string>
+    <string name="fw_later">Senere</string>
+    <string name="fw_latest">Seneste</string>
+    <string name="fw_launch_anyway">Start alligevel</string>
+    <string name="fw_launch_client_downloaded">Spilklientens filer hentet</string>
+    <string name="fw_launch_downloading_client">Henter %1$s · %2$d/%3$d filer færdige</string>
+    <string name="fw_launch_downloading_component">Henter %1$s…</string>
+    <string name="fw_launch_downloading_component_percent">Henter %1$s · %2$d%%</string>
+    <string name="fw_launch_failed">Start mislykkedes</string>
+    <string name="fw_launch_looking_up_files">Slår spilklientens filer op…</string>
+    <string name="fw_launch_preparing_component">Forbereder %1$s…</string>
+    <string name="fw_launch_syncing_indexes">Synkroniserer spilindeks · %1$d/%2$d behandlet</string>
+    <string name="fw_launch_version">Lanceringsversion</string>
+    <string name="fw_launch_version_available">Lanceringsversion tilgængelig</string>
+    <string name="fw_launching_game">Starter spillet…</string>
+    <string name="fw_link">Forbind</string>
+    <string name="fw_link_addon_to_this">Forbind %1$s til dette</string>
+    <string name="fw_live_servers_need_1_s_press_a">Live-servere kræver %1$s. Tryk på A for at opdatere.</string>
+    <string name="fw_live_servers_need_1_s_tap_to_update">Live-servere kræver %1$s. Tryk for at opdatere.</string>
+    <string name="fw_loading_description">Indlæser beskrivelse…</string>
+    <string name="fw_login_blocked_explanation">Blizzard blokerer spillogin fra et netværk, det ikke har set din konto bruge, for eksempel mobildata eller et nyt Wi-Fi, eller et login, der kommer ind over Wi-Fi og mobildata på samme tid.</string>
+    <string name="fw_login_blocked_hint">Hvis spillet siger \"You have been disconnected\" med BLZ51914400 eller BLZ51914500 lige efter du har logget ind, blokerer Blizzard loginet.</string>
+    <string name="fw_login_blocked_step_four">4. Får du stadig BLZ51914500? Din adgangskode passede ikke. Indtast den igen med Skift login.</string>
+    <string name="fw_login_blocked_step_one">1. Slå alle telefonindstillinger fra, der bruger Wi-Fi og mobildata sammen, for eksempel Optimér netværk for hastighed under Indstillinger, System, Netværk.</string>
+    <string name="fw_login_blocked_step_three">3. Gå tilbage til appen, og start spillet igen.</string>
+    <string name="fw_login_blocked_step_two">2. Tryk på Åbn battle.net, og log ind der, på samme forbindelse.</string>
+    <string name="fw_login_saved">Login gemt.</string>
+    <string name="fw_login_saved_on_this_device">Login gemt på denne enhed</string>
+    <string name="fw_looking_on_internal_storage_and_sd_cards">Leder i internt lager og på SD-kort…</string>
+    <string name="fw_lossless_dll_added_a_change_applies_the">Lossless.dll tilføjet. En ændring gælder næste gang du starter spillet.</string>
+    <string name="fw_lossless_invalid">Den fil er ikke Lossless.dll. Vælg den fra din Lossless Scaling-mappe.</string>
+    <string name="fw_lossless_no_shaders">Den Lossless.dll mangler shaderne til billedgenerering. Brug den fra en aktuel Steam-installation af Lossless Scaling.</string>
+    <string name="fw_lossless_read_failed">Kunne ikke læse den fil. Prøv at kopiere den til enheden igen.</string>
+    <string name="fw_move_a_stick_or_trigger_to_see">Bevæg en stick eller trigger for at se dens position.</string>
+    <string name="fw_no_addons_installed_yet_switch_to_browse">Ingen addons installeret endnu. Skift til Gennemse for at finde nogle.</string>
+    <string name="fw_no_app_update_found">Ingen appopdatering fundet.</string>
+    <string name="fw_no_copy_of_1_s_found_on">Ingen kopi af %1$s fundet på denne enhed.</string>
+    <string name="fw_no_description">Ingen beskrivelse.</string>
+    <string name="fw_no_game_files_at_1_s">Ingen spilfiler på %1$s.</string>
+    <string name="fw_no_installs_found_on_internal_storage_or">Ingen installationer fundet i internt lager eller på SD-kort.</string>
+    <string name="fw_no_login_saved">Intet login gemt</string>
+    <string name="fw_no_login_saved_save_one_to_skip">Intet login gemt. Gem et for at springe loginskærmen over, eller log ind i spillet hver gang.</string>
+    <string name="fw_no_presses_yet">Ingen tryk endnu.</string>
+    <string name="fw_not_now">Ikke nu</string>
+    <string name="fw_nothing_found_try_another_name">Intet fundet. Prøv et andet navn.</string>
+    <string name="fw_nothing_is_downloading">Der hentes ikke noget.</string>
+    <string name="fw_off">Fra</string>
+    <string name="fw_on">Til</string>
+    <string name="fw_on_a_slow_connection_this_can_take">På en langsom forbindelse kan det tage hele natten: start det, åbn Natfunktion, og lad enheden sidde på opladeren.</string>
+    <string name="fw_open_battle_net">Åbn battle.net</string>
+    <string name="fw_open_on_1_s">Åbn på %1$s</string>
+    <string name="fw_open_settings">Åbn indstillinger</string>
+    <string name="fw_overnight_mode">Natfunktion</string>
+    <string name="fw_password">Adgangskode</string>
+    <string name="fw_paste">Indsæt</string>
+    <string name="fw_paste_nothing">Der er ingen tekst på udklipsholderen at indsætte.</string>
+    <string name="fw_paste_pasting">Indsætter i spillet om et øjeblik. Hold tekstfeltet markeret.</string>
+    <string name="fw_pause">Pause</string>
+    <string name="fw_play">Spil</string>
+    <string name="fw_play_anyway">Spil alligevel</string>
+    <string name="fw_playing_another_version_of_wow">Spiller du en anden version af WoW?</string>
+    <string name="fw_preparing">Forbereder</string>
+    <string name="fw_preparing_components">Forbereder komponenter...</string>
+    <string name="fw_preparing_report">Forbereder rapport…</string>
+    <string name="fw_press">Tryk</string>
+    <string name="fw_qm_end">Slut</string>
+    <string name="fw_qm_open_hub">Åbn ForeverGo-indstillinger</string>
+    <string name="fw_qm_pad_keyboard">Skærmtastatur</string>
+    <string name="fw_qm_pad_voice">Stemmeknap</string>
+    <string name="fw_qm_tab_controller">Controller</string>
+    <string name="fw_qm_tab_effects">Effekter</string>
+    <string name="fw_qm_tab_hud">HUD</string>
+    <string name="fw_qm_tab_lsfg">LSFG</string>
+    <string name="fw_qm_tab_tools">Værktøjer</string>
+    <string name="fw_qm_ui_mode">UI-tilstand</string>
+    <string name="fw_qm_ui_mode_auto">Auto</string>
+    <string name="fw_qm_ui_mode_desktop">Computer</string>
+    <string name="fw_qm_ui_mode_pad">Controller</string>
+    <string name="fw_qm_ui_mode_touch">Touch</string>
+    <string name="fw_reading_build">Læser build %1$s...</string>
+    <string name="fw_reading_the_build_manifest">Læser build-manifestet…</string>
+    <string name="fw_reading_your_addons_folder">Læser din AddOns-mappe…</string>
+    <string name="fw_recommended">Anbefalet</string>
+    <string name="fw_region">Region</string>
+    <string name="fw_region_eu">Europa</string>
+    <string name="fw_region_kr">Korea</string>
+    <string name="fw_region_tw">Taiwan</string>
+    <string name="fw_region_us">Amerika</string>
+    <string name="fw_remove">Fjern</string>
+    <string name="fw_repair_at">Reparation tjekker hver spilfil i %1$s og henter kun det, der mangler eller er beskadiget.</string>
+    <string name="fw_required_libraries_count">%1$d påkrævede biblioteker</string>
+    <string name="fw_resolution">Opløsning</string>
+    <string name="fw_restart_device_message">Denne enhed har været tændt i %1$s dage. Efter omkring 50 dage uden genstart stopper spillets ur: loginknapperne vises ikke, og verdenen ser frosset ud. Genstart din enhed, og tryk så på Spil.</string>
+    <string name="fw_restart_your_device_first">Genstart først din enhed</string>
+    <string name="fw_resume">Fortsæt</string>
+    <string name="fw_retry">Prøv igen</string>
+    <string name="fw_return_to_setup">Start + Select + L2 + R2 vender tilbage til opsætning</string>
+    <string name="fw_save">Gem</string>
+    <string name="fw_save_login">Gem login</string>
+    <string name="fw_save_your_battle_net_email_and_password">Gem din Battle.net-e-mail og adgangskode, så spillet logger dig ind af sig selv. De er krypteret på denne enhed. Authenticator-koder skal stadig skrives i spillet.</string>
+    <string name="fw_saved">Gemt</string>
+    <string name="fw_saved_encrypted_on_this_device_wow_will">Gemt krypteret på denne enhed. WoW logger automatisk ind ved start.</string>
+    <string name="fw_sd_card_external_storage">SD-kort / eksternt lager</string>
+    <string name="fw_search_this_device">Søg på denne enhed</string>
+    <string name="fw_search_version_addons">Søg i %1$s-addons…</string>
+    <string name="fw_searching">Søger…</string>
+    <string name="fw_selected">Valgt</string>
+    <string name="fw_settings">Indstillinger</string>
+    <string name="fw_settings_controls_path">Indstillinger › Styring</string>
+    <string name="fw_settings_game">Spil</string>
+    <string name="fw_settings_graphics">Grafik</string>
+    <string name="fw_setup">Opsætning</string>
+    <string name="fw_share_debug_report">Del fejlsøgningsrapport</string>
+    <string name="fw_copy_diagnostics">Kopiér diagnostik</string>
+    <string name="fw_diagnostics_copied">Diagnostik kopieret. Indsæt den i din fejlrapport.</string>
+    <string name="fw_share_results">Del resultater</string>
+    <string name="fw_sign_in">Log ind</string>
+    <string name="fw_sign_in_browser">Battle.net-loginside (eksperimentel)</string>
+    <string name="fw_sign_in_method">Loginmetode</string>
+    <string name="fw_sign_in_method_explanation">Hvordan spillet logger ind på Battle.net. Hvis du bliver ved med at få BLZ51914400 eller “You have been disconnected” lige efter loginet, så prøv Battle.net-loginsiden.</string>
+    <string name="fw_sign_in_saved_login">Gemt login (e-mail og adgangskode)</string>
+    <string name="fw_skip_for_now">Spring over indtil videre</string>
+    <string name="fw_smart_graphics_summary">Holder dit mål-FPS med den bedste grafik i hver zone</string>
+    <string name="fw_smart_graphics_title">Forever Smart Graphics</string>
+    <string name="fw_source">Kilde</string>
+    <string name="fw_source_code_on_github">Kildekode på GitHub</string>
+    <string name="fw_starting_wow">Starter World of Warcraft</string>
+    <string name="fw_storage_permission_message">Android kræver \"Adgang til alle filer\", så appen kan installere og opdatere spillet i denne mappe. Slå \"Tillad adgang til at administrere alle filer\" til på næste skærm.</string>
+    <string name="fw_streaming_note">Denne hentning er selve spilprogrammet, omkring en halv gigabyte. Første gang du starter spillet, henter det selv resten af sine verdensdata (omkring 67 GB) i baggrunden, så dine første sessioner kan indlæses langsomt. Lad det stå på loginskærmen på Wi-Fi for at gøre det hurtigere.</string>
+    <string name="fw_switch_now">Skift nu</string>
+    <string name="fw_switch_release_failed">Kunne ikke skifte til lanceringsversionen: %1$s</string>
+    <string name="fw_switch_to_forever_version">Skift til Forever-version</string>
+    <string name="fw_switch_to_launch_version">Skift til lanceringsversion</string>
+    <string name="fw_switching_release">Skifter til lanceringsversionen...</string>
+    <string name="fw_tap_or_press_any_button_to_wake">Tryk på skærmen eller en vilkårlig knap for at vække.</string>
+    <string name="fw_the_author_doesn_t_allow_downloads_through">Forfatteren tillader ikke hentning via andre apps. Åbn dets side for at hente det dér.</string>
+    <string name="fw_the_battle_net_region_you_play_in">Den Battle.net-region, du spiller i. En ændring gælder næste gang du starter spillet.</string>
+    <string name="fw_the_download_stopped_1_s">Hentningen stoppede: %1$s</string>
+    <string name="fw_the_download_stopped_1_s_2">Hentningen stoppede: %1$s</string>
+    <string name="fw_the_download_stopped_1_s_3">Hentningen stoppede: %1$s</string>
+    <string name="fw_the_game_may_not_run_well_on">Spillet kører måske ikke godt på denne enhed. Du kan stadig fortsætte.</string>
+    <string name="fw_the_game_program_downloads_when_you_press">Spilprogrammet hentes, når du trykker på Spil.</string>
+    <string name="fw_the_game_s_choice">Spillets valg</string>
+    <string name="fw_the_size_the_game_runs_at_higher">Den størrelse, spillet kører i. Højere ser skarpere ud, men belaster enheden mere. En ændring gælder næste gang du starter spillet.</string>
+    <string name="fw_this_app_installs_blizzard_s_wow_forever">Denne app installerer Blizzards WoW Forever-klient, holder den opdateret, styrer dine addons og starter spillet. Du skal have en Battle.net-konto med WoW Forever. Intet her kommer fra Blizzard: det er en uofficiel fællesskabsapp.</string>
+    <string name="fw_this_device">Denne enhed</string>
+    <string name="fw_this_device_can_t_run_the_game">Denne enhed kan ikke køre spillet</string>
+    <string name="fw_this_install_is_still_on_the_beta">Denne installation er stadig på betaen. Skift den til WoW Forever for at fortsætte med at spille. Dine spildata, indstillinger og addons bliver bevaret, så kun det nye spilprogram hentes.</string>
+    <string name="fw_touch_addon_ui">Touchvenlige spilvinduer og HUD (alt herunder)</string>
+    <string name="fw_touch_auto_loot">Loot automatisk</string>
+    <string name="fw_touch_bag_scale">Taskestørrelse</string>
+    <string name="fw_touch_bags">Fastgør tasker til venstre, forstørret</string>
+    <string name="fw_touch_beacon">Fortæl appen, når et vindue er åbent</string>
+    <string name="fw_touch_big_close">Større lukkeknapper</string>
+    <string name="fw_touch_big_nameplates">Større navneskilte</string>
+    <string name="fw_touch_cast_on_down">Kast, når en knap trykkes ned, ikke når den slippes</string>
+    <string name="fw_touch_change_in_game">Skift dem i spillet: ForeverGo-indstillinger (/forevergo)</string>
+    <string name="fw_touch_chat_preview">Fold chatten sammen til få linjer</string>
+    <string name="fw_touch_chat_preview_lines">Viste chatlinjer</string>
+    <string name="fw_touch_combined_bags">Én samlet taske</string>
+    <string name="fw_touch_controls">Touchstyring</string>
+    <string name="fw_touch_controls_hint">Gælder næste gang du trykker på Spil. Hvis du ændrer en indstilling her, nulstilles også alt, du har ændret med /ftui i spillet.</string>
+    <string name="fw_touch_controls_subtitle">Overlay, magihjul, spilvinduer, tasker, HUD, fornemmelse</string>
+    <string name="fw_touch_dim">Dæmp spillet bag et vindue</string>
+    <string name="fw_touch_dim_alpha">Dæmpningsstyrke</string>
+    <string name="fw_touch_dock_left">Fastgør vinduer til venstre, forstørret</string>
+    <string name="fw_touch_feel_camera">Direkte kamera, uden udjævning</string>
+    <string name="fw_touch_feel_targeting">Lettere at målrette og interagere</string>
+    <string name="fw_touch_group_overlay">Skærmstyring</string>
+    <string name="fw_touch_haptics">Haptik: knapper, fuldt stikudslag, kamp, lavt helbred og advarsler</string>
+    <string name="fw_touch_hide_tutorials">Skjul vejledninger</string>
+    <string name="fw_touch_hud">Flyt spil-HUD væk fra skærmstyringen</string>
+    <string name="fw_touch_hud_buffs">Buffs og debuffs</string>
+    <string name="fw_touch_hud_chat">Chatvindue</string>
+    <string name="fw_touch_hud_hide_bars">Skjul standardhandlingslinjerne</string>
+    <string name="fw_touch_hud_micro_menu">Mikromenu</string>
+    <string name="fw_touch_hud_minimap">Minikort</string>
+    <string name="fw_touch_hud_tracker">Quest-tracker</string>
+    <string name="fw_touch_hud_unit_frames">Placér spiller-, mål- og kastlinjerammerne</string>
+    <string name="fw_touch_item_menu">Større genstandsmenu, uden tooltip</string>
+    <string name="fw_touch_kb_swipe">Tryk med tre fingre åbner tastaturet, med fire fingre Hurtig menu</string>
+    <string name="fw_touch_key_buttons">Hop- og Brug-knapper</string>
+    <string name="fw_touch_key_size">Størrelse på Hop- og Brug-knapper</string>
+    <string name="fw_touch_less">Mindre</string>
+    <string name="fw_touch_mic">Stemmeknap</string>
+    <string name="fw_touch_mod_latch">Shift, Ctrl og Alt låser</string>
+    <string name="fw_touch_more">Mere</string>
+    <string name="fw_touch_off">Fra</string>
+    <string name="fw_touch_on">Til</string>
+    <string name="fw_touch_one_window">Åbn ét vindue ad gangen</string>
+    <string name="fw_touch_pad_handoff">Skjul disse knapper, når en controller tilsluttes</string>
+    <string name="fw_touch_pad_style">Gamepad-brugerfladestil, mens en controller er tilsluttet</string>
+    <string name="fw_touch_pet_cluster">Kæledyrsknapper</string>
+    <string name="fw_touch_quest_box">Brug ForeverGo-questboksen</string>
+    <string name="fw_touch_quick_buttons">Hurtigknapper</string>
+    <string name="fw_touch_stick">Bevægelsesstick</string>
+    <string name="fw_touch_stick_autorun">Auto-løb ved at skubbe sticken langt fremad</string>
+    <string name="fw_touch_stick_lock">Lås pinden: den bliver på sin plads, et tryk hvor som helst i feltet styrer den</string>
+    <string name="fw_touch_stick_size">Størrelse på bevægelsesstick</string>
+    <string name="fw_touch_touch_style">Musebrugerfladestil, mens du spiller med touch</string>
+    <string name="fw_touch_two_finger_turn">To fingre: træk til siden for at dreje, op eller ned for at rulle</string>
+    <string name="fw_touch_wheel">Magihjul</string>
+    <string name="fw_touch_wheel_empty_fade">Vis tomme pladser svagt</string>
+    <string name="fw_touch_wheel_fold">Skjul 1. række (inderste 5) uden mål</string>
+    <string name="fw_touch_wheel_row3_hide">Skjul 2. række (yderste 7) uden mål</string>
+    <string name="fw_touch_win_bank">Bank, post, auktionshus</string>
+    <string name="fw_touch_win_character">Figur, inventar, omdømme, valuta</string>
+    <string name="fw_touch_win_collections">Samlinger, præstationer</string>
+    <string name="fw_touch_win_group">Gruppesøgning, raid, dungeon-journal</string>
+    <string name="fw_touch_win_map">Verdenskort, questlog</string>
+    <string name="fw_touch_win_menus">Spilmenu, indstillinger</string>
+    <string name="fw_touch_win_npc">Dialoger med forhandler, træner, quests og samtaler</string>
+    <string name="fw_touch_win_other">Andre vinduer</string>
+    <string name="fw_touch_win_side_fit">Skrump brede vinduer, så de passer til docken</string>
+    <string name="fw_touch_win_social">Venner, guild, chatkanaler</string>
+    <string name="fw_touch_win_spells">Trylleformularbog, talenter</string>
+    <string name="fw_touch_window_scale">Vinduesstørrelse</string>
+    <string name="fw_troubleshooting">Fejlfinding</string>
+    <string name="fw_try_again">Prøv igen</string>
+    <string name="fw_try_anyway">Prøv alligevel</string>
+    <string name="fw_unknown_error">ukendt fejl</string>
+    <string name="fw_unknown_product">Ukendt produkt</string>
+    <string name="fw_update">Opdatér</string>
+    <string name="fw_update_all_count">Opdatér alle (%1$d)</string>
+    <string name="fw_update_app">Opdatér app</string>
+    <string name="fw_update_failed">Opdatering mislykkedes: %1$s</string>
+    <string name="fw_update_now">Opdatér nu</string>
+    <string name="fw_updating_game">Opdaterer spilfiler...</string>
+    <string name="fw_updating_game_progress">Opdaterer spilfiler %1$d%%</string>
+    <string name="fw_use">Brug</string>
+    <string name="fw_version_1_s">Version %1$s</string>
+    <string name="fw_version_1_s_is_available">Version %1$s er tilgængelig.</string>
+    <string name="fw_version_and_language">"Version: %1$s  ·  Sprog: %2$s"</string>
+    <string name="fw_welcome">Velkommen</string>
+    <string name="fw_when_you_press_play_the_app_hands">Når du trykker på Spil, giver appen dit login videre til spillet i en midlertidig fil og sletter den kort efter, at spillet har læst den, eller senest efter ti minutter.</string>
+    <string name="fw_where_s_the_game">Hvor er spillet?</string>
+    <string name="fw_working">Arbejder…</string>
+    <string name="fw_wow_forever_has_launched_switch_this_beta">WoW Forever er lanceret. Skift denne beta-installation til lanceringsversionen. Dine spildata, indstillinger og addons genbruges, så kun det nye spilprogram hentes.</string>
+    <string name="fw_wow_forever_is_out">WoW Forever er ude</string>
+    <string name="fw_wow_forever_is_out_switch_in_game">WoW Forever er ude: skift i Spilfiler</string>
+    <string name="fw_wow_forever_needs_a_snapdragon_chip_with">WoW Forever kræver en Snapdragon-chip med en Adreno-GPU. På denne enhed, også Android-emulatorer, vil start af spillet højst sandsynligt få appen til at crashe.</string>
+    <string name="fw_you_can_change_the_region_once_the">Du kan skifte region, når spilopdateringen er færdig.</string>
+    <string name="fw_you_can_leave_the_app_or_keep">Du kan forlade appen eller blive ved med at spille, mens det hentes. De nye data tager over, næste gang spillet lukkes.</string>
+    <string name="fw_your_email_and_password_are_saved_on">Din e-mail og adgangskode er gemt på denne enhed, krypteret med Androids nøglelager. Spillet logger dig ind automatisk. Authenticator-koder skal stadig skrives i spillet.</string>
+    <string name="fw_browser_sign_in_on_play">Login i browseren ved Spil</string>
+    <string name="fw_touch_addon_settings">Addon-indstillinger</string>
+    <string name="fw_touch_stick_deadzone">Dødzone for stick</string>
+    <string name="fw_layout_backups">Sikkerhedskopier af layout</string>
+    <string name="fw_layout_backups_explanation">Før hver start gemmer ForeverGo dine Edit Mode-layouts og tastebindinger, når de er ændret. De seneste %1$d gemmes.</string>
+    <string name="fw_layout_backups_none">Ingen sikkerhedskopier endnu. Der gemmes en ved næste start.</string>
+    <string name="fw_restore_last_backup">Gendan seneste sikkerhedskopi</string>
+    <string name="fw_restore_from">Gendan fra…</string>
+    <string name="fw_restore_pick">Vælg den sikkerhedskopi, der skal gendannes.</string>
+    <string name="fw_restore_backup_title">Gendan sikkerhedskopien fra %1$s?</string>
+    <string name="fw_restore_backup_message">Dine Edit Mode-layouts og tastebindinger sættes tilbage til denne sikkerhedskopi. Luk WoW først: et kørende spil overskriver dem, når det lukker.</string>
+    <string name="fw_restore">Gendan</string>
+    <string name="fw_restore_done">Sikkerhedskopien er gendannet. Dine layouts er tilbage ved næste start.</string>
+    <string name="fw_restore_game_running">WoW kører stadig. Luk spillet, og gendan derefter.</string>
+    <string name="fw_restore_failed">Sikkerhedskopien kunne ikke gendannes.</string>
+    <string name="fw_battery">Batteri</string>
+    <string name="fw_battery_saver">Batterisparer ved inaktivitet</string>
+    <string name="fw_battery_saver_hint">Sænker billedhastigheden, når appen er i baggrunden, på indlæsningsskærme, og når du holder op med at spille. Et tryk giver fuld hastighed igen.</string>
+    <string name="fw_battery_idle_after">Inaktiv efter</string>
+    <string name="fw_battery_seconds">%1$d s</string>
+</resources>

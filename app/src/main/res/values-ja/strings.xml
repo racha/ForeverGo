@@ -1,0 +1,790 @@
+﻿<resources>
+    <string name="app_name">ForeverGo</string>
+    <string name="cancel">キャンセル</string>
+
+    <!-- Library Tabs -->
+
+    <!-- Custom Games -->
+
+    <!--Winlator-->
+    <string name="stability">安定性</string>
+    <string name="compatibility">互換性</string>
+    <string name="intermediate">中級</string>
+    <string name="performance">パフォーマンス</string>
+    <string name="denuvo">Denuvo</string>
+    <string name="extreme">過激</string>
+    <string name="unity">Unity</string>
+    <string name="unity_mono_bleeding_edge">Unity Mono Bleeding Edge</string>
+
+    <!-- Winlator: Win Components -->
+    <string name="ok">わかりました</string>
+    <string name="game_executable_not_found_title">起動できない</string>
+    <string name="game_executable_not_found">実行ファイルを自動選択できませんでした。コンテナ設定で実行ファイルのパスを指定してください。</string>
+    <string name="exit_game">出口</string>
+    <string name="keyboard">キーボード</string>
+    <string name="resume_game">ゲームを再開する</string>
+    <string name="quick_menu_title">クイックメニュー</string>
+    <string name="quick_menu_back">戻る</string>
+    <string name="display_brightness">ディスプレイの明るさ</string>
+    <string name="screen_effects_upscaling">アップスケーリング</string>
+    <string name="screen_effects_basic_scaling">基本スケーリング</string>
+    <string name="screen_effects_scaling_mode_none_desc">スケーリングなし。</string>
+    <string name="screen_effects_scaling_mode_nearest_desc">くっきりしたピクセル（レトロ向け）。</string>
+    <string name="screen_effects_scaling_mode_linear_desc">滑らかなスケーリング。</string>
+    <string name="screen_effects_scaling_mode_fill_desc">画面いっぱいに表示し、端を切り取ります。</string>
+    <string name="screen_effects_scaling_mode_stretch_desc">縦横比を無視して画面いっぱいに引き伸ばします。</string>
+    <string name="screen_effects_scaling_mode_fsr_desc">くっきりした超解像アップスケール。</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect_desc">FSR（縦横比を維持）。</string>
+    <string name="screen_effects_scaling_mode_dls_desc">シャープ化／クラリティ処理。</string>
+    <string name="screen_effects_scaling_mode_natural_desc">暖かみのある色合い。</string>
+    <string name="screen_effects_color_adjustments">色の調整</string>
+    <string name="screen_effects_shader_toggles">シェーダーエフェクト</string>
+    <string name="screen_effects_scaling_mode_none">スケーリングなし</string>
+    <string name="screen_effects_scaling_mode_nearest">最寄りの</string>
+    <string name="screen_effects_scaling_mode_linear">リニア</string>
+    <string name="screen_effects_scaling_mode_fill">埋める</string>
+    <string name="screen_effects_scaling_mode_stretch">ストレッチ</string>
+    <string name="screen_effects_scaling_mode_fsr">FSR</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect">FSRフィット</string>
+    <string name="screen_effects_scaling_mode_dls">DLS</string>
+    <string name="screen_effects_scaling_mode_natural">自然</string>
+    <string name="screen_effects_fsr_sharpness">FSRのシャープネス</string>
+    <string name="screen_effects_fsr_sharpness_value">%1$d/5</string>
+    <string name="screen_effects_brightness">輝度</string>
+    <string name="screen_effects_contrast">対比</string>
+    <string name="screen_effects_gamma">ガンマ</string>
+    <string name="screen_effects_toon">トゥーンアウトライン</string>
+    <string name="screen_effects_toon_description">セルシェーディングの外観に暗い輪郭を追加します。</string>
+    <string name="screen_effects_fxaa">FXAA</string>
+    <string name="screen_effects_fxaa_description">ポストプロセスの軽いアンチエイリアシング パスでギザギザのエッジを滑らかにします。</string>
+    <string name="screen_effects_vivid">鮮やかな</string>
+    <string name="screen_effects_vivid_description">ブルームとコントラストブーストを追加して、パンチのある画像を実現します。</string>
+    <string name="screen_effects_crt">ブラウン管</string>
+    <string name="screen_effects_crt_description">走査線と微妙な色収差を追加します。</string>
+    <string name="screen_effects_ntsc">NTSC</string>
+    <string name="screen_effects_ntsc_description">レトロなコンポジット TV のワーピング、ブリード、スキャンラインを追加します。</string>
+    <string name="screen_effects_reset">リセット</string>
+    <string name="tools_wine_processes_running_hint">%1$d が実行中です。プロセスをタップ/クリックして閉じます</string>
+    <string name="tools_wine_processes_empty">実行中のEXEは検出されませんでした。</string>
+    <string name="performance_hud">パフォーマンス HUD</string>
+    <string name="performance_hud_description">ゲーム内のオーバーレイを表示または非表示にします。</string>
+    <string name="performance_hud_fps_limiter">FPSリミッター</string>
+    <string name="performance_hud_fps_limiter_target">ターゲットFPS</string>
+    <string name="performance_hud_fps_limiter_value">%1$d FPS</string>
+    <string name="performance_hud_fps_limiter_lsfg_base">ベースフレームレートを制限します。画面上のレートは上限×LSFG倍率です。</string>
+    <string name="performance_hud_presets">プリセット</string>
+    <string name="performance_hud_preset_fps_only">1</string>
+    <string name="performance_hud_preset_essential">2</string>
+    <string name="performance_hud_preset_battery">3</string>
+    <string name="performance_hud_preset_full">4</string>
+    <string name="performance_hud_appearance">外観</string>
+    <string name="performance_hud_size">サイズ</string>
+    <string name="performance_hud_size_small">S</string>
+    <string name="performance_hud_size_medium">M</string>
+    <string name="performance_hud_size_large">L</string>
+    <string name="performance_hud_background_opacity">背景の不透明度</string>
+    <string name="performance_hud_color_intensity">色の濃さ</string>
+    <string name="performance_hud_text_outline">テキストのアウトライン</string>
+    <string name="performance_hud_percentage_value">%1$d%%</string>
+    <string name="performance_hud_metrics">表示されるメトリクス</string>
+    <string name="performance_hud_frame_rate">フレームレート</string>
+    <string name="performance_hud_frame_rate_graph">FPSグラフ</string>
+    <string name="performance_hud_cpu_usage">CPU使用率</string>
+    <string name="performance_hud_cpu_usage_graph">CPUグラフ</string>
+    <string name="performance_hud_gpu_usage">GPU使用率</string>
+    <string name="performance_hud_gpu_usage_graph">GPUグラフ</string>
+    <string name="performance_hud_ram_usage">RAMの使用量</string>
+    <string name="performance_hud_battery_level">バッテリー残量</string>
+    <string name="performance_hud_power_draw">消費電力</string>
+    <string name="performance_hud_runtime_left">残りランタイム</string>
+    <string name="performance_hud_battery_temperature">バッテリー温度</string>
+    <string name="performance_hud_clock_time">時計の時間</string>
+    <string name="performance_hud_cpu_temperature">CPU温度</string>
+    <string name="performance_hud_gpu_temperature">GPU温度</string>
+
+    <!-- Controller Binding Dialog -->
+
+    <!-- Element Editor Dialog -->
+
+    <!-- Shooter Mode -->
+
+    <!-- Physical Controller Config -->
+
+    <!-- Toast -->
+
+    <!-- Settings -->
+
+    <!-- Library & Game Management -->
+
+    <!-- App Filter -->
+
+    <!-- Login & Connection -->
+
+    <!--Game Feedback Dialog -->
+
+    <!-- Profile & Menu -->
+    <string name="close">近い</string>
+
+    <!-- System menu platform actions -->
+
+    <!-- Container Configuration: General -->
+
+    <!-- Container Configuration: Graphics -->
+
+    <!-- Container Configuration: Emulation -->
+
+    <!-- Container Configuration: Input -->
+    <string name="shooter_mode_on">マウスを有効にする</string>
+    <string name="shooter_mode_off">スティックを有効にする</string>
+    <!-- Gesture Settings Dialog -->
+
+    <!-- Container Configuration: Rendering -->
+
+    <!-- Container Configuration: Management -->
+
+    <!-- Dialogs -->
+
+    <!-- Driver Manager -->
+
+    <!-- Contents Manager -->
+
+    <!-- Settings -->
+
+    <!-- Settings: Performance Group -->
+
+    <!-- Settings: Emulation Group -->
+
+    <!-- Settings: Debug Group -->
+
+    <!-- Settings: Info Group -->
+
+    <!-- Settings: Interface Group -->
+
+    <!-- Settings: Downloads Group -->
+
+    <!-- Settings: Storage Manager -->
+
+    <!-- Login Screen -->
+
+    <!-- Generic/Reusable strings -->
+
+    <!-- Connecting to Servers Screen -->
+
+    <!-- LibraryAppScreen: Dialogs -->
+
+    <!-- LibraryAppScreen: Toast Messages -->
+
+    <!-- LibraryAppScreen: UI Labels -->
+
+    <!-- PluviaMain: Update & App Info -->
+
+    <!-- PluviaMain: Game Launch -->
+
+    <string name="main_installing_glibc">glibc コンポーネントをインストールしています...</string>
+    <string name="main_installing_bionic">Bionic コンポーネントをインストールしています...</string>
+    <string name="main_loading">読み込み中...</string>
+    <string name="download_failed_title">ダウンロードに失敗しました</string>
+    <string name="download_failed_message">必要なファイルをダウンロードできませんでした。ネットワーク接続を確認して、もう一度試してください。</string>
+    <string name="install_failed_title">インストールに失敗しました</string>
+    <string name="install_failed_message">システムファイルをインストールできませんでした。もう一度試してください。問題が解決しない場合は、別のネットワークを試すか、VPN を使用してください。</string>
+
+    <!-- PluviaMain: Session Conflicts -->
+
+    <!-- PluviaMain: Save Conflicts -->
+
+    <!-- PluviaMain: Sync Errors -->
+
+    <!-- PluviaMain: Pending Operations -->
+
+    <!-- Container Config Dialog -->
+
+    <!-- Libraries Dialog -->
+
+    <!-- Chat Screen -->
+
+    <!-- Library Components -->
+
+    <!-- Best Config Compatibility Messages -->
+
+    <!-- Best Config Toast Messages -->
+    <string name="back">戻る</string>
+
+    <!-- Options Panel -->
+
+    <!-- Game Options Panel -->
+
+    <!-- System Menu -->
+
+    <!-- Gamepad Actions -->
+
+    <!-- Search -->
+
+    <!-- Two Factor Auth -->
+
+    <!-- Contents Manager -->
+
+    <!-- Driver Manager -->
+
+    <!-- Settings Interface -->
+
+    <!-- Settings Screen -->
+
+    <!-- Contents Install Finish -->
+
+    <!-- Library Status -->
+    <!-- Wine/Proton Manager -->
+
+    <!-- Wine/Proton Manager - Status Messages -->
+
+    <!-- Amazon Games Integration -->
+
+    <!-- Workshop -->
+
+    <!-- App option menu labels -->
+    <!-- Recommendations -->
+    <!-- LSFG Frame Generation -->
+    <string name="lsfg_multiplier">フレーム乗数</string>
+    <string name="lsfg_flow_scale">流量スケール</string>
+    <string name="lsfg_flow_scale_desc">低いほど安定します。高いほどスムーズになりますが、アーティファクトが発生する可能性があります。</string>
+    <string name="lsfg_performance_mode">パフォーマンスモード</string>
+    <string name="lsfg_present_mode">プレゼントモード</string>
+    <string name="lsfg_present_mode_desc">Mailbox を推奨します。FIFO は出力フレームレート（fps上限×倍率）が画面のリフレッシュレートと一致する場合にも使えますが、リフレッシュレートを下回ると揺れて見えることがあります。</string>
+    <string name="lsfg_backend">バックエンド</string>
+    <string name="lsfg_backend_desc">Legacy はゲーム内で lsfg-vk レイヤーを実行します。Native は WoW Forever のレンダラーでフレーム生成を実行します。</string>
+    <string name="lsfg_backend_legacy">Legacy（レイヤー）</string>
+    <string name="lsfg_backend_native">Native（レンダラー）</string>
+    <string name="lsfg_performance_mode_desc">スループットを上げるために品質を下げる</string>
+    <!-- Game Launch Tips -->
+
+    <!-- Shooter Mode Improvements -->
+
+    <!-- Sponsorship (featured slot) -->
+    <!-- Bionic FG (AI) Frame Generation -->
+
+    <!-- Power Control -->
+
+    <!-- ForeverGo -->
+    <string name="fw_1_s_installed">%1$s インストール済み</string>
+    <string name="fw_1_s_installed_2_s_updates">%1$s インストール済み · %2$s 件の更新</string>
+    <string name="fw_64_bit_arm_processor">64ビット ARM プロセッサ</string>
+    <string name="fw_a_new_version_of_wow_foreverywhere_is">ForeverGo の新しいバージョンがあります。</string>
+    <string name="fw_a_select_b_back">"A  選択      B  戻る"</string>
+    <string name="fw_about">情報</string>
+    <string name="fw_about_project">Blizzard Entertainment とは無関係の非公式コミュニティプロジェクトです。ゲームは Blizzard 自身のサーバーからダウンロードされ、お客様ご自身の Battle.net アカウントが必要です。jaredgei/wow-forever-android (GPL-3.0) をベースにしています。</string>
+    <string name="fw_account">アカウント</string>
+    <string name="fw_account_name">アカウント名</string>
+    <string name="fw_add_addon">アドオンを追加</string>
+    <string name="fw_add_addon_explanation">GitHub リポジトリのリンクを貼り付けるか、この端末にある CurseForge または GitHub アドオンの .zip を選択してください。</string>
+    <string name="fw_add_an_addon">アドオンを追加</string>
+    <string name="fw_addon_accept">承認</string>
+    <string name="fw_addon_action_done">%1$s: 完了しました。</string>
+    <string name="fw_addon_action_failed">%1$s に失敗しました: %2$s</string>
+    <string name="fw_addon_dismiss">閉じる</string>
+    <string name="fw_addon_dismissing">%1$s の候補を閉じています</string>
+    <string name="fw_addon_file_unreadable">ファイルを開けませんでした</string>
+    <string name="fw_addon_for_classic">Classic 向けです。Forever では動作しない場合があります。</string>
+    <string name="fw_addon_for_forever">WoW Forever 向け</string>
+    <string name="fw_addon_for_version">%1$s 向け</string>
+    <string name="fw_addon_installing">%1$s をインストール中</string>
+    <string name="fw_addon_installing_link">リンクからインストール中</string>
+    <string name="fw_addon_job_downloading">%1$s MB をダウンロード中</string>
+    <string name="fw_addon_job_downloading_of">%1$s / %2$s MB をダウンロード中</string>
+    <string name="fw_addon_job_failed">失敗</string>
+    <string name="fw_addon_job_failed_because">前回の試行に失敗しました: %1$s</string>
+    <string name="fw_addon_job_percent">%1$d%%</string>
+    <string name="fw_addon_job_queued">待機中</string>
+    <string name="fw_addon_job_unpacking">展開中</string>
+    <string name="fw_addon_jobs_failed">%1$d 件失敗 (%2$s)</string>
+    <string name="fw_addon_jobs_installed">%1$d 件インストール済み</string>
+    <string name="fw_addon_jobs_installing">アドオンをインストール中 · %1$d / %2$d 完了</string>
+    <string name="fw_addon_jobs_updated">%1$d 件更新済み</string>
+    <string name="fw_addon_jobs_updating">アドオンを更新中 · %1$d / %2$d 完了</string>
+    <string name="fw_addon_linking">%1$s をリンク中</string>
+    <string name="fw_addon_not_linked">未リンク</string>
+    <string name="fw_addon_downloads">%1$s ダウンロード</string>
+    <string name="fw_addon_not_linked_explanation">このアドオンは CurseForge にも GitHub にもリンクされていないため、詳細や更新は表示されません。CurseForge で探してリンクしてください。</string>
+    <string name="fw_addon_other">その他…</string>
+    <string name="fw_addon_pick_project">%1$s が属する CurseForge のアドオンを選択してください。</string>
+    <string name="fw_addon_removing">%1$s を削除中</string>
+    <string name="fw_addon_sites_unreachable">アドオンのサイトに接続できませんでした。接続を確認してください。</string>
+    <string name="fw_addon_suggestion">%2$s 作成の %1$s にリンクしますか？(CurseForge)</string>
+    <string name="fw_addon_updating">%1$s を更新中</string>
+    <string name="fw_addon_version_unknown">ゲームバージョンが記載されていません。%1$s では動作しない場合があります。</string>
+    <string name="fw_addon_version_unknown_forever">ゲームバージョンが記載されていません。Forever では動作しない場合があります。</string>
+    <string name="fw_addons">アドオン</string>
+    <string name="fw_addons_installed_count">インストール済み %1$s</string>
+    <string name="fw_addons_require_game">先に %1$s をインストールするか検索してください。アドオンはゲームのフォルダに入ります。</string>
+    <string name="fw_adopted_storage_path_too_long">内部ストレージとして設定された SD カードにアプリがインストールされていると、ゲームを起動できません。パスがゲームのウィンドウには長すぎるためです。アプリを端末本体のストレージに移動して (設定 > アプリ > ForeverGo > ストレージ > 変更)、もう一度お試しください。</string>
+    <string name="fw_all_categories">すべてのカテゴリ</string>
+    <string name="fw_all_game_data_is_on_this_device">ゲームデータはすべてこの端末にあるため、プレイ中にワールドデータをダウンロードしません。ゲームの更新後は、新しいファイルだけがダウンロードされます。</string>
+    <string name="fw_allow_app_installs">アプリのインストールを許可</string>
+    <string name="fw_allow_file_access">ファイルアクセスを許可</string>
+    <string name="fw_allowed">許可済み</string>
+    <string name="fw_also_installs">あわせてインストール</string>
+    <string name="fw_app">アプリ</string>
+    <string name="fw_app_1_s_available">アプリ %1$s が利用可能</string>
+    <string name="fw_app_update">アプリの更新</string>
+    <string name="fw_app_update_1_s">アプリの更新 %1$s</string>
+    <string name="fw_app_update_download_failed">更新のダウンロードに失敗しました</string>
+    <string name="fw_app_update_downloading_message">この表示を隠してアプリを使い続けられます。ダウンロードが完了すると、Android のインストール画面が開きます。</string>
+    <string name="fw_app_update_downloading_title">%1$s をダウンロード中</string>
+    <string name="fw_app_update_megabytes">%1$d / %2$d MB</string>
+    <string name="fw_app_update_progress">ダウンロード中 %1$d%%</string>
+    <string name="fw_app_v_1_s">アプリ v%1$s</string>
+    <string name="fw_automatic_for_this_device">自動、この端末向け</string>
+    <string name="fw_back">戻る</string>
+    <string name="fw_back_2">戻る</string>
+    <string name="fw_back_to_list">一覧に戻る</string>
+    <string name="fw_battle_net_login">Battle.net ログイン</string>
+    <string name="fw_bgs_attempt_inactive">Battle.net のサインイン試行は有効ではなくなりました。</string>
+    <string name="fw_bgs_connection_closed">Battle.net がサインイン接続を閉じました。もう一度お試しください。</string>
+    <string name="fw_bgs_connection_ended">Battle.net との接続が終了しました。接続を確認して、もう一度お試しください。</string>
+    <string name="fw_bgs_identity_unavailable">インストール済みのクライアントまたは端末の識別情報を利用できません。</string>
+    <string name="fw_bgs_invalid_message">Battle.net から無効なプロトコルメッセージが返されました。</string>
+    <string name="fw_bgs_no_browser_sign_in">Battle.net がブラウザでのサインインを提供しませんでした。</string>
+    <string name="fw_bgs_no_response">Battle.net が時間内に応答しませんでした。もう一度お試しください。</string>
+    <string name="fw_bgs_not_accepted">Battle.net がサインインを受け付けませんでした。もう一度サインインしてください。</string>
+    <string name="fw_bgs_queue_timeout">Battle.net のログイン待機に時間がかかりすぎました。しばらくしてからもう一度お試しください。</string>
+    <string name="fw_bgs_ticket_invalid">ブラウザのサインインチケットが無効です。</string>
+    <string name="fw_bgs_unsupported_challenge">Battle.net が未対応のサインイン認証を要求しています。</string>
+    <string name="fw_blocked_login">ブロックされたログイン</string>
+    <string name="fw_booting_game">World of Warcraft を起動中...</string>
+    <string name="fw_browse">探す</string>
+    <string name="fw_browse_and_install_addons">アドオンを探してインストール</string>
+    <string name="fw_browser_login_bad_address">Battle.net が未対応のサインイン用アドレスを返しました。</string>
+    <string name="fw_browser_login_bad_redirect">サインインが未対応のアドレスを開こうとしました。キャンセルして、もう一度お試しください。</string>
+    <string name="fw_browser_login_build_unavailable">Battle.net はまだこのゲームビルドを受け付けていません。しばらくしてからもう一度お試しください。</string>
+    <string name="fw_browser_login_failed">Battle.net のサインインに失敗しました。もう一度お試しください。</string>
+    <string name="fw_browser_login_finishing">Battle.net のサインインを完了しています…</string>
+    <string name="fw_browser_login_forever_only">このサインインページは WoW Forever でのみ動作し、他のゲームバージョンでは動作しません。</string>
+    <string name="fw_browser_login_helper_stopped">サインインが完了する前に Wine のログインヘルパーが停止しました (ステータス %1$d)。ゲームフォルダ内の _forever_/Logs/BrowserLogin.log を確認してください。</string>
+    <string name="fw_browser_login_insecure">サインインページの安全な接続を確認できませんでした。</string>
+    <string name="fw_browser_login_launching">Battle.net セッションで WoW を起動中…</string>
+    <string name="fw_browser_login_load_failed">サインインページを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="fw_browser_login_no_build">ブラウザログイン用にインストール済みのゲームビルドを読み取れません。</string>
+    <string name="fw_browser_login_no_drive">ブラウザログイン用のゲームドライブが見つかりません。</string>
+    <string name="fw_browser_login_note">「プレイ」を押すと、Battle.net 自身のサインインページが開きます。そこでサインインし、求められるコードや確認を済ませると、サインインした状態でゲームが起動します。各ステップは、ゲームフォルダ内の _forever_/Logs/BrowserLogin.log に記録されます。</string>
+    <string name="fw_browser_login_page_failed">Battle.net がこのサインインページを完了できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="fw_browser_login_path_spaces">ブラウザログインでは、ゲームのパスにスペースを含めることはできません。</string>
+    <string name="fw_browser_login_prepare_failed">ブラウザログインを準備できません。</string>
+    <string name="fw_browser_login_protect_failed">ブラウザログインのリクエストを保護できません。</string>
+    <string name="fw_browser_login_rejected">Battle.net がサインインを拒否しました (ステータス %1$d)。</string>
+    <string name="fw_browser_login_remove_file">ブラウザログインを使用する前に、古い login.txt を削除してください。</string>
+    <string name="fw_browser_login_saved_password">サインインページは保存済みのパスワードを使用しませんが、Battle.net ログインの「ログイン情報を削除」をタップするまで、パスワードはこの端末に残ります。</string>
+    <string name="fw_browser_login_sign_out">Battle.net からサインアウト</string>
+    <string name="fw_browser_login_signed_out">サインアウトしました。次に「プレイ」を押すと、サインインページでどのアカウントを使うか確認されます。</string>
+    <string name="fw_browser_login_start_failed">ブラウザサインインでゲームを起動できませんでした。もう一度お試しいただくか、ランチャーでパスワードログインに戻してください。</string>
+    <string name="fw_browser_login_starting">Battle.net ブラウザログインを開始中…</string>
+    <string name="fw_browser_login_timeout">ブラウザログインがタイムアウトしました。もう一度お試しください。</string>
+    <string name="fw_browser_login_title">Battle.net ブラウザログイン</string>
+    <string name="fw_by_1_s">作成者: %1$s</string>
+    <string name="fw_can_t_log_in">ログインできませんか？</string>
+    <string name="fw_cancel">キャンセル</string>
+    <string name="fw_cancel_2">キャンセル</string>
+    <string name="fw_cancel_download">ダウンロードをキャンセル</string>
+    <string name="fw_category_action_bars">アクションバー</string>
+    <string name="fw_category_auction">オークション &amp; ゴールド</string>
+    <string name="fw_category_bags">バッグ &amp; 所持品</string>
+    <string name="fw_category_buffs">バフ &amp; クールダウン</string>
+    <string name="fw_category_chat">チャット &amp; ソーシャル</string>
+    <string name="fw_category_class">クラス</string>
+    <string name="fw_category_combat">戦闘 &amp; メーター</string>
+    <string name="fw_category_interface">インターフェース &amp; メディア</string>
+    <string name="fw_category_libraries">ライブラリ</string>
+    <string name="fw_category_map">マップ &amp; ナビゲーション</string>
+    <string name="fw_category_other">その他</string>
+    <string name="fw_category_pets">マウント &amp; ペット</string>
+    <string name="fw_category_professions">専門技能</string>
+    <string name="fw_category_pvp">PvP</string>
+    <string name="fw_category_quests">クエスト &amp; レベル上げ</string>
+    <string name="fw_category_raids">レイド &amp; ボス</string>
+    <string name="fw_category_tooltips">ツールチップ</string>
+    <string name="fw_category_unit_frames">ユニットフレーム</string>
+    <string name="fw_change_login">ログイン情報を変更</string>
+    <string name="fw_check_and_repair">チェックと修復</string>
+    <string name="fw_check_for_app_update">アプリの更新を確認</string>
+    <string name="fw_checking">確認中…</string>
+    <string name="fw_checking_for_game_updates">ゲームの更新を確認中…</string>
+    <string name="fw_choose_a_zip_file">.zip ファイルを選択</string>
+    <string name="fw_choose_another_file">別のファイルを選択</string>
+    <string name="fw_choose_folder">フォルダを選択</string>
+    <string name="fw_choose_lossless_dll">Lossless.dll を選択</string>
+    <string name="fw_choose_where_to_put_the_game_it">ゲームの保存先を選択してください。約 80 GB の空き容量が必要です。</string>
+    <string name="fw_clear">クリア</string>
+    <string name="fw_clear_data">データを消去</string>
+    <string name="fw_clear_data_confirmation">%1$s 内のワールドデータを、そのフォルダにあるすべての WoW バージョン分削除します。設定、アドオン、ログイン情報は残ります。ゲームはプレイ中にデータを再ダウンロードするため、最初の数回は読み込みが遅くなります。</string>
+    <string name="fw_clear_data_description">修復してもゲームの調子が悪い場合は、ワールドデータを削除してやり直してください。次に「プレイ」を押したときから、プレイ中に約 67 GB が再ダウンロードされます。設定、アドオン、ログイン情報は残ります。</string>
+    <string name="fw_clear_game_data">ゲームデータを消去</string>
+    <string name="fw_clear_game_data_2">ゲームデータを消去しますか？</string>
+    <string name="fw_clearing_game_data">ゲームデータを消去中…</string>
+    <string name="fw_close">閉じる</string>
+    <string name="fw_close_the_game_to_clear_its_data">データを消去するには、ゲームを終了してください。</string>
+    <string name="fw_configuring_container">%1$s コンテナを構成中…</string>
+    <string name="fw_connecting_blizzard">Blizzard CDN に接続中...</string>
+    <string name="fw_continue">続ける</string>
+    <string name="fw_controller_test">コントローラーテスト</string>
+    <string name="fw_controller_test_explanation">確認したいボタンを押してください。押すたびに、どのデバイスからの入力か、ゲームがそれをどう扱うかが下に表示されます。この画面を開いている間、ボタンはテスト専用になります。終了するには B を 2 秒間長押しするか、「戻る」をタップしてください。</string>
+    <string name="fw_controls">操作</string>
+    <string name="fw_controls_hint">タッチを選ぶと、画面上にスペルホイール、移動スティック、ボタンが表示されます。コントローラーを選ぶと、ゲームパッド用に画面が空きます。次に「プレイ」を押したときに反映されます。</string>
+    <string name="fw_couldn_t_put_the_report_together_try">レポートを作成できませんでした。もう一度お試しください。</string>
+    <string name="fw_couldn_t_reach_github_to_check_for">更新を確認するための GitHub に接続できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="fw_creating_prefix">初回起動用の環境を作成中…</string>
+    <string name="fw_current_install">現在のインストール</string>
+    <string name="fw_debug_logging_off">デバッグログ オフ</string>
+    <string name="fw_debug_logging_on">デバッグログ オン</string>
+    <string name="fw_debug_report_explanation">その他の問題については、デバッグログをオンにして問題を再現し、GitHub の issue でデバッグレポートを共有してください。ログがオンの間、ゲームは自動では起動しないため、アプリを開いてもゲームのログは置き換わりません。レポートには端末の情報、設定、ログが含まれます。メールアドレスと保存済みのログイン情報は除かれます。</string>
+    <string name="fw_device">端末</string>
+    <string name="fw_device_incompatible_gpu">Adreno GPU ではありません: ゲームには Snapdragon チップが必要です</string>
+    <string name="fw_device_welcome">%1$s、この端末で</string>
+    <string name="fw_download_all_game_data">すべてのゲームデータをダウンロード</string>
+    <string name="fw_download_and_install">ダウンロードしてインストール</string>
+    <string name="fw_download_complete">ダウンロードが完了しました。</string>
+    <string name="fw_download_everything">すべてダウンロード</string>
+    <string name="fw_download_language">%1$s をダウンロード</string>
+    <string name="fw_download_paused">ダウンロードを一時停止しました。</string>
+    <string name="fw_download_paused_everything_downloaded_so_far_is">ダウンロードを一時停止しました。ここまでにダウンロードした内容はすべて保持されます。</string>
+    <string name="fw_download_the_game_or_find_the_copy">ゲームをダウンロードするか、この端末にあるコピーを探します。</string>
+    <string name="fw_downloading_all_game_data">すべてのゲームデータをダウンロード中</string>
+    <string name="fw_downloading_language">言語ファイルをダウンロード中...</string>
+    <string name="fw_downloading_language_progress">言語ファイルをダウンロード中... %1$d%%</string>
+    <string name="fw_downloading_the_game">ゲームをダウンロード中</string>
+    <string name="fw_downloading_to">Blizzard のサーバーから %1$s にダウンロードしています。アプリを離れても、ダウンロードは続行され、進行状況が通知に表示されます。</string>
+    <string name="fw_downloading_wow_forever">WoW Forever をダウンロード中</string>
+    <string name="fw_email">メール</string>
+    <string name="fw_error_clear_data">ゲームデータを消去できませんでした: %1$s</string>
+    <string name="fw_error_save_login">ログイン情報をこの端末に保存できませんでした。ゲーム内でサインインすることは引き続き可能です。</string>
+    <string name="fw_error_wrong_game">このフォルダには %2$s ではなく %1$s が入っています。</string>
+    <string name="fw_everything_downloaded_so_far_is_kept_and">ここまでにダウンロードした内容は保持され、再試行すると中断したところから再開します。</string>
+    <string name="fw_extracting_dxvk">DXVK ARM64 を展開中…</string>
+    <string name="fw_extracting_proton">Proton 11 ARM64EC を展開中 (約 10 秒)…</string>
+    <string name="fw_files">ファイル</string>
+    <string name="fw_files_already_downloaded_are_kept_and_checked">ダウンロード済みのファイルは保持され、再試行時に確認されます。</string>
+    <string name="fw_find_an_existing_copy">既存のコピーを探す</string>
+    <string name="fw_find_game">ゲームを探す</string>
+    <string name="fw_find_game_permission">ゲームを検索してインストールするには、アプリに \"すべてのファイルへのアクセス\" が必要です。</string>
+    <string name="fw_find_on_curseforge">CurseForge で探す</string>
+    <string name="fw_finish_or_cancel_the_download_to_clear">ゲームデータを消去するには、ダウンロードを完了するかキャンセルしてください。</string>
+    <string name="fw_finishing_update">更新を完了しています...</string>
+    <string name="fw_first_start_note">ゲームを初めて起動すると、残りのワールドデータ (約 67 GB) がバックグラウンドで自動的にダウンロードされるため、最初の数回は読み込みが遅くなることがあります。Wi-Fi 接続中にログイン画面のまま待つと、早く完了します。</string>
+    <string name="fw_first_time_files">初回用ファイルをダウンロード中…</string>
+    <string name="fw_fix_a_blocked_login">ブロックされたログインを解決</string>
+    <string name="fw_folders">フォルダ</string>
+    <string name="fw_forget_login">ログイン情報を削除</string>
+    <string name="fw_found_installs">%1$d 件のインストールが見つかりました。再ダウンロードせずにそのまま使うには、1 つ選択してください。</string>
+    <string name="fw_frame_generation">フレーム生成</string>
+    <string name="fw_frame_generation_after_crash">前回、グラフィックスの更新を適用中にゲームがクラッシュしたため、今回の起動ではフレーム生成がオフです。次回から利用できます。</string>
+    <string name="fw_frame_generation_explanation">Lossless Scaling のフレーム生成 (LSFG) は、生成したフレームを追加してフレームレートを向上させます。代わりに、入力遅延がわずかに増えます。Steam にあるお客様ご自身の Lossless Scaling の Lossless.dll が必要です。PC では Steam/steamapps/common/Lossless Scaling にあります。それをこの端末にコピーして、ここで選択してください。ゲーム内メニュー (戻る) の LSFG タブで設定できます。</string>
+    <string name="fw_frame_generation_missing_shaders">この Lossless.dll にはフレーム生成シェーダーが含まれていないため、フレーム生成なしでゲームが起動します。最新の Steam 版 Lossless Scaling に入っているものを選択してください。</string>
+    <string name="fw_frame_generation_session_missing_shaders">このセッションではフレーム生成がオフです。お使いの Lossless.dll に必要なシェーダーがありません。設定で別のファイルを選択してください。</string>
+    <string name="fw_free_space">空き %1$.0f GB</string>
+    <string name="fw_from">取得元</string>
+    <string name="fw_full_download_explanation">ゲームは通常、プレイ中にワールドデータをダウンロードします。接続が遅いと、読み込み画面が長くなったり、文字やキャラクターが表示されなかったりします。代わりに今すぐすべてダウンロードします。Blizzard のサーバーから約 50 GB です。</string>
+    <string name="fw_game_account">ゲームアカウント</string>
+    <string name="fw_game_account_explanation">Battle.net のログインに WoW アカウントが複数ある場合 (WoW1 と WoW2 など) は、プレイするアカウントを選択してください。Battle.net アプリのアカウントメニューに一覧が表示されます。変更は次にゲームを起動したときに反映されます。</string>
+    <string name="fw_game_account_type_it">独自の名前で一覧にない場合は、下に入力してください。</string>
+    <string name="fw_game_files">ゲームファイル</string>
+    <string name="fw_game_files_repair_description">Blizzard のサーバーから %1$s をダウンロードします。修復はすべてのファイルを確認し、不足または破損しているものだけをダウンロードします。</string>
+    <string name="fw_game_language">ゲームの言語</string>
+    <string name="fw_game_language_explanation">ゲームのテキストと音声の言語です。ゲームにまだない言語は、先にダウンロードが必要で、その後その言語でゲームが起動します。</string>
+    <string name="fw_game_not_installed">ゲームが未インストールです</string>
+    <string name="fw_game_options">ゲームオプション</string>
+    <string name="fw_game_session_channel">ゲーム実行中</string>
+    <string name="fw_game_session_channel_description">World of Warcraft の実行中に表示され、アプリを切り替えても実行が維持されます。</string>
+    <string name="fw_game_session_text">ゲームは実行中です</string>
+    <string name="fw_game_session_exit">ゲームを終了</string>
+    <string name="fw_game_up_to_date">ゲームは最新です</string>
+    <string name="fw_game_update_1_s_available">ゲームの更新 %1$s が利用可能</string>
+    <string name="fw_game_version_unknown_offline">ゲームバージョン不明 (オフライン？)</string>
+    <string name="fw_get">入手</string>
+    <string name="fw_get_started">はじめる</string>
+    <string name="fw_gpu_profile">%1$s プロファイル</string>
+    <string name="fw_graphics_driver">グラフィックスドライバ</string>
+    <string name="fw_graphics_driver_add">ドライバを追加 (.zip)</string>
+    <string name="fw_graphics_driver_explanation">ゲームが動作する Vulkan ドライバです。「自動」は、この端末で最も適したものを選びます。変更後にゲームが起動しない、または表示がおかしい場合は、「自動」に戻してください。変更は次に「プレイ」を押したときに反映されます。</string>
+    <string name="fw_graphics_driver_invalid">このファイルはドライバではありません。meta.json を含む adrenotools ドライバの zip である必要があります。</string>
+    <string name="fw_graphics_driver_name_taken">%1$s という名前の組み込みドライバがすでにあります。zip 内の meta.json で名前を変更して、もう一度追加してください。</string>
+    <string name="fw_graphics_driver_read_failed">このファイルを読み取れませんでした。先に端末にコピーしてみてください。</string>
+    <string name="fw_graphics_driver_system">この端末標準のドライバ</string>
+    <string name="fw_graphics_driver_too_large">この zip はドライバにしては大きすぎます。</string>
+    <string name="fw_hide">隠す</string>
+    <string name="fw_hold_b_to_leave">B を長押しで終了</string>
+    <string name="fw_home">ホーム</string>
+    <string name="fw_home_franchise">World of Warcraft</string>
+    <string name="fw_how_it_works">仕組み</string>
+    <string name="fw_if_a_button_doesn_t_work_in">ゲーム内でボタンが動作しない場合は、コントローラーテストで、各ボタンが何を送信し、ゲームがそれを受け取っているかを確認できます。</string>
+    <string name="fw_in_the_game">ゲーム内</string>
+    <string name="fw_input_devices">入力デバイス</string>
+    <string name="fw_install">インストール</string>
+    <string name="fw_install_1_s">%1$s をインストール</string>
+    <string name="fw_install_1_s_2">%1$s をインストール</string>
+    <string name="fw_install_fresh">新規インストール</string>
+    <string name="fw_install_or_repair">インストールまたは修復</string>
+    <string name="fw_install_permission_message">更新をインストールするには、Android の許可が必要です。次の画面で \"このソースを許可\" をオンにしてください。</string>
+    <string name="fw_install_update">更新をインストール</string>
+    <string name="fw_installed">インストール済み</string>
+    <string name="fw_installing_driver">%1$s ドライバをインストール中…</string>
+    <string name="fw_internal_storage">内部ストレージ</string>
+    <string name="fw_later">後で</string>
+    <string name="fw_latest">最新</string>
+    <string name="fw_launch_anyway">そのまま起動</string>
+    <string name="fw_launch_client_downloaded">ゲームクライアントのファイルをダウンロードしました</string>
+    <string name="fw_launch_downloading_client">%1$s をダウンロード中 · %2$d/%3$d ファイル完了</string>
+    <string name="fw_launch_downloading_component">%1$s をダウンロード中…</string>
+    <string name="fw_launch_downloading_component_percent">%1$s をダウンロード中 · %2$d%%</string>
+    <string name="fw_launch_failed">起動に失敗しました</string>
+    <string name="fw_launch_looking_up_files">ゲームクライアントのファイルを検索中…</string>
+    <string name="fw_launch_preparing_component">%1$s を準備中…</string>
+    <string name="fw_launch_syncing_indexes">ゲームのインデックスを同期中 · %1$d/%2$d 処理済み</string>
+    <string name="fw_launch_version">ローンチバージョン</string>
+    <string name="fw_launch_version_available">ローンチバージョンが利用可能</string>
+    <string name="fw_launching_game">ゲームを起動中…</string>
+    <string name="fw_link">リンク</string>
+    <string name="fw_link_addon_to_this">%1$s をこれにリンク</string>
+    <string name="fw_live_servers_need_1_s_press_a">ライブサーバーには %1$s が必要です。A を押して更新してください。</string>
+    <string name="fw_live_servers_need_1_s_tap_to_update">ライブサーバーには %1$s が必要です。タップして更新してください。</string>
+    <string name="fw_loading_description">説明を読み込み中…</string>
+    <string name="fw_login_blocked_explanation">Blizzard は、アカウントでの利用実績がないネットワーク (モバイルデータや新しい Wi-Fi など) からのゲームログイン、または Wi-Fi とモバイルデータの両方を同時に経由するログインをブロックします。</string>
+    <string name="fw_login_blocked_hint">ログイン直後にゲームで BLZ51914400 または BLZ51914500 とともに \"接続が切断されました\" と表示された場合、Blizzard がサインインをブロックしています。</string>
+    <string name="fw_login_blocked_step_four">4. まだ BLZ51914500 が出ますか？パスワードが一致していません。「ログイン情報を変更」で入力し直してください。</string>
+    <string name="fw_login_blocked_step_one">1. Wi-Fi とモバイルデータを同時に使用する端末の設定 (設定、システム、ネットワークの「速度を優先してネットワークを最適化」など) をオフにします。</string>
+    <string name="fw_login_blocked_step_three">3. アプリに戻り、もう一度ゲームを起動します。</string>
+    <string name="fw_login_blocked_step_two">2. 「battle.net を開く」をタップし、同じ接続でそこにサインインします。</string>
+    <string name="fw_login_saved">ログイン情報を保存しました。</string>
+    <string name="fw_login_saved_on_this_device">ログイン情報はこの端末に保存済み</string>
+    <string name="fw_looking_on_internal_storage_and_sd_cards">内部ストレージと SD カードを検索中…</string>
+    <string name="fw_lossless_dll_added_a_change_applies_the">Lossless.dll を追加しました。変更は次にゲームを起動したときに反映されます。</string>
+    <string name="fw_lossless_invalid">このファイルは Lossless.dll ではありません。Lossless Scaling のフォルダにあるファイルを選択してください。</string>
+    <string name="fw_lossless_no_shaders">この Lossless.dll にはフレーム生成シェーダーが含まれていません。最新の Steam 版 Lossless Scaling に入っているものを使用してください。</string>
+    <string name="fw_lossless_read_failed">このファイルを読み取れませんでした。もう一度端末にコピーしてみてください。</string>
+    <string name="fw_move_a_stick_or_trigger_to_see">スティックまたはトリガーを動かすと、その位置が表示されます。</string>
+    <string name="fw_no_addons_installed_yet_switch_to_browse">インストール済みのアドオンはまだありません。「探す」に切り替えて見つけてください。</string>
+    <string name="fw_no_app_update_found">アプリの更新はありません。</string>
+    <string name="fw_no_copy_of_1_s_found_on">この端末に %1$s のコピーが見つかりません。</string>
+    <string name="fw_no_description">説明はありません。</string>
+    <string name="fw_no_game_files_at_1_s">%1$s にゲームファイルがありません。</string>
+    <string name="fw_no_installs_found_on_internal_storage_or">内部ストレージと SD カードにインストールが見つかりません。</string>
+    <string name="fw_no_login_saved">ログイン情報は未保存</string>
+    <string name="fw_no_login_saved_save_one_to_skip">ログイン情報が保存されていません。保存するとログイン画面を省略できます。保存しない場合は、毎回ゲーム内でサインインします。</string>
+    <string name="fw_no_presses_yet">まだ入力がありません。</string>
+    <string name="fw_not_now">今はしない</string>
+    <string name="fw_nothing_found_try_another_name">見つかりませんでした。別の名前をお試しください。</string>
+    <string name="fw_nothing_is_downloading">ダウンロード中のものはありません。</string>
+    <string name="fw_off">オフ</string>
+    <string name="fw_on">オン</string>
+    <string name="fw_on_a_slow_connection_this_can_take">接続が遅いと、一晩かかることがあります。開始して、夜間モードを開き、端末を充電器につないだままにしてください。</string>
+    <string name="fw_open_battle_net">battle.net を開く</string>
+    <string name="fw_open_on_1_s">%1$s で開く</string>
+    <string name="fw_open_settings">設定を開く</string>
+    <string name="fw_overnight_mode">夜間モード</string>
+    <string name="fw_password">パスワード</string>
+    <string name="fw_paste">貼り付け</string>
+    <string name="fw_paste_nothing">貼り付けるテキストがクリップボードにありません。</string>
+    <string name="fw_paste_pasting">まもなくゲームに貼り付けます。テキストボックスを選択したままにしてください。</string>
+    <string name="fw_pause">一時停止</string>
+    <string name="fw_play">プレイ</string>
+    <string name="fw_play_anyway">そのままプレイ</string>
+    <string name="fw_playing_another_version_of_wow">別のバージョンの WoW をプレイしていますか？</string>
+    <string name="fw_preparing">準備中</string>
+    <string name="fw_preparing_components">コンポーネントを準備中...</string>
+    <string name="fw_preparing_report">レポートを準備中…</string>
+    <string name="fw_press">押す</string>
+    <string name="fw_qm_end">終了</string>
+    <string name="fw_qm_open_hub">ForeverGo の設定を開く</string>
+    <string name="fw_qm_pad_keyboard">画面キーボード</string>
+    <string name="fw_qm_pad_voice">ボイスボタン</string>
+    <string name="fw_qm_tab_controller">コントローラー</string>
+    <string name="fw_qm_tab_effects">エフェクト</string>
+    <string name="fw_qm_tab_hud">HUD</string>
+    <string name="fw_qm_tab_lsfg">LSFG</string>
+    <string name="fw_qm_tab_tools">ツール</string>
+    <string name="fw_qm_ui_mode">UI モード</string>
+    <string name="fw_qm_ui_mode_auto">自動</string>
+    <string name="fw_qm_ui_mode_desktop">デスクトップ</string>
+    <string name="fw_qm_ui_mode_pad">コントローラー</string>
+    <string name="fw_qm_ui_mode_touch">タッチ</string>
+    <string name="fw_reading_build">ビルド %1$s を読み取り中...</string>
+    <string name="fw_reading_the_build_manifest">ビルドマニフェストを読み取り中…</string>
+    <string name="fw_reading_your_addons_folder">AddOns フォルダを読み取り中…</string>
+    <string name="fw_recommended">推奨</string>
+    <string name="fw_region">リージョン</string>
+    <string name="fw_region_eu">ヨーロッパ</string>
+    <string name="fw_region_kr">韓国</string>
+    <string name="fw_region_tw">台湾</string>
+    <string name="fw_region_us">アメリカ</string>
+    <string name="fw_remove">削除</string>
+    <string name="fw_repair_at">修復は %1$s 内のすべてのゲームファイルを確認し、不足または破損しているものだけをダウンロードします。</string>
+    <string name="fw_required_libraries_count">必須ライブラリ %1$d 件</string>
+    <string name="fw_resolution">解像度</string>
+    <string name="fw_restart_device_message">この端末は %1$s 日間起動し続けています。再起動せずに約 50 日が経過すると、ゲームの時計が止まります。ログインボタンが表示されなくなり、ワールドが固まったように見えます。端末を再起動してから、「プレイ」を押してください。</string>
+    <string name="fw_restart_your_device_first">先に端末を再起動してください</string>
+    <string name="fw_resume">再開</string>
+    <string name="fw_retry">再試行</string>
+    <string name="fw_return_to_setup">Start + Select + L2 + R2 でセットアップに戻る</string>
+    <string name="fw_save">保存</string>
+    <string name="fw_save_login">ログイン情報を保存</string>
+    <string name="fw_save_your_battle_net_email_and_password">Battle.net のメールアドレスとパスワードを保存すると、ゲームが自動的にログインします。これらはこの端末上で暗号化されます。認証コードは引き続きゲーム内で入力します。</string>
+    <string name="fw_saved">保存済み</string>
+    <string name="fw_saved_encrypted_on_this_device_wow_will">この端末に暗号化して保存済み。WoW は起動時に自動的にログインします。</string>
+    <string name="fw_sd_card_external_storage">SD カード / 外部ストレージ</string>
+    <string name="fw_search_this_device">この端末を検索</string>
+    <string name="fw_search_version_addons">%1$s のアドオンを検索…</string>
+    <string name="fw_searching">検索中…</string>
+    <string name="fw_selected">選択中</string>
+    <string name="fw_settings">設定</string>
+    <string name="fw_settings_controls_path">設定 › 操作</string>
+    <string name="fw_settings_game">ゲーム</string>
+    <string name="fw_settings_graphics">グラフィックス</string>
+    <string name="fw_setup">セットアップ</string>
+    <string name="fw_share_debug_report">デバッグレポートを共有</string>
+    <string name="fw_copy_diagnostics">診断情報をコピー</string>
+    <string name="fw_diagnostics_copied">診断情報をコピーしました。バグ報告に貼り付けてください。</string>
+    <string name="fw_share_results">結果を共有</string>
+    <string name="fw_sign_in">サインイン</string>
+    <string name="fw_sign_in_browser">Battle.net サインインページ (試験的)</string>
+    <string name="fw_sign_in_method">サインイン方法</string>
+    <string name="fw_sign_in_method_explanation">ゲームが Battle.net にサインインする方法です。ログイン直後に BLZ51914400 や “接続が切断されました” が繰り返し表示される場合は、Battle.net サインインページをお試しください。</string>
+    <string name="fw_sign_in_saved_login">保存済みのログイン情報 (メールアドレスとパスワード)</string>
+    <string name="fw_skip_for_now">今はスキップ</string>
+    <string name="fw_smart_graphics_summary">目標 FPS を維持しつつ、ゾーンごとに最適なグラフィックスにします</string>
+    <string name="fw_smart_graphics_title">Forever スマートグラフィックス</string>
+    <string name="fw_source">ソース</string>
+    <string name="fw_source_code_on_github">GitHub のソースコード</string>
+    <string name="fw_starting_wow">World of Warcraft を起動中</string>
+    <string name="fw_storage_permission_message">このフォルダにゲームをインストール、更新するには、Android の \"すべてのファイルへのアクセス\" が必要です。次の画面で \"すべてのファイルの管理を許可\" をオンにしてください。</string>
+    <string name="fw_streaming_note">今回ダウンロードするのはゲームプログラム (約 0.5 GB) です。ゲームを初めて起動すると、残りのワールドデータ (約 67 GB) がバックグラウンドで自動的にダウンロードされるため、最初の数回は読み込みが遅くなることがあります。Wi-Fi 接続中にログイン画面のまま待つと、早く完了します。</string>
+    <string name="fw_switch_now">今すぐ切り替え</string>
+    <string name="fw_switch_release_failed">ローンチバージョンに切り替えられませんでした: %1$s</string>
+    <string name="fw_switch_to_forever_version">Forever バージョンに切り替え</string>
+    <string name="fw_switch_to_launch_version">ローンチバージョンに切り替え</string>
+    <string name="fw_switching_release">ローンチバージョンに切り替え中...</string>
+    <string name="fw_tap_or_press_any_button_to_wake">タップまたは任意のボタンを押して復帰します。</string>
+    <string name="fw_the_author_doesn_t_allow_downloads_through">作者は他のアプリ経由でのダウンロードを許可していません。ページを開いて、そこから入手してください。</string>
+    <string name="fw_the_battle_net_region_you_play_in">プレイする Battle.net のリージョンです。変更は次にゲームを起動したときに反映されます。</string>
+    <string name="fw_the_download_stopped_1_s">ダウンロードが停止しました: %1$s</string>
+    <string name="fw_the_download_stopped_1_s_2">ダウンロードが停止しました: %1$s</string>
+    <string name="fw_the_download_stopped_1_s_3">ダウンロードが停止しました: %1$s</string>
+    <string name="fw_the_game_may_not_run_well_on">この端末ではゲームが快適に動作しない可能性があります。続行は可能です。</string>
+    <string name="fw_the_game_program_downloads_when_you_press">ゲームプログラムは「プレイ」を押したときにダウンロードされます。</string>
+    <string name="fw_the_game_s_choice">ゲームの選択に従う</string>
+    <string name="fw_the_size_the_game_runs_at_higher">ゲームを実行するサイズです。高いほど鮮明ですが、端末への負荷が大きくなります。変更は次にゲームを起動したときに反映されます。</string>
+    <string name="fw_this_app_installs_blizzard_s_wow_forever">このアプリは、Blizzard の WoW Forever クライアントのインストール、更新、アドオン管理、ゲームの起動を行います。WoW Forever が使える Battle.net アカウントが必要です。ここにある内容は Blizzard によるものではなく、非公式のコミュニティアプリです。</string>
+    <string name="fw_this_device">この端末</string>
+    <string name="fw_this_device_can_t_run_the_game">この端末ではゲームを実行できません</string>
+    <string name="fw_this_install_is_still_on_the_beta">このインストールはまだベータ版です。プレイを続けるには WoW Forever に切り替えてください。ゲームデータ、設定、アドオンは保持されるため、新しいゲームプログラムだけがダウンロードされます。</string>
+    <string name="fw_touch_addon_ui">タッチ操作向けのゲームウィンドウと HUD (以下のすべて)</string>
+    <string name="fw_touch_auto_loot">自動で拾う</string>
+    <string name="fw_touch_bag_scale">バッグのサイズ</string>
+    <string name="fw_touch_bags">バッグを左側にドッキングして拡大</string>
+    <string name="fw_touch_beacon">ウィンドウが開いていることをアプリに通知</string>
+    <string name="fw_touch_big_close">閉じるボタンを大きく</string>
+    <string name="fw_touch_big_nameplates">ネームプレートを大きく</string>
+    <string name="fw_touch_cast_on_down">ボタンを離したときではなく押したときに発動</string>
+    <string name="fw_touch_change_in_game">ゲーム内で変更: ForeverGo の設定 (/forevergo)</string>
+    <string name="fw_touch_chat_preview">チャットを数行に折りたたむ</string>
+    <string name="fw_touch_chat_preview_lines">表示するチャットの行数</string>
+    <string name="fw_touch_combined_bags">1 つにまとめたバッグ</string>
+    <string name="fw_touch_controls">タッチ操作</string>
+    <string name="fw_touch_controls_hint">次に「プレイ」を押したときに反映されます。ここで設定を変更すると、ゲーム内で /ftui により変更した内容もリセットされます。</string>
+    <string name="fw_touch_controls_subtitle">オーバーレイ、スペルホイール、ゲームウィンドウ、バッグ、HUD、操作感</string>
+    <string name="fw_touch_dim">ウィンドウの背後のゲーム画面を暗くする</string>
+    <string name="fw_touch_dim_alpha">暗さの強さ</string>
+    <string name="fw_touch_dock_left">ウィンドウを左側にドッキングして拡大</string>
+    <string name="fw_touch_feel_camera">ダイレクトカメラ、スムージングなし</string>
+    <string name="fw_touch_feel_targeting">ターゲットと操作をしやすく</string>
+    <string name="fw_touch_group_overlay">画面上の操作</string>
+    <string name="fw_touch_haptics">触覚フィードバック：ボタン、スティック最大入力、戦闘、体力低下、警告</string>
+    <string name="fw_touch_hide_tutorials">チュートリアルを隠す</string>
+    <string name="fw_touch_hud">ゲーム HUD を画面上の操作から離して配置</string>
+    <string name="fw_touch_hud_buffs">バフとデバフ</string>
+    <string name="fw_touch_hud_chat">チャットウィンドウ</string>
+    <string name="fw_touch_hud_hide_bars">標準のアクションバーを隠す</string>
+    <string name="fw_touch_hud_micro_menu">マイクロメニュー</string>
+    <string name="fw_touch_hud_minimap">ミニマップ</string>
+    <string name="fw_touch_hud_tracker">クエストトラッカー</string>
+    <string name="fw_touch_hud_unit_frames">プレイヤー、ターゲット、詠唱バーのフレームを配置</string>
+    <string name="fw_touch_item_menu">ツールチップなしで、アイテムメニューを大きく</string>
+    <string name="fw_touch_kb_swipe">3 本指タップでキーボード、4 本指タップでクイックメニューを開く</string>
+    <string name="fw_touch_key_buttons">ジャンプと使用ボタン</string>
+    <string name="fw_touch_key_size">ジャンプと使用ボタンのサイズ</string>
+    <string name="fw_touch_less">少なく</string>
+    <string name="fw_touch_mic">ボイスボタン</string>
+    <string name="fw_touch_mod_latch">Shift、Ctrl、Alt をラッチ</string>
+    <string name="fw_touch_more">多く</string>
+    <string name="fw_touch_off">オフ</string>
+    <string name="fw_touch_on">オン</string>
+    <string name="fw_touch_one_window">一度に 1 つのウィンドウのみ開く</string>
+    <string name="fw_touch_pad_handoff">コントローラー接続時にこれらの操作を隠す</string>
+    <string name="fw_touch_pad_style">コントローラー接続中のゲームパッド用インターフェーススタイル</string>
+    <string name="fw_touch_pet_cluster">ペットボタン</string>
+    <string name="fw_touch_quest_box">ForeverGo のクエストボックスを使用</string>
+    <string name="fw_touch_quick_buttons">クイックボタン</string>
+    <string name="fw_touch_stick">移動スティック</string>
+    <string name="fw_touch_stick_autorun">スティックを前に大きく倒すと自動走行</string>
+    <string name="fw_touch_stick_lock">スティックを固定：位置は動かず、エリア内のどこに触れても操作できます</string>
+    <string name="fw_touch_stick_size">移動スティックのサイズ</string>
+    <string name="fw_touch_touch_style">タッチでプレイ中のマウス用インターフェーススタイル</string>
+    <string name="fw_touch_two_finger_turn">2 本指：横にドラッグで回転、上下にドラッグでスクロール</string>
+    <string name="fw_touch_wheel">スペルホイール</string>
+    <string name="fw_touch_wheel_empty_fade">空のスロットを薄く表示</string>
+    <string name="fw_touch_wheel_fold">ターゲットがないとき 1 列目 (内側の 5 個) を隠す</string>
+    <string name="fw_touch_wheel_row3_hide">ターゲットがないとき 2 列目 (外側の 7 個) を隠す</string>
+    <string name="fw_touch_win_bank">銀行、メール、オークションハウス</string>
+    <string name="fw_touch_win_character">キャラクター、所持品、評判、通貨</string>
+    <string name="fw_touch_win_collections">コレクション、実績</string>
+    <string name="fw_touch_win_group">グループファインダー、レイド、冒険ガイド</string>
+    <string name="fw_touch_win_map">ワールドマップ、クエストログ</string>
+    <string name="fw_touch_win_menus">ゲームメニュー、設定</string>
+    <string name="fw_touch_win_npc">商人、トレーナー、クエスト、会話のダイアログ</string>
+    <string name="fw_touch_win_other">その他のウィンドウ</string>
+    <string name="fw_touch_win_side_fit">幅の広いウィンドウをドックに合わせて縮小</string>
+    <string name="fw_touch_win_social">フレンド、ギルド、チャットチャンネル</string>
+    <string name="fw_touch_win_spells">呪文書、タレント</string>
+    <string name="fw_touch_window_scale">ウィンドウのサイズ</string>
+    <string name="fw_troubleshooting">トラブルシューティング</string>
+    <string name="fw_try_again">もう一度試す</string>
+    <string name="fw_try_anyway">そのまま試す</string>
+    <string name="fw_unknown_error">不明なエラー</string>
+    <string name="fw_unknown_product">不明な製品</string>
+    <string name="fw_update">更新</string>
+    <string name="fw_update_all_count">すべて更新 (%1$d)</string>
+    <string name="fw_update_app">アプリを更新</string>
+    <string name="fw_update_failed">更新に失敗しました: %1$s</string>
+    <string name="fw_update_now">今すぐ更新</string>
+    <string name="fw_updating_game">ゲームファイルを更新中...</string>
+    <string name="fw_updating_game_progress">ゲームファイルを更新中 %1$d%%</string>
+    <string name="fw_use">使用</string>
+    <string name="fw_version_1_s">バージョン %1$s</string>
+    <string name="fw_version_1_s_is_available">バージョン %1$s が利用可能です。</string>
+    <string name="fw_version_and_language">"バージョン: %1$s  ·  言語: %2$s"</string>
+    <string name="fw_welcome">ようこそ</string>
+    <string name="fw_when_you_press_play_the_app_hands">「プレイ」を押すと、アプリはログイン情報を一時ファイルでゲームに渡し、ゲームが読み取った後すぐに、遅くとも 10 分後に消去します。</string>
+    <string name="fw_where_s_the_game">ゲームはどこ？</string>
+    <string name="fw_working">処理中…</string>
+    <string name="fw_wow_forever_has_launched_switch_this_beta">WoW Forever がローンチされました。このベータ版インストールをローンチバージョンに切り替えてください。ゲームデータ、設定、アドオンは再利用されるため、新しいゲームプログラムだけがダウンロードされます。</string>
+    <string name="fw_wow_forever_is_out">WoW Forever 登場</string>
+    <string name="fw_wow_forever_is_out_switch_in_game">WoW Forever 登場: 「ゲームファイル」で切り替え</string>
+    <string name="fw_wow_forever_needs_a_snapdragon_chip_with">WoW Forever には、Adreno GPU を搭載した Snapdragon チップが必要です。Android エミュレーターを含むこの端末では、ゲームを起動するとアプリがクラッシュする可能性が高いです。</string>
+    <string name="fw_you_can_change_the_region_once_the">ゲームの更新が完了したら、リージョンを変更できます。</string>
+    <string name="fw_you_can_leave_the_app_or_keep">ダウンロード中は、アプリを離れてもプレイを続けても構いません。新しいデータは、次にゲームを終了したときに適用されます。</string>
+    <string name="fw_your_email_and_password_are_saved_on">メールアドレスとパスワードは、Android キーストアで暗号化されてこの端末に保存されます。ゲームは自動的にログインします。認証コードは引き続きゲーム内で入力します。</string>
+    <string name="fw_browser_sign_in_on_play">プレイ時にブラウザでサインイン</string>
+    <string name="fw_touch_addon_settings">アドオンの設定</string>
+    <string name="fw_touch_stick_deadzone">スティックのデッドゾーン</string>
+    <string name="fw_layout_backups">レイアウトのバックアップ</string>
+    <string name="fw_layout_backups_explanation">起動のたびに、編集モードのレイアウトとキー割り当てが変わっていれば ForeverGo が保存します。最新の %1$d 件を保持します。</string>
+    <string name="fw_layout_backups_none">バックアップはまだありません。次回の起動時に保存されます。</string>
+    <string name="fw_restore_last_backup">最新のバックアップを復元</string>
+    <string name="fw_restore_from">バックアップを選んで復元…</string>
+    <string name="fw_restore_pick">復元するバックアップを選んでください。</string>
+    <string name="fw_restore_backup_title">%1$s のバックアップを復元しますか？</string>
+    <string name="fw_restore_backup_message">編集モードのレイアウトとキー割り当てがこのバックアップの状態に戻ります。先に WoW を終了してください。起動中のゲームは終了時に上書きします。</string>
+    <string name="fw_restore">復元</string>
+    <string name="fw_restore_done">バックアップを復元しました。次回の起動時にレイアウトが戻ります。</string>
+    <string name="fw_restore_game_running">WoW がまだ起動しています。ゲームを終了してから復元してください。</string>
+    <string name="fw_restore_failed">バックアップを復元できませんでした。</string>
+    <string name="fw_battery">バッテリー</string>
+    <string name="fw_battery_saver">放置中はバッテリーセーバー</string>
+    <string name="fw_battery_saver_hint">アプリがバックグラウンドのとき、読み込み画面、操作していないときにフレームレートを下げます。画面に触れると元の速度に戻ります。</string>
+    <string name="fw_battery_idle_after">放置とみなす時間</string>
+    <string name="fw_battery_seconds">%1$d秒</string>
+</resources>

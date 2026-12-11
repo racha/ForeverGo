@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a problem in ForeverGo
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: Samsung Galaxy S24
+    validations:
+      required: true
+  - type: input
+    id: soc
+    attributes:
+      label: SoC
+      description: The chip in the device, such as Snapdragon 8 Gen 3.
+      placeholder: Snapdragon 8 Gen 3
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "14"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ForeverGo version
+      description: Shown on the About screen.
+      placeholder: 1.5.0
+    validations:
+      required: true
+  - type: dropdown
+    id: input_mode
+    attributes:
+      label: Input mode
+      options:
+        - Touch
+        - Controller
+        - Keyboard
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What you did, and what ForeverGo did.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Attach a debug report. Turn on debug logging in Settings → Troubleshooting, reproduce the problem, then use Share debug report and attach the zip.

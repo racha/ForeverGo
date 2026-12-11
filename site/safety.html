@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Safety · ForeverGo</title>
+	<meta name="description" content="No backdoors: how to check a ForeverGo download.">
+	<link rel="icon" href="img/crest.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+	<header class="top">
+		<div class="wrap">
+			<a class="brand" href="index.html"><img src="img/crest.svg" alt="">ForeverGo</a>
+
+			<nav aria-label="Main">
+				<a href="index.html">Home</a>
+				<a href="guide.html">Guide</a>
+				<a href="devices.html">Devices</a>
+				<a href="upscaling.html">Upscaling</a>
+				<a href="addons.html">Addons</a>
+				<a href="faq.html">FAQ</a>
+				<a href="safety.html" aria-current="page">Safety</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="wrap page">
+		<h1>No backdoors</h1>
+
+		<p>You don't have to trust us. You can check.</p>
+
+		<div class="panel">
+			<h2>Open source</h2>
+			<p>All of ForeverGo's code is on <a href="https://github.com/racha/ForeverGo">GitHub</a> under GPL-3.0. A few small native parts come prebuilt from upstream projects; they are listed in the <a href="https://github.com/racha/ForeverGo/blob/main/THIRD_PARTY_NOTICES">third-party notices</a>.</p>
+		</div>
+
+		<div class="panel">
+			<h2>Built in public</h2>
+			<p>Every release is built by <a href="https://github.com/racha/ForeverGo/actions">GitHub Actions</a> from its public tag. The release page links to the build log.</p>
+		</div>
+
+		<div class="panel">
+			<h2>Check your download</h2>
+			<p>Each release lists the APK's SHA-256 in a <code>.sha256</code> file next to it. Compare:</p>
+			<pre><code>shasum -a 256 ForeverGo-&lt;tag&gt;.apk</code></pre>
+			<p>Then check who signed it. The certificate fingerprint must match:</p>
+			<pre><code>apksigner verify --print-certs ForeverGo-&lt;tag&gt;.apk</code></pre>
+			<p>Signer SHA-256: listed on every release page.</p>
+			<p>VirusTotal scan per release: linked on every release page.</p>
+		</div>
+
+		<h2>Permissions</h2>
+
+		<table>
+			<tr><th>Permission</th><th>Why</th></tr>
+			<tr><td>Internet, network and Wi-Fi state</td><td>Download the game and updates; check you're online.</td></tr>
+			<tr><td>All files access</td><td>Install and update the game in the folder you choose.</td></tr>
+			<tr><td>Storage (Android 10 only)</td><td>The same, on Android 10.</td></tr>
+			<tr><td>Microphone, audio settings</td><td>In-game voice chat (push-to-talk button) and game sound.</td></tr>
+			<tr><td>Foreground service, notifications, wake lock</td><td>Keep the game download and the game session running, and show their progress.</td></tr>
+			<tr><td>Install packages</td><td>Install an app update you chose to download.</td></tr>
+			<tr><td>Vibrate</td><td>Haptic feedback on the touch controls.</td></tr>
+		</table>
+
+		<h2>Where the app connects</h2>
+
+		<table>
+			<tr><th>Who</th><th>What for</th></tr>
+			<tr><td>Blizzard (<code>us.version.battle.net</code> and the CDN it names, Battle.net sign-in)</td><td>Download and update the game; sign in. The game itself talks to Blizzard's servers.</td></tr>
+			<tr><td>Blizzard art CDNs (<code>blz-contentstack-images.akamaized.net</code>, <code>forge.akamaized.net</code>)</td><td>Launcher artwork and game icons.</td></tr>
+			<tr><td>GitHub (<code>api.github.com</code>, <code>github.com</code>, <code>raw.githubusercontent.com</code>)</td><td>Check for and download app updates and release notes; the addon catalog.</td></tr>
+			<tr><td>CurseForge, through our proxy, and <code>edge.forgecdn.net</code></td><td>Search and download addons. The proxy only adds the API key.</td></tr>
+			<tr><td>GameNative (<code>downloads.gamenative.app</code>, an R2 mirror as fallback)</td><td>Runtime files, only if one isn't already in the app.</td></tr>
+		</table>
+
+		<p>No analytics, no ads, no trackers. See <a href="privacy.html">Privacy</a>.</p>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<nav aria-label="Footer">
+				<a href="privacy.html">Privacy</a>
+				<a href="terms.html">Terms</a>
+				<a href="legal.html">Legal</a>
+				<a href="https://github.com/racha/ForeverGo/blob/main/LICENSE">Licence (GPL-3.0)</a>
+				<a href="https://github.com/racha/ForeverGo/blob/main/THIRD_PARTY_NOTICES">Third-party notices</a>
+				<a href="https://github.com/racha/ForeverGo">GitHub</a>
+			</nav>
+
+			<p>ForeverGo is a fan project. It is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft, Battle.net and all game art are trademarks or copyrights of Blizzard Entertainment, Inc.</p>
+
+			<p>Made by <strong>HouseLegend</strong> · <a href="https://github.com/racha">github.com/racha</a> · <a href="https://www.curseforge.com/members/houselegend/projects">CurseForge</a>. Free and open source under GPL-3.0.</p>
+		</div>
+	</footer>
+</body>
+</html>

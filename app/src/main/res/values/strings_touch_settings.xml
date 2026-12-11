@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_touch_controls">Touch controls</string>
+    <string name="fw_touch_controls_hint">Applies the next time you press Play. Changing a setting here also resets anything you changed with /ftui in the game.</string>
+    <string name="fw_touch_group_overlay">On-screen controls</string>
+    <string name="fw_touch_on">On</string>
+    <string name="fw_touch_off">Off</string>
+    <string name="fw_touch_less">Less</string>
+    <string name="fw_touch_more">More</string>
+
+    <string name="fw_touch_stick">Movement stick</string>
+    <string name="fw_touch_stick_autorun">Auto-run by pushing the stick far forward</string>
+    <string name="fw_touch_stick_lock">Lock the stick: it stays put, a touch anywhere in its area drives it</string>
+    <string name="fw_touch_stick_size">Movement stick size</string>
+    <string name="fw_touch_key_buttons">Jump and Use buttons</string>
+    <string name="fw_touch_key_size">Jump and Use button size</string>
+    <string name="fw_touch_mod_latch">Shift, Ctrl and Alt buttons</string>
+    <string name="fw_touch_two_finger_turn">Two fingers: drag sideways to turn, up or down to scroll</string>
+    <string name="fw_touch_haptics">Haptics: buttons, full stick tilt, combat, low health and alerts</string>
+    <string name="fw_touch_pad_handoff">Hide these controls when a controller connects</string>
+    <string name="fw_touch_wheel">Spellwheel</string>
+    <string name="fw_touch_wheel_fold">Hide the 1st row (inner 5) with no target</string>
+    <string name="fw_touch_wheel_row3_hide">Hide the 2nd row (outer 7) with no target</string>
+    <string name="fw_touch_wheel_empty_fade">Show empty slots faintly</string>
+    <string name="fw_touch_quick_buttons">Quick buttons</string>
+    <string name="fw_touch_pet_cluster">Pet buttons</string>
+    <string name="fw_touch_cast_on_down">Cast when a button is pressed, not released</string>
+    <string name="fw_touch_mic">Voice button</string>
+    <string name="fw_touch_kb_swipe">Three-finger tap opens the keyboard, four-finger tap the Quick Menu</string>
+
+    <string name="fw_touch_addon_ui">Touch-friendly game windows and HUD (everything below)</string>
+    <string name="fw_touch_dock_left">Dock windows on the left, scaled up</string>
+    <string name="fw_touch_one_window">Open one window at a time</string>
+    <string name="fw_touch_window_scale">Window size</string>
+    <string name="fw_touch_dim">Dim the game behind a window</string>
+    <string name="fw_touch_dim_alpha">Dim strength</string>
+    <string name="fw_touch_big_close">Bigger close buttons</string>
+    <string name="fw_touch_win_character">Character, inventory, reputation, currency</string>
+    <string name="fw_touch_win_spells">Spellbook, talents</string>
+    <string name="fw_touch_win_map">World map, quest log</string>
+    <string name="fw_touch_win_social">Friends, guild, chat channels</string>
+    <string name="fw_touch_win_group">Group finder, raid, dungeon journal</string>
+    <string name="fw_touch_win_collections">Collections, achievements</string>
+    <string name="fw_touch_win_npc">Vendor, trainer, quest and gossip dialogs</string>
+    <string name="fw_touch_win_bank">Bank, mail, auction house</string>
+    <string name="fw_touch_win_menus">Game menu, settings</string>
+    <string name="fw_touch_win_other">Other windows</string>
+
+    <string name="fw_touch_win_side_fit">Shrink wide windows to fit the dock</string>
+    <string name="fw_touch_item_menu">Bigger item menu, without the tooltip</string>
+
+    <string name="fw_touch_bags">Dock bags on the left, scaled up</string>
+    <string name="fw_touch_combined_bags">One combined bag</string>
+    <string name="fw_touch_bag_scale">Bag size</string>
+
+    <string name="fw_touch_hud">Move the game HUD clear of the on-screen controls</string>
+    <string name="fw_touch_hud_tracker">Quest tracker</string>
+    <string name="fw_touch_quest_box">Use the ForeverGo quest box</string>
+    <string name="fw_touch_hud_minimap">Minimap</string>
+    <string name="fw_touch_hud_buffs">Buffs and debuffs</string>
+    <string name="fw_touch_hud_chat">Chat window</string>
+    <string name="fw_touch_hud_micro_menu">Micro menu</string>
+    <string name="fw_touch_hud_hide_bars">Hide the stock action bars</string>
+    <string name="fw_touch_hud_unit_frames">Place the player, target and cast bar frames</string>
+
+    <string name="fw_touch_chat_preview">Fold chat to a few lines</string>
+    <string name="fw_touch_chat_preview_lines">Chat lines shown</string>
+    <string name="fw_touch_touch_style">Mouse interface style while playing by touch</string>
+    <string name="fw_touch_pad_style">Gamepad interface style while a controller is connected</string>
+    <string name="fw_touch_feel_targeting">Easier targeting and interacting</string>
+    <string name="fw_touch_feel_camera">Direct camera, no smoothing</string>
+    <string name="fw_touch_auto_loot">Loot automatically</string>
+    <string name="fw_touch_big_nameplates">Bigger nameplates</string>
+    <string name="fw_touch_hide_tutorials">Hide tutorials</string>
+    <string name="fw_touch_beacon">Tell the app when a window is open</string>
+    <string name="fw_touch_addon_settings">Addon settings</string>
+    <string name="fw_touch_stick_deadzone">Stick deadzone</string>
+</resources>

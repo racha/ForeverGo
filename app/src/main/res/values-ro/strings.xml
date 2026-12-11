@@ -1,0 +1,792 @@
+﻿<resources>
+    <string name="app_name">ForeverGo</string>
+    <string name="cancel">Anulează</string>
+
+    <!-- Library Tabs -->
+
+    <!-- Custom Games -->
+    <!--Winlator-->
+    <string name="stability">Stabilitate</string>
+    <string name="compatibility">Compatibilitate</string>
+    <string name="intermediate">Intermediar</string>
+    <string name="performance">Performanță</string>
+    <string name="unity">Unity</string>
+    <string name="unity_mono_bleeding_edge">Unity Mono Bleeding Edge</string>
+    <string name="denuvo">Denuvo</string>
+    <string name="extreme">Extreme</string>
+    <!-- Winlator: Win Components -->
+    <string name="ok">OK</string>
+    <string name="game_executable_not_found_title">Nu se poate porni</string>
+    <string name="game_executable_not_found">Executabilul nu a putut fi selectat automat. Setează calea executabilului în setările containerului.</string>
+    <string name="tools_wine_processes_running_hint">%1$d în execuție, atinge/clic pe un proces pentru a-l închide</string>
+    <string name="tools_wine_processes_empty">Niciun EXE în execuție detectat.</string>
+    <string name="exit_game">Ieșire</string>
+    <string name="keyboard">Tastatură</string>
+    <string name="resume_game">Reia jocul</string>
+    <string name="quick_menu_title">Meniu rapid</string>
+    <string name="quick_menu_back">Înapoi</string>
+    <string name="display_brightness">Luminozitatea ecranului</string>
+    <string name="screen_effects_color_adjustments">Ajustări de culoare</string>
+    <string name="screen_effects_shader_toggles">Efecte shader</string>
+    <string name="screen_effects_brightness">Luminozitate</string>
+    <string name="screen_effects_contrast">Contrast</string>
+    <string name="screen_effects_gamma">Gamma</string>
+    <string name="screen_effects_toon">Contur toon</string>
+    <string name="screen_effects_toon_description">Adaugă contururi întunecate pentru un aspect cel-shading.</string>
+    <string name="screen_effects_fxaa">FXAA</string>
+    <string name="screen_effects_fxaa_description">Netezește marginile zimțate cu un efect ușor de anti-aliasing post-procesare.</string>
+    <string name="screen_effects_vivid">Vivid</string>
+    <string name="screen_effects_vivid_description">Adaugă bloom și un plus de contrast pentru o imagine mai puternică.</string>
+    <string name="screen_effects_crt">CRT</string>
+    <string name="screen_effects_crt_description">Adaugă linii de scanare și o ușoară aberație cromatică.</string>
+    <string name="screen_effects_ntsc">NTSC</string>
+    <string name="screen_effects_ntsc_description">Adaugă distorsiune retro de televizor compozit, scurgere de culoare și linii de scanare.</string>
+    <string name="screen_effects_reset">Resetează</string>
+    <string name="performance_hud">HUD de performanță</string>
+    <string name="performance_hud_description">Afișează sau ascunde suprapunerea din joc.</string>
+    <string name="performance_hud_fps_limiter">Limitator FPS</string>
+    <string name="performance_hud_fps_limiter_target">FPS țintă</string>
+    <string name="performance_hud_fps_limiter_value">%1$d FPS</string>
+    <string name="performance_hud_fps_limiter_lsfg_base">Limitează rata de bază. Rata de pe ecran este limita înmulțită cu multiplicatorul LSFG.</string>
+    <string name="performance_hud_presets">Presetări</string>
+    <string name="performance_hud_preset_fps_only">1</string>
+    <string name="performance_hud_preset_essential">2</string>
+    <string name="performance_hud_preset_battery">3</string>
+    <string name="performance_hud_preset_full">4</string>
+    <string name="performance_hud_appearance">Aspect</string>
+    <string name="performance_hud_size">Dimensiune</string>
+    <string name="performance_hud_size_small">S</string>
+    <string name="performance_hud_size_medium">M</string>
+    <string name="performance_hud_size_large">L</string>
+    <string name="performance_hud_background_opacity">Opacitatea fundalului</string>
+    <string name="performance_hud_color_intensity">Intensitatea culorii</string>
+    <string name="performance_hud_text_outline">Conturul textului</string>
+    <string name="performance_hud_percentage_value">%1$d%%</string>
+    <string name="performance_hud_metrics">Metrici afișați</string>
+    <string name="performance_hud_frame_rate">Rată de cadre</string>
+    <string name="performance_hud_frame_rate_graph">Grafic FPS</string>
+    <string name="performance_hud_cpu_usage">Utilizare CPU</string>
+    <string name="performance_hud_cpu_usage_graph">Grafic CPU</string>
+    <string name="performance_hud_gpu_usage">Utilizare GPU</string>
+    <string name="performance_hud_gpu_usage_graph">Grafic GPU</string>
+    <string name="performance_hud_ram_usage">Utilizare RAM</string>
+    <string name="performance_hud_battery_level">Nivel baterie</string>
+    <string name="performance_hud_power_draw">Consum de energie</string>
+    <string name="performance_hud_runtime_left">Timp rămas</string>
+    <string name="performance_hud_battery_temperature">Temperatura bateriei</string>
+    <string name="performance_hud_clock_time">Ora</string>
+    <string name="performance_hud_cpu_temperature">Temperatura CPU</string>
+    <string name="performance_hud_gpu_temperature">Temperatura GPU</string>
+
+    <!-- Controller Binding Dialog -->
+
+    <!-- Element Editor Dialog -->
+
+    <!-- Physical Controller Config -->
+
+    <!-- Toast -->
+
+    <!-- Settings -->
+
+    <!-- Library & Game Management -->
+
+    <!-- App Filter -->
+
+    <!-- Login & Connection -->
+
+    <!--Game Feedback Dialog -->
+
+    <!-- Profile & Menu -->
+	<string name="close">Închide</string>
+
+    <!-- System menu platform actions -->
+
+    <!-- Container Configuration: General -->
+
+    <!-- Container Configuration: Graphics -->
+
+    <!-- Container Configuration: Emulation -->
+
+    	<!-- Container Configuration: Input -->
+	<string name="shooter_mode_on">Activează mouse-ul</string>
+	<string name="shooter_mode_off">Activează stick-urile</string>
+
+	<!-- Gesture Settings Dialog -->
+
+	<!-- Shooter Mode -->
+
+	<!-- Container Configuration: Rendering -->
+
+	<!-- Container Configuration: Management -->
+
+	<!-- Dialogs -->
+
+	<!-- Driver Manager -->
+
+	<!-- Contents Manager -->
+
+	<!-- Settings -->
+
+	<!-- Settings: Performance Group -->
+
+	<!-- Settings: Emulation Group -->
+
+	<!-- Settings: Debug Group -->
+
+	<!-- Settings: Info Group -->
+
+	<!-- Settings: Interface Group -->
+
+	<!-- Settings: Downloads Group -->
+
+	<!-- Login Screen -->
+
+	<!-- Generic/Reusable strings -->
+
+	<!-- Connecting to Servers Screen -->
+
+	<!-- LibraryAppScreen: Dialogs -->
+
+	<!-- LibraryAppScreen: Toast Messages -->
+
+	<!-- LibraryAppScreen: UI Labels -->
+
+	<!-- PluviaMain: Update & App Info -->
+
+	<!-- PluviaMain: Game Launch -->
+	<string name="main_installing_glibc">Se instalează componente glibc...</string>
+	<string name="main_installing_bionic">Se instalează componente Bionic...</string>
+	<string name="main_loading">Se încarcă...</string>
+
+	<!-- PluviaMain: Session Conflicts -->
+
+	<!-- PluviaMain: Save Conflicts -->
+
+	<!-- PluviaMain: Sync Errors -->
+
+	<!-- PluviaMain: Pending Operations -->
+
+	<!-- Container Config Dialog -->
+
+	<!-- Libraries Dialog -->
+
+	<!-- Chat Screen -->
+
+	<!-- Library Components -->
+
+	<!-- Best Config Compatibility Messages -->
+
+	<!-- Best Config Toast Messages -->
+	<string name="back">Înapoi</string>
+
+	<!-- Options Panel -->
+
+	<!-- Game Options Panel -->
+
+	<!-- System Menu -->
+
+	<!-- Gamepad Actions -->
+
+	<!-- Search -->
+
+	<!-- Two Factor Auth -->
+
+	<!-- Contents Manager -->
+
+	<!-- Driver Manager -->
+
+	<!-- Settings Interface -->
+
+	<!-- Settings Screen -->
+
+	<!-- Contents Install Finish -->
+
+	<!-- Library Status -->
+
+	<!-- Wine/Proton Manager -->
+
+	<!-- Wine/Proton Manager - Status Messages -->
+
+	<!-- Amazon Games Integration -->
+
+    <!-- Library: source not logged in splash -->
+    <string name="download_failed_title">Descărcarea a eșuat</string>
+    <string name="download_failed_message">Un fișier necesar nu a putut fi descărcat. Verifică conexiunea la rețea și încearcă din nou.</string>
+    <string name="install_failed_title">Instalarea a eșuat</string>
+    <string name="install_failed_message">Fișierele de sistem nu au putut fi instalate. Încearcă din nou. Dacă problema persistă, încearcă o altă rețea sau folosește un VPN.</string>
+
+    <!-- Workshop -->
+
+    <!-- Recommendations -->
+    <!-- HLTB (How Long To Beat) -->
+
+    <!-- LSFG-VK frame generation -->
+    <string name="lsfg_multiplier">Multiplicator cadre</string>
+    <string name="lsfg_flow_scale">Scară flux</string>
+    <string name="lsfg_flow_scale_desc">Mai mic este mai stabil; mai mare este mai fluid, dar poate produce artefacte.</string>
+    <string name="lsfg_performance_mode">Mod performanță</string>
+    <string name="lsfg_present_mode">Mod de prezentare</string>
+    <string name="lsfg_present_mode_desc">Mailbox este recomandat. FIFO funcționează și când rata de cadre de ieșire (limita fps × multiplicator) corespunde ratei de reîmprospătare a ecranului; sub aceasta, FIFO poate părea instabil.</string>
+    <string name="lsfg_backend">Backend</string>
+    <string name="lsfg_backend_desc">Legacy rulează stratul lsfg-vk în joc; Nativ rulează generarea de cadre în randorul WoW Forever</string>
+    <string name="lsfg_backend_legacy">Legacy (strat)</string>
+    <string name="lsfg_backend_native">Nativ (randor)</string>
+	<string name="lsfg_performance_mode_desc">Reduce calitatea pentru un debit mai mare</string>
+	<!-- Game Launch Tips -->
+
+    <!-- Frontend Sync Settings -->
+    <string name="screen_effects_upscaling">Scalare superioară</string>
+    <string name="screen_effects_basic_scaling">Scalare de bază</string>
+    <string name="screen_effects_scaling_mode_none">Fără scalare</string>
+    <string name="screen_effects_scaling_mode_none_desc">Fără scalare.</string>
+    <string name="screen_effects_scaling_mode_nearest">Cel mai apropiat</string>
+    <string name="screen_effects_scaling_mode_nearest_desc">Pixeli clari (retro).</string>
+    <string name="screen_effects_scaling_mode_linear">Liniară</string>
+    <string name="screen_effects_scaling_mode_linear_desc">Scalare lină.</string>
+    <string name="screen_effects_scaling_mode_fill">Umplere</string>
+    <string name="screen_effects_scaling_mode_fill_desc">Umple ecranul, decupează marginile.</string>
+    <string name="screen_effects_scaling_mode_stretch">Întindere</string>
+    <string name="screen_effects_scaling_mode_stretch_desc">Umple ecranul, ignoră raportul de aspect.</string>
+    <string name="screen_effects_scaling_mode_fsr">FSR</string>
+    <string name="screen_effects_scaling_mode_fsr_desc">Scalare clară la super-rezoluție.</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect">FSR Fit</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect_desc">FSR, păstrează raportul de aspect.</string>
+    <string name="screen_effects_scaling_mode_dls">DLS</string>
+    <string name="screen_effects_scaling_mode_dls_desc">Trecere de claritate.</string>
+    <string name="screen_effects_scaling_mode_natural">Natural</string>
+    <string name="screen_effects_scaling_mode_natural_desc">Ton de culoare mai cald.</string>
+    <string name="screen_effects_fsr_sharpness">Claritate FSR</string>
+    <string name="screen_effects_fsr_sharpness_value">%1$d/5</string>
+
+    <!-- Shooter Mode Improvements -->
+
+    <!-- Sponsorship (featured slot) -->
+    <!-- Bionic FG (AI) Frame Generation -->
+
+    <!-- Power Control -->
+
+    <!-- ForeverGo -->
+    <string name="fw_1_s_installed">%1$s instalat</string>
+    <string name="fw_1_s_installed_2_s_updates">%1$s instalate · %2$s actualizări</string>
+    <string name="fw_64_bit_arm_processor">Procesor ARM pe 64 de biți</string>
+    <string name="fw_a_new_version_of_wow_foreverywhere_is">Este disponibilă o versiune nouă ForeverGo.</string>
+    <string name="fw_a_select_b_back">"A  Selectează      B  Înapoi"</string>
+    <string name="fw_about">Despre</string>
+    <string name="fw_about_project">Proiect comunitar neoficial, fără legătură cu Blizzard Entertainment. Jocul se descarcă de pe serverele Blizzard și necesită propriul cont Battle.net. Bazat pe jaredgei/wow-forever-android (GPL-3.0).</string>
+    <string name="fw_account">Cont</string>
+    <string name="fw_account_name">Nume cont</string>
+    <string name="fw_add_addon">Adaugă addon</string>
+    <string name="fw_add_addon_explanation">Lipește un link de repository GitHub sau alege pe acest dispozitiv fișierul .zip al unui addon de pe CurseForge sau GitHub.</string>
+    <string name="fw_add_an_addon">Adaugă un addon</string>
+    <string name="fw_addon_accept">Acceptă</string>
+    <string name="fw_addon_action_done">%1$s: gata.</string>
+    <string name="fw_addon_action_failed">%1$s a eșuat: %2$s</string>
+    <string name="fw_addon_dismiss">Ignoră</string>
+    <string name="fw_addon_dismissing">Se ignoră sugestia pentru %1$s</string>
+    <string name="fw_addon_file_unreadable">fișierul nu a putut fi deschis</string>
+    <string name="fw_addon_for_classic">Creat pentru Classic. Poate să nu funcționeze în Forever.</string>
+    <string name="fw_addon_for_forever">Creat pentru WoW Forever</string>
+    <string name="fw_addon_for_version">Creat pentru %1$s</string>
+    <string name="fw_addon_installing">Se instalează %1$s</string>
+    <string name="fw_addon_installing_link">Se instalează din link</string>
+    <string name="fw_addon_job_downloading">Se descarcă %1$s MB</string>
+    <string name="fw_addon_job_downloading_of">Se descarcă %1$s din %2$s MB</string>
+    <string name="fw_addon_job_failed">Eșuat</string>
+    <string name="fw_addon_job_failed_because">Ultima încercare a eșuat: %1$s</string>
+    <string name="fw_addon_job_percent">%1$d%%</string>
+    <string name="fw_addon_job_queued">În coadă</string>
+    <string name="fw_addon_job_unpacking">Se dezarhivează</string>
+    <string name="fw_addon_jobs_failed">%1$d eșuate (%2$s)</string>
+    <string name="fw_addon_jobs_installed">%1$d instalate</string>
+    <string name="fw_addon_jobs_installing">Se instalează addonurile · %1$d din %2$d finalizate</string>
+    <string name="fw_addon_jobs_updated">%1$d actualizate</string>
+    <string name="fw_addon_jobs_updating">Se actualizează addonurile · %1$d din %2$d finalizate</string>
+    <string name="fw_addon_linking">Se leagă %1$s</string>
+    <string name="fw_addon_not_linked">Nelegat</string>
+    <string name="fw_addon_downloads">%1$s descărcări</string>
+    <string name="fw_addon_not_linked_explanation">Acest addon nu este legat de CurseForge sau GitHub, deci nu are detalii sau actualizări. Caută-l pe CurseForge pentru a-l lega.</string>
+    <string name="fw_addon_other">Altul…</string>
+    <string name="fw_addon_pick_project">Alege addonul CurseForge de care aparține %1$s.</string>
+    <string name="fw_addon_removing">Se elimină %1$s</string>
+    <string name="fw_addon_sites_unreachable">Site-urile de addonuri nu au putut fi accesate. Verifică conexiunea.</string>
+    <string name="fw_addon_suggestion">Legi de %1$s de la %2$s (CurseForge)?</string>
+    <string name="fw_addon_updating">Se actualizează %1$s</string>
+    <string name="fw_addon_version_unknown">Nicio versiune de joc indicată. Poate să nu funcționeze în %1$s.</string>
+    <string name="fw_addon_version_unknown_forever">Nicio versiune de joc indicată. Poate să nu funcționeze în Forever.</string>
+    <string name="fw_addons">Addonuri</string>
+    <string name="fw_addons_installed_count">Instalate %1$s</string>
+    <string name="fw_addons_require_game">Mai întâi instalează sau găsește %1$s. Addonurile merg în folderul jocului.</string>
+    <string name="fw_adopted_storage_path_too_long">Jocul nu poate porni cât timp aplicația este instalată pe un card SD configurat ca stocare internă: căile de acolo sunt prea lungi pentru fereastra jocului. Mută aplicația în stocarea proprie a telefonului (Setări > Aplicații > ForeverGo > Stocare > Schimbă) și încearcă din nou.</string>
+    <string name="fw_all_categories">Toate categoriile</string>
+    <string name="fw_all_game_data_is_on_this_device">Toate datele jocului sunt pe acest dispozitiv, deci jocul nu descarcă date despre lume cât joci. După o actualizare a jocului descarcă doar fișierele noi.</string>
+    <string name="fw_allow_app_installs">Permite instalarea de aplicații</string>
+    <string name="fw_allow_file_access">Permite accesul la fișiere</string>
+    <string name="fw_allowed">Permis</string>
+    <string name="fw_also_installs">Instalează și</string>
+    <string name="fw_app">Aplicație</string>
+    <string name="fw_app_1_s_available">Aplicația %1$s este disponibilă</string>
+    <string name="fw_app_update">Actualizare aplicație</string>
+    <string name="fw_app_update_1_s">Actualizare aplicație %1$s</string>
+    <string name="fw_app_update_download_failed">Descărcarea actualizării a eșuat</string>
+    <string name="fw_app_update_downloading_message">Poți ascunde acest mesaj și continua să folosești aplicația. Fereastra de instalare Android se deschide când se termină descărcarea.</string>
+    <string name="fw_app_update_downloading_title">Se descarcă %1$s</string>
+    <string name="fw_app_update_megabytes">%1$d din %2$d MB</string>
+    <string name="fw_app_update_progress">Se descarcă %1$d%%</string>
+    <string name="fw_app_v_1_s">Aplicația v%1$s</string>
+    <string name="fw_automatic_for_this_device">Automat, pentru acest dispozitiv</string>
+    <string name="fw_back">Înapoi</string>
+    <string name="fw_back_2">Înapoi</string>
+    <string name="fw_back_to_list">Înapoi la listă</string>
+    <string name="fw_battle_net_login">Autentificare Battle.net</string>
+    <string name="fw_bgs_attempt_inactive">Încercarea de autentificare Battle.net nu mai este activă.</string>
+    <string name="fw_bgs_connection_closed">Battle.net a închis conexiunea de autentificare. Încearcă din nou.</string>
+    <string name="fw_bgs_connection_ended">Conexiunea Battle.net s-a încheiat. Verifică conexiunea și încearcă din nou.</string>
+    <string name="fw_bgs_identity_unavailable">Identitatea clientului instalat sau a dispozitivului nu este disponibilă.</string>
+    <string name="fw_bgs_invalid_message">Battle.net a returnat un mesaj de protocol nevalid.</string>
+    <string name="fw_bgs_no_browser_sign_in">Battle.net nu a oferit autentificare prin browser.</string>
+    <string name="fw_bgs_no_response">Battle.net nu a răspuns la timp. Încearcă din nou.</string>
+    <string name="fw_bgs_not_accepted">Battle.net nu a acceptat autentificarea. Autentifică-te din nou.</string>
+    <string name="fw_bgs_queue_timeout">Coada de autentificare Battle.net a durat prea mult. Încearcă mai târziu.</string>
+    <string name="fw_bgs_ticket_invalid">Tichetul de autentificare prin browser nu este valid.</string>
+    <string name="fw_bgs_unsupported_challenge">Battle.net necesită o verificare de autentificare neacceptată.</string>
+    <string name="fw_blocked_login">Autentificare blocată</string>
+    <string name="fw_booting_game">Se pornește World of Warcraft...</string>
+    <string name="fw_browse">Răsfoiește</string>
+    <string name="fw_browse_and_install_addons">Răsfoiește și instalează addonuri</string>
+    <string name="fw_browser_login_bad_address">Battle.net a returnat o adresă de autentificare neacceptată.</string>
+    <string name="fw_browser_login_bad_redirect">Autentificarea a încercat să deschidă o adresă neacceptată. Anulează și încearcă din nou.</string>
+    <string name="fw_browser_login_build_unavailable">Battle.net nu acceptă încă această versiune a jocului. Încearcă mai târziu.</string>
+    <string name="fw_browser_login_failed">Autentificarea Battle.net a eșuat. Încearcă din nou.</string>
+    <string name="fw_browser_login_finishing">Se finalizează autentificarea Battle.net…</string>
+    <string name="fw_browser_login_forever_only">Pagina de autentificare funcționează doar pentru WoW Forever, nu și pentru celelalte versiuni ale jocului.</string>
+    <string name="fw_browser_login_helper_stopped">Asistentul de autentificare Wine s-a oprit înainte de finalizarea autentificării (stare %1$d). Vezi _forever_/Logs/BrowserLogin.log în folderul jocului.</string>
+    <string name="fw_browser_login_insecure">Conexiunea securizată a paginii de autentificare nu a putut fi verificată.</string>
+    <string name="fw_browser_login_launching">Se pornește WoW cu sesiunea Battle.net…</string>
+    <string name="fw_browser_login_load_failed">Pagina de autentificare nu s-a putut încărca. Verifică conexiunea și încearcă din nou.</string>
+    <string name="fw_browser_login_no_build">Nu se poate citi versiunea jocului instalat pentru autentificarea prin browser.</string>
+    <string name="fw_browser_login_no_drive">Nu se poate găsi unitatea jocului pentru autentificarea prin browser.</string>
+    <string name="fw_browser_login_note">Când apeși Joacă, se deschide pagina de autentificare Battle.net. Autentifică-te acolo și finalizează orice cod sau verificare cerută, iar jocul pornește deja autentificat. Fiecare pas este scris în _forever_/Logs/BrowserLogin.log din folderul jocului.</string>
+    <string name="fw_browser_login_page_failed">Battle.net nu a putut finaliza această pagină de autentificare. Încearcă mai târziu.</string>
+    <string name="fw_browser_login_path_spaces">Calea jocului nu poate conține spații pentru autentificarea prin browser.</string>
+    <string name="fw_browser_login_prepare_failed">Autentificarea prin browser nu a putut fi pregătită.</string>
+    <string name="fw_browser_login_protect_failed">Cererea de autentificare prin browser nu a putut fi protejată.</string>
+    <string name="fw_browser_login_rejected">Battle.net a respins autentificarea (stare %1$d).</string>
+    <string name="fw_browser_login_remove_file">Șterge vechiul login.txt înainte de a folosi autentificarea prin browser.</string>
+    <string name="fw_browser_login_saved_password">Pagina de autentificare nu folosește parola salvată, dar aceasta rămâne pe acest dispozitiv până apeși Uită autentificarea în Autentificare Battle.net.</string>
+    <string name="fw_browser_login_sign_out">Deconectează-te de la Battle.net</string>
+    <string name="fw_browser_login_signed_out">Deconectat. Data viitoare când apeși Joacă, pagina de autentificare te va întreba ce cont să folosești.</string>
+    <string name="fw_browser_login_start_failed">Autentificarea prin browser nu a putut porni jocul. Încearcă din nou sau revino la autentificarea cu parolă în launcher.</string>
+    <string name="fw_browser_login_starting">Se pornește autentificarea Battle.net prin browser…</string>
+    <string name="fw_browser_login_timeout">Autentificarea prin browser a expirat. Încearcă din nou.</string>
+    <string name="fw_browser_login_title">Autentificare Battle.net prin browser</string>
+    <string name="fw_by_1_s">de %1$s</string>
+    <string name="fw_can_t_log_in">Nu te poți autentifica?</string>
+    <string name="fw_cancel">Anulează</string>
+    <string name="fw_cancel_2">Anulează</string>
+    <string name="fw_cancel_download">Anulează descărcarea</string>
+    <string name="fw_category_action_bars">Bare de acțiune</string>
+    <string name="fw_category_auction">Casa de licitații și aur</string>
+    <string name="fw_category_bags">Genți și inventar</string>
+    <string name="fw_category_buffs">Efecte benefice și reîncărcări</string>
+    <string name="fw_category_chat">Chat și social</string>
+    <string name="fw_category_class">Clasă</string>
+    <string name="fw_category_combat">Luptă și contoare</string>
+    <string name="fw_category_interface">Interfață și media</string>
+    <string name="fw_category_libraries">Biblioteci</string>
+    <string name="fw_category_map">Hartă și navigare</string>
+    <string name="fw_category_other">Altele</string>
+    <string name="fw_category_pets">Monturi și companioni</string>
+    <string name="fw_category_professions">Profesii</string>
+    <string name="fw_category_pvp">PvP</string>
+    <string name="fw_category_quests">Misiuni și nivelare</string>
+    <string name="fw_category_raids">Raiduri și boși</string>
+    <string name="fw_category_tooltips">Descrieri</string>
+    <string name="fw_category_unit_frames">Cadre de unități</string>
+    <string name="fw_change_login">Schimbă autentificarea</string>
+    <string name="fw_check_and_repair">Verifică și repară</string>
+    <string name="fw_check_for_app_update">Caută actualizări ale aplicației</string>
+    <string name="fw_checking">se verifică…</string>
+    <string name="fw_checking_for_game_updates">Se caută actualizări ale jocului…</string>
+    <string name="fw_choose_a_zip_file">Alege un fișier .zip</string>
+    <string name="fw_choose_another_file">Alege alt fișier</string>
+    <string name="fw_choose_folder">Alege folderul</string>
+    <string name="fw_choose_lossless_dll">Alege Lossless.dll</string>
+    <string name="fw_choose_where_to_put_the_game_it">Alege unde să pui jocul. Are nevoie de aproximativ 80 GB de spațiu liber.</string>
+    <string name="fw_clear">Șterge</string>
+    <string name="fw_clear_data">Șterge datele</string>
+    <string name="fw_clear_data_confirmation">Aceasta șterge datele despre lume din %1$s, pentru fiecare versiune WoW din acel folder. Setările, addonurile și autentificarea rămân. Jocul descarcă din nou datele cât joci, deci primele sesiuni se vor încărca lent.</string>
+    <string name="fw_clear_data_description">Dacă jocul tot are probleme după o reparare, șterge datele sale despre lume și o iei de la capăt. Se descarcă din nou cât joci, aproximativ 67 GB, începând data viitoare când apeși Joacă. Setările, addonurile și autentificarea rămân.</string>
+    <string name="fw_clear_game_data">Șterge datele jocului</string>
+    <string name="fw_clear_game_data_2">Ștergi datele jocului?</string>
+    <string name="fw_clearing_game_data">Se șterg datele jocului…</string>
+    <string name="fw_close">Închide</string>
+    <string name="fw_close_the_game_to_clear_its_data">Închide jocul pentru a-i șterge datele.</string>
+    <string name="fw_configuring_container">Se configurează containerul %1$s…</string>
+    <string name="fw_connecting_blizzard">Se conectează la CDN-ul Blizzard...</string>
+    <string name="fw_continue">Continuă</string>
+    <string name="fw_controller_test">Test controler</string>
+    <string name="fw_controller_test_explanation">Apasă fiecare buton pe care vrei să-l verifici. Fiecare apăsare apare mai jos împreună cu dispozitivul de la care vine și cu ceea ce face jocul cu ea. Cât timp acest ecran este deschis, butoanele doar se testează, așa că ține apăsat B două secunde sau atinge Înapoi pentru a ieși.</string>
+    <string name="fw_controls">Comenzi</string>
+    <string name="fw_controls_hint">Touch afișează pe ecran roata de vrăji, joystickul de mișcare și butoanele. Controler lasă ecranul liber pentru un gamepad. Se aplică data viitoare când apeși Joacă.</string>
+    <string name="fw_couldn_t_put_the_report_together_try">Raportul nu a putut fi creat. Încearcă din nou.</string>
+    <string name="fw_couldn_t_reach_github_to_check_for">GitHub nu a putut fi accesat pentru a căuta o actualizare. Încearcă mai târziu.</string>
+    <string name="fw_creating_prefix">Se creează mediul pentru prima pornire…</string>
+    <string name="fw_current_install">Instalarea curentă</string>
+    <string name="fw_debug_logging_off">Jurnal de depanare dezactivat</string>
+    <string name="fw_debug_logging_on">Jurnal de depanare activat</string>
+    <string name="fw_debug_report_explanation">Pentru alte probleme, activează jurnalul de depanare, reproduce problema, apoi trimite un raport de depanare în tichetul tău GitHub. Cât timp jurnalul este activ, jocul nu pornește singur, deci deschiderea aplicației nu înlocuiește jurnalele jocului. Raportul conține detaliile dispozitivului, setările și jurnalele. Adresele de e-mail și autentificarea salvată sunt eliminate.</string>
+    <string name="fw_device">Dispozitiv</string>
+    <string name="fw_device_incompatible_gpu">Nu este GPU Adreno: jocul necesită un cip Snapdragon</string>
+    <string name="fw_device_welcome">%1$s, pe acest dispozitiv</string>
+    <string name="fw_download_all_game_data">Descarcă toate datele jocului</string>
+    <string name="fw_download_and_install">Descarcă și instalează</string>
+    <string name="fw_download_complete">Descărcare finalizată.</string>
+    <string name="fw_download_everything">Descarcă tot</string>
+    <string name="fw_download_language">Descarcă %1$s</string>
+    <string name="fw_download_paused">Descărcare în pauză.</string>
+    <string name="fw_download_paused_everything_downloaded_so_far_is">Descărcare în pauză. Tot ce s-a descărcat până acum este păstrat.</string>
+    <string name="fw_download_the_game_or_find_the_copy">Descarcă jocul sau găsește copia deja existentă pe acest dispozitiv.</string>
+    <string name="fw_downloading_all_game_data">Se descarcă toate datele jocului</string>
+    <string name="fw_downloading_language">Se descarcă fișierele de limbă...</string>
+    <string name="fw_downloading_language_progress">Se descarcă fișierele de limbă... %1$d%%</string>
+    <string name="fw_downloading_the_game">Se descarcă jocul</string>
+    <string name="fw_downloading_to">Se descarcă de pe serverele Blizzard în %1$s. Poți părăsi aplicația: descărcarea continuă și arată progresul în notificări.</string>
+    <string name="fw_downloading_wow_forever">Se descarcă WoW Forever</string>
+    <string name="fw_email">E-mail</string>
+    <string name="fw_error_clear_data">Datele jocului nu au putut fi șterse: %1$s</string>
+    <string name="fw_error_save_login">Autentificarea nu a putut fi salvată pe acest dispozitiv. Te poți autentifica în continuare în joc.</string>
+    <string name="fw_error_wrong_game">Acest folder conține %1$s, nu %2$s.</string>
+    <string name="fw_everything_downloaded_so_far_is_kept_and">Tot ce s-a descărcat până acum este păstrat, iar la o nouă încercare descărcarea continuă de unde s-a oprit.</string>
+    <string name="fw_extracting_dxvk">Se extrage DXVK ARM64…</string>
+    <string name="fw_extracting_proton">Se extrage Proton 11 ARM64EC (aproximativ 10 secunde)…</string>
+    <string name="fw_files">Fișiere</string>
+    <string name="fw_files_already_downloaded_are_kept_and_checked">Fișierele deja descărcate sunt păstrate și verificate la o nouă încercare.</string>
+    <string name="fw_find_an_existing_copy">Găsește o copie existentă</string>
+    <string name="fw_find_game">Găsește jocul</string>
+    <string name="fw_find_game_permission">Pentru a căuta jocul și a-l instala, aplicația are nevoie de \"Acces la toate fișierele\".</string>
+    <string name="fw_find_on_curseforge">Găsește pe CurseForge</string>
+    <string name="fw_finish_or_cancel_the_download_to_clear">Termină sau anulează descărcarea pentru a șterge datele jocului.</string>
+    <string name="fw_finishing_update">Se finalizează actualizarea...</string>
+    <string name="fw_first_start_note">La prima pornire, jocul descarcă singur, în fundal, restul datelor despre lume (aproximativ 67 GB), așa că primele sesiuni se pot încărca lent. Lasă-l la ecranul de autentificare, pe Wi-Fi, ca să meargă mai repede.</string>
+    <string name="fw_first_time_files">Se descarcă fișierele pentru prima pornire…</string>
+    <string name="fw_fix_a_blocked_login">Remediază o autentificare blocată</string>
+    <string name="fw_folders">Foldere</string>
+    <string name="fw_forget_login">Uită autentificarea</string>
+    <string name="fw_found_installs">S-au găsit %1$d instalări. Alege una pentru a o folosi așa cum este, fără o nouă descărcare.</string>
+    <string name="fw_frame_generation">Generare de cadre</string>
+    <string name="fw_frame_generation_after_crash">Generarea de cadre este dezactivată pentru această pornire, deoarece jocul s-a blocat data trecută la aplicarea unei actualizări grafice. Va fi disponibilă data viitoare.</string>
+    <string name="fw_frame_generation_explanation">Generarea de cadre din Lossless Scaling (LSFG) poate crește rata de cadre adăugând cadre generate, cu prețul unei mici întârzieri a comenzilor. Necesită Lossless.dll din propria ta copie Lossless Scaling de pe Steam: pe PC se află în Steam/steamapps/common/Lossless Scaling. Copiază-l pe acest dispozitiv și alege-l aici. Meniul din joc (Înapoi) are apoi o filă LSFG pentru configurare.</string>
+    <string name="fw_frame_generation_missing_shaders">Acest Lossless.dll nu conține shaderele pentru generarea de cadre, așa că jocul pornește fără ea. Alege fișierul dintr-o instalare Steam actuală a Lossless Scaling.</string>
+    <string name="fw_frame_generation_session_missing_shaders">Generarea de cadre este dezactivată pentru această sesiune: Lossless.dll-ului tău îi lipsesc shaderele necesare. Alege altul în Setări.</string>
+    <string name="fw_free_space">%1$.0f GB liberi</string>
+    <string name="fw_from">De la</string>
+    <string name="fw_full_download_explanation">În mod normal, jocul descarcă datele despre lume cât joci. Pe o conexiune lentă asta înseamnă ecrane de încărcare lungi și text sau personaje lipsă. Descarcă-le pe toate acum, aproximativ 50 GB de pe serverele Blizzard.</string>
+    <string name="fw_game_account">Cont de joc</string>
+    <string name="fw_game_account_explanation">Dacă autentificarea ta Battle.net are mai multe conturi WoW, de exemplu WoW1 și WoW2, alege-l pe cel cu care joci. Aplicația Battle.net le listează în meniul de cont. O modificare se aplică data viitoare când pornești jocul.</string>
+    <string name="fw_game_account_type_it">Dacă al tău are un nume propriu și nu apare în listă, scrie-l mai jos.</string>
+    <string name="fw_game_files">Fișierele jocului</string>
+    <string name="fw_game_files_repair_description">Descarcă %1$s de pe serverele Blizzard. Repararea verifică fiecare fișier și descarcă doar ce lipsește sau este deteriorat.</string>
+    <string name="fw_game_language">Limba jocului</string>
+    <string name="fw_game_language_explanation">Limba textelor și a vocilor din joc. O limbă pe care jocul încă nu o are necesită mai întâi o descărcare, apoi jocul pornește în ea.</string>
+    <string name="fw_game_not_installed">Joc neinstalat</string>
+    <string name="fw_game_options">Opțiuni de joc</string>
+    <string name="fw_game_session_channel">Joc în rulare</string>
+    <string name="fw_game_session_channel_description">Afișat cât timp rulează World of Warcraft, ca să rămână pornit când schimbi aplicația.</string>
+    <string name="fw_game_session_text">Jocul încă rulează</string>
+    <string name="fw_game_session_exit">Ieși din joc</string>
+    <string name="fw_game_up_to_date">Jocul este actualizat</string>
+    <string name="fw_game_update_1_s_available">Actualizare de joc %1$s disponibilă</string>
+    <string name="fw_game_version_unknown_offline">Versiunea jocului este necunoscută (offline?)</string>
+    <string name="fw_get">Obține</string>
+    <string name="fw_get_started">Începe</string>
+    <string name="fw_gpu_profile">Profil %1$s</string>
+    <string name="fw_graphics_driver">Driver grafic</string>
+    <string name="fw_graphics_driver_add">Adaugă un driver (.zip)</string>
+    <string name="fw_graphics_driver_explanation">Driverul Vulkan pe care rulează jocul. Automat îl alege pe cel care funcționează cel mai bine pe acest dispozitiv. Dacă jocul nu pornește sau arată greșit după o schimbare, revino la Automat. Modificările se aplică data viitoare când apeși Joacă.</string>
+    <string name="fw_graphics_driver_invalid">Acel fișier nu este un driver: trebuie să fie un zip de driver adrenotools cu un meta.json înăuntru.</string>
+    <string name="fw_graphics_driver_name_taken">Un driver încorporat se numește deja %1$s. Schimbă numele din meta.json al zipului și adaugă-l din nou.</string>
+    <string name="fw_graphics_driver_read_failed">Acel fișier nu a putut fi citit. Încearcă mai întâi să-l copiezi pe dispozitiv.</string>
+    <string name="fw_graphics_driver_system">Driverul propriu al acestui dispozitiv</string>
+    <string name="fw_graphics_driver_too_large">Acel zip este prea mare pentru a fi un driver.</string>
+    <string name="fw_hide">Ascunde</string>
+    <string name="fw_hold_b_to_leave">Ține apăsat B pentru a ieși</string>
+    <string name="fw_home">Acasă</string>
+    <string name="fw_home_franchise">World of Warcraft</string>
+    <string name="fw_how_it_works">Cum funcționează</string>
+    <string name="fw_if_a_button_doesn_t_work_in">Dacă un buton nu funcționează în joc, testul controlerului arată ce trimite fiecare apăsare și dacă jocul o primește.</string>
+    <string name="fw_in_the_game">În joc</string>
+    <string name="fw_input_devices">Dispozitive de intrare</string>
+    <string name="fw_install">Instalează</string>
+    <string name="fw_install_1_s">Instalează %1$s</string>
+    <string name="fw_install_1_s_2">Instalează %1$s</string>
+    <string name="fw_install_fresh">Instalare nouă</string>
+    <string name="fw_install_or_repair">Instalează sau repară</string>
+    <string name="fw_install_permission_message">Android necesită permisiune pentru a instala actualizarea. Activează \"Permite din această sursă\" pe ecranul următor.</string>
+    <string name="fw_install_update">Instalează actualizarea</string>
+    <string name="fw_installed">Instalat</string>
+    <string name="fw_installing_driver">Se instalează driverul %1$s…</string>
+    <string name="fw_internal_storage">Stocare internă</string>
+    <string name="fw_later">Mai târziu</string>
+    <string name="fw_latest">Cea mai recentă</string>
+    <string name="fw_launch_anyway">Pornește oricum</string>
+    <string name="fw_launch_client_downloaded">Fișierele clientului de joc au fost descărcate</string>
+    <string name="fw_launch_downloading_client">Se descarcă %1$s · %2$d/%3$d fișiere finalizate</string>
+    <string name="fw_launch_downloading_component">Se descarcă %1$s…</string>
+    <string name="fw_launch_downloading_component_percent">Se descarcă %1$s · %2$d%%</string>
+    <string name="fw_launch_failed">Pornirea a eșuat</string>
+    <string name="fw_launch_looking_up_files">Se caută fișierele clientului de joc…</string>
+    <string name="fw_launch_preparing_component">Se pregătește %1$s…</string>
+    <string name="fw_launch_syncing_indexes">Se sincronizează indexurile jocului · %1$d/%2$d procesate</string>
+    <string name="fw_launch_version">Versiunea de lansare</string>
+    <string name="fw_launch_version_available">Versiunea de lansare este disponibilă</string>
+    <string name="fw_launching_game">Se pornește jocul…</string>
+    <string name="fw_link">Leagă</string>
+    <string name="fw_link_addon_to_this">Leagă %1$s de acesta</string>
+    <string name="fw_live_servers_need_1_s_press_a">Serverele live necesită %1$s. Apasă A pentru a actualiza.</string>
+    <string name="fw_live_servers_need_1_s_tap_to_update">Serverele live necesită %1$s. Atinge pentru a actualiza.</string>
+    <string name="fw_loading_description">Se încarcă descrierea…</string>
+    <string name="fw_login_blocked_explanation">Blizzard blochează autentificările în joc dintr-o rețea pe care nu a văzut-o folosită de contul tău, cum ar fi datele mobile sau un Wi-Fi nou, sau o autentificare care sosește simultan prin Wi-Fi și date mobile.</string>
+    <string name="fw_login_blocked_hint">Dacă jocul afișează \"You have been disconnected\" cu BLZ51914400 sau BLZ51914500 imediat după autentificare, Blizzard blochează autentificarea.</string>
+    <string name="fw_login_blocked_step_four">4. Tot primești BLZ51914500? Parola nu s-a potrivit. Introdu-o din nou cu Schimbă autentificarea.</string>
+    <string name="fw_login_blocked_step_one">1. Dezactivează orice setare a telefonului care folosește Wi-Fi și date mobile împreună, cum ar fi Optimizează rețeaua pentru viteză din Setări, Sistem, Rețea.</string>
+    <string name="fw_login_blocked_step_three">3. Revino în aplicație și pornește din nou jocul.</string>
+    <string name="fw_login_blocked_step_two">2. Atinge Deschide battle.net și autentifică-te acolo, pe aceeași conexiune.</string>
+    <string name="fw_login_saved">Autentificare salvată.</string>
+    <string name="fw_login_saved_on_this_device">Autentificare salvată pe acest dispozitiv</string>
+    <string name="fw_looking_on_internal_storage_and_sd_cards">Se caută în stocarea internă și pe carduri SD…</string>
+    <string name="fw_lossless_dll_added_a_change_applies_the">Lossless.dll a fost adăugat. O modificare se aplică data viitoare când pornești jocul.</string>
+    <string name="fw_lossless_invalid">Acel fișier nu este Lossless.dll. Alege-l pe cel din folderul tău Lossless Scaling.</string>
+    <string name="fw_lossless_no_shaders">Acel Lossless.dll nu conține shaderele pentru generarea de cadre. Folosește-l pe cel dintr-o instalare Steam actuală a Lossless Scaling.</string>
+    <string name="fw_lossless_read_failed">Acel fișier nu a putut fi citit. Încearcă să-l copiezi din nou pe dispozitiv.</string>
+    <string name="fw_move_a_stick_or_trigger_to_see">Mișcă un joystick sau un trăgaci pentru a-i vedea poziția.</string>
+    <string name="fw_no_addons_installed_yet_switch_to_browse">Niciun addon instalat încă. Treci la Răsfoiește pentru a găsi unele.</string>
+    <string name="fw_no_app_update_found">Nicio actualizare a aplicației găsită.</string>
+    <string name="fw_no_copy_of_1_s_found_on">Nicio copie a %1$s găsită pe acest dispozitiv.</string>
+    <string name="fw_no_description">Fără descriere.</string>
+    <string name="fw_no_game_files_at_1_s">Niciun fișier de joc în %1$s.</string>
+    <string name="fw_no_installs_found_on_internal_storage_or">Nicio instalare găsită în stocarea internă sau pe cardurile SD.</string>
+    <string name="fw_no_login_saved">Nicio autentificare salvată</string>
+    <string name="fw_no_login_saved_save_one_to_skip">Nicio autentificare salvată. Salvează una pentru a sări peste ecranul de autentificare sau autentifică-te în joc de fiecare dată.</string>
+    <string name="fw_no_presses_yet">Nicio apăsare încă.</string>
+    <string name="fw_not_now">Nu acum</string>
+    <string name="fw_nothing_found_try_another_name">Nimic găsit. Încearcă alt nume.</string>
+    <string name="fw_nothing_is_downloading">Nimic nu se descarcă.</string>
+    <string name="fw_off">Oprit</string>
+    <string name="fw_on">Pornit</string>
+    <string name="fw_on_a_slow_connection_this_can_take">Pe o conexiune lentă poate dura toată noaptea: pornește descărcarea, deschide modul Peste noapte și lasă dispozitivul la încărcat.</string>
+    <string name="fw_open_battle_net">Deschide battle.net</string>
+    <string name="fw_open_on_1_s">Deschide pe %1$s</string>
+    <string name="fw_open_settings">Deschide setările</string>
+    <string name="fw_overnight_mode">Mod Peste noapte</string>
+    <string name="fw_password">Parolă</string>
+    <string name="fw_paste">Lipește</string>
+    <string name="fw_paste_nothing">Nu există text în clipboard de lipit.</string>
+    <string name="fw_paste_pasting">Se lipește în joc într-o clipă. Ține caseta de text selectată.</string>
+    <string name="fw_pause">Pauză</string>
+    <string name="fw_play">Joacă</string>
+    <string name="fw_play_anyway">Joacă oricum</string>
+    <string name="fw_playing_another_version_of_wow">Joci o altă versiune de WoW?</string>
+    <string name="fw_preparing">Se pregătește</string>
+    <string name="fw_preparing_components">Se pregătesc componentele...</string>
+    <string name="fw_preparing_report">Se pregătește raportul…</string>
+    <string name="fw_press">Apasă</string>
+    <string name="fw_qm_end">Sfârșit</string>
+    <string name="fw_qm_open_hub">Deschide setările ForeverGo</string>
+    <string name="fw_qm_pad_keyboard">Tastatură pe ecran</string>
+    <string name="fw_qm_pad_voice">Buton vocal</string>
+    <string name="fw_qm_tab_controller">Controler</string>
+    <string name="fw_qm_tab_effects">Efecte</string>
+    <string name="fw_qm_tab_hud">HUD</string>
+    <string name="fw_qm_tab_lsfg">LSFG</string>
+    <string name="fw_qm_tab_tools">Instrumente</string>
+    <string name="fw_qm_ui_mode">Mod UI</string>
+    <string name="fw_qm_ui_mode_auto">Auto</string>
+    <string name="fw_qm_ui_mode_desktop">Desktop</string>
+    <string name="fw_qm_ui_mode_pad">Controler</string>
+    <string name="fw_qm_ui_mode_touch">Touch</string>
+    <string name="fw_reading_build">Se citește versiunea %1$s...</string>
+    <string name="fw_reading_the_build_manifest">Se citește manifestul versiunii…</string>
+    <string name="fw_reading_your_addons_folder">Se citește folderul AddOns…</string>
+    <string name="fw_recommended">Recomandat</string>
+    <string name="fw_region">Regiune</string>
+    <string name="fw_region_eu">Europa</string>
+    <string name="fw_region_kr">Coreea</string>
+    <string name="fw_region_tw">Taiwan</string>
+    <string name="fw_region_us">Americi</string>
+    <string name="fw_remove">Elimină</string>
+    <string name="fw_repair_at">Repararea verifică fiecare fișier de joc din %1$s și descarcă doar ce lipsește sau este deteriorat.</string>
+    <string name="fw_required_libraries_count">%1$d biblioteci necesare</string>
+    <string name="fw_resolution">Rezoluție</string>
+    <string name="fw_restart_device_message">Acest dispozitiv este pornit de %1$s zile. După aproximativ 50 de zile fără repornire, ceasul jocului se oprește: butoanele de autentificare nu apar, iar lumea pare înghețată. Repornește dispozitivul, apoi apasă Joacă.</string>
+    <string name="fw_restart_your_device_first">Repornește mai întâi dispozitivul</string>
+    <string name="fw_resume">Reia</string>
+    <string name="fw_retry">Reîncearcă</string>
+    <string name="fw_return_to_setup">Start + Select + L2 + R2 revine la configurare</string>
+    <string name="fw_save">Salvează</string>
+    <string name="fw_save_login">Salvează autentificarea</string>
+    <string name="fw_save_your_battle_net_email_and_password">Salvează e-mailul și parola Battle.net ca jocul să te autentifice singur. Sunt criptate pe acest dispozitiv. Codurile de autentificare se introduc în continuare în joc.</string>
+    <string name="fw_saved">Salvat</string>
+    <string name="fw_saved_encrypted_on_this_device_wow_will">Salvat criptat pe acest dispozitiv. WoW se va autentifica automat la pornire.</string>
+    <string name="fw_sd_card_external_storage">Card SD / stocare externă</string>
+    <string name="fw_search_this_device">Caută pe acest dispozitiv</string>
+    <string name="fw_search_version_addons">Caută addonuri %1$s…</string>
+    <string name="fw_searching">Se caută…</string>
+    <string name="fw_selected">Selectat</string>
+    <string name="fw_settings">Setări</string>
+    <string name="fw_settings_controls_path">Setări › Comenzi</string>
+    <string name="fw_settings_game">Joc</string>
+    <string name="fw_settings_graphics">Grafică</string>
+    <string name="fw_setup">Configurare</string>
+    <string name="fw_share_debug_report">Trimite raportul de depanare</string>
+    <string name="fw_copy_diagnostics">Copiază diagnosticul</string>
+    <string name="fw_diagnostics_copied">Diagnosticul a fost copiat. Lipește-l în raportul de eroare.</string>
+    <string name="fw_share_results">Trimite rezultatele</string>
+    <string name="fw_sign_in">Autentifică-te</string>
+    <string name="fw_sign_in_browser">Pagina de autentificare Battle.net (experimental)</string>
+    <string name="fw_sign_in_method">Metoda de autentificare</string>
+    <string name="fw_sign_in_method_explanation">Cum se autentifică jocul la Battle.net. Dacă primești mereu BLZ51914400 sau „You have been disconnected” imediat după autentificare, încearcă pagina de autentificare Battle.net.</string>
+    <string name="fw_sign_in_saved_login">Autentificare salvată (e-mail și parolă)</string>
+    <string name="fw_skip_for_now">Omite deocamdată</string>
+    <string name="fw_smart_graphics_summary">Păstrează FPS-ul țintă cu cea mai bună grafică pentru fiecare zonă</string>
+    <string name="fw_smart_graphics_title">Forever Smart Graphics</string>
+    <string name="fw_source">Sursă</string>
+    <string name="fw_source_code_on_github">Cod sursă pe GitHub</string>
+    <string name="fw_starting_wow">Se pornește World of Warcraft</string>
+    <string name="fw_storage_permission_message">Android necesită \"Acces la toate fișierele\" pentru ca aplicația să poată instala și actualiza jocul în acest folder. Activează \"Permite accesul pentru gestionarea tuturor fișierelor\" pe ecranul următor.</string>
+    <string name="fw_streaming_note">Această descărcare este programul jocului, aproximativ o jumătate de gigabyte. La prima pornire, jocul descarcă singur, în fundal, restul datelor despre lume (aproximativ 67 GB), așa că primele sesiuni se pot încărca lent. Lasă-l la ecranul de autentificare, pe Wi-Fi, ca să meargă mai repede.</string>
+    <string name="fw_switch_now">Treci acum</string>
+    <string name="fw_switch_release_failed">Nu s-a putut trece la versiunea de lansare: %1$s</string>
+    <string name="fw_switch_to_forever_version">Treci la versiunea Forever</string>
+    <string name="fw_switch_to_launch_version">Treci la versiunea de lansare</string>
+    <string name="fw_switching_release">Se trece la versiunea de lansare...</string>
+    <string name="fw_tap_or_press_any_button_to_wake">Atinge sau apasă orice buton pentru a reactiva.</string>
+    <string name="fw_the_author_doesn_t_allow_downloads_through">Autorul nu permite descărcări prin alte aplicații. Deschide pagina sa pentru a-l obține acolo.</string>
+    <string name="fw_the_battle_net_region_you_play_in">Regiunea Battle.net în care joci. O modificare se aplică data viitoare când pornești jocul.</string>
+    <string name="fw_the_download_stopped_1_s">Descărcarea s-a oprit: %1$s</string>
+    <string name="fw_the_download_stopped_1_s_2">Descărcarea s-a oprit: %1$s</string>
+    <string name="fw_the_download_stopped_1_s_3">Descărcarea s-a oprit: %1$s</string>
+    <string name="fw_the_game_may_not_run_well_on">Jocul poate să nu ruleze bine pe acest dispozitiv. Poți continua oricum.</string>
+    <string name="fw_the_game_program_downloads_when_you_press">Programul jocului se descarcă atunci când apeși Joacă.</string>
+    <string name="fw_the_game_s_choice">Alegerea jocului</string>
+    <string name="fw_the_size_the_game_runs_at_higher">Dimensiunea la care rulează jocul. Mai mare înseamnă mai clar, dar mai solicitant pentru dispozitiv. O modificare se aplică data viitoare când pornești jocul.</string>
+    <string name="fw_this_app_installs_blizzard_s_wow_forever">Această aplicație instalează clientul WoW Forever de la Blizzard, îl ține actualizat, îți gestionează addonurile și pornește jocul. Ai nevoie de un cont Battle.net cu WoW Forever. Nimic de aici nu vine de la Blizzard: este o aplicație comunitară neoficială.</string>
+    <string name="fw_this_device">Acest dispozitiv</string>
+    <string name="fw_this_device_can_t_run_the_game">Acest dispozitiv nu poate rula jocul</string>
+    <string name="fw_this_install_is_still_on_the_beta">Această instalare este încă pe beta. Treci-o la WoW Forever pentru a continua să joci. Datele jocului, setările și addonurile sunt păstrate, așa că se descarcă doar noul program al jocului.</string>
+    <string name="fw_touch_addon_ui">Ferestre de joc și HUD adaptate pentru touch (tot ce urmează)</string>
+    <string name="fw_touch_auto_loot">Jefuiește automat</string>
+    <string name="fw_touch_bag_scale">Dimensiunea genților</string>
+    <string name="fw_touch_bags">Ancorează genți în stânga, mărite</string>
+    <string name="fw_touch_beacon">Anunță aplicația când o fereastră este deschisă</string>
+    <string name="fw_touch_big_close">Butoane de închidere mai mari</string>
+    <string name="fw_touch_big_nameplates">Plăci de nume mai mari</string>
+    <string name="fw_touch_cast_on_down">Lansează la apăsarea butonului, nu la eliberare</string>
+    <string name="fw_touch_change_in_game">Modifică-le în joc: setările ForeverGo (/forevergo)</string>
+    <string name="fw_touch_chat_preview">Restrânge chatul la câteva rânduri</string>
+    <string name="fw_touch_chat_preview_lines">Rânduri de chat afișate</string>
+    <string name="fw_touch_combined_bags">O singură geantă combinată</string>
+    <string name="fw_touch_controls">Comenzi touch</string>
+    <string name="fw_touch_controls_hint">Se aplică data viitoare când apeși Joacă. Modificarea unei setări aici resetează și tot ce ai schimbat cu /ftui în joc.</string>
+    <string name="fw_touch_controls_subtitle">Overlay, roata de vrăji, ferestre de joc, genți, HUD, senzație</string>
+    <string name="fw_touch_dim">Întunecă jocul din spatele unei ferestre</string>
+    <string name="fw_touch_dim_alpha">Intensitatea întunecării</string>
+    <string name="fw_touch_dock_left">Ancorează ferestrele în stânga, mărite</string>
+    <string name="fw_touch_feel_camera">Cameră directă, fără netezire</string>
+    <string name="fw_touch_feel_targeting">Țintire și interacțiune mai ușoare</string>
+    <string name="fw_touch_group_overlay">Comenzi pe ecran</string>
+    <string name="fw_touch_haptics">Haptică: butoane, joystick la maximum, luptă, viață scăzută și alerte</string>
+    <string name="fw_touch_hide_tutorials">Ascunde tutorialele</string>
+    <string name="fw_touch_hud">Mută HUD-ul jocului departe de comenzile de pe ecran</string>
+    <string name="fw_touch_hud_buffs">Efecte benefice și dăunătoare</string>
+    <string name="fw_touch_hud_chat">Fereastra de chat</string>
+    <string name="fw_touch_hud_hide_bars">Ascunde barele de acțiune standard</string>
+    <string name="fw_touch_hud_micro_menu">Micromeniu</string>
+    <string name="fw_touch_hud_minimap">Minihartă</string>
+    <string name="fw_touch_hud_tracker">Urmăritor de misiuni</string>
+    <string name="fw_touch_hud_unit_frames">Poziționează cadrele jucătorului, ale țintei și bara de lansare</string>
+    <string name="fw_touch_item_menu">Meniu de obiect mai mare, fără descriere</string>
+    <string name="fw_touch_kb_swipe">O atingere cu trei degete deschide tastatura, cu patru degete Meniul rapid</string>
+    <string name="fw_touch_key_buttons">Butoanele Săritură și Folosește</string>
+    <string name="fw_touch_key_size">Dimensiunea butoanelor Săritură și Folosește</string>
+    <string name="fw_touch_less">Mai puțin</string>
+    <string name="fw_touch_mic">Buton vocal</string>
+    <string name="fw_touch_mod_latch">Blocare Shift, Ctrl și Alt</string>
+    <string name="fw_touch_more">Mai mult</string>
+    <string name="fw_touch_off">Oprit</string>
+    <string name="fw_touch_on">Pornit</string>
+    <string name="fw_touch_one_window">Deschide o singură fereastră o dată</string>
+    <string name="fw_touch_pad_handoff">Ascunde aceste comenzi când se conectează un controler</string>
+    <string name="fw_touch_pad_style">Stil de interfață pentru gamepad cât timp este conectat un controler</string>
+    <string name="fw_touch_pet_cluster">Butoane pentru companion</string>
+    <string name="fw_touch_quest_box">Folosește caseta de misiuni ForeverGo</string>
+    <string name="fw_touch_quick_buttons">Butoane rapide</string>
+    <string name="fw_touch_stick">Joystick de mișcare</string>
+    <string name="fw_touch_stick_autorun">Alergare automată împingând joystickul complet înainte</string>
+    <string name="fw_touch_stick_lock">Blochează stickul: rămâne pe loc, o atingere oriunde în zona lui îl controlează</string>
+    <string name="fw_touch_stick_size">Dimensiunea joystickului de mișcare</string>
+    <string name="fw_touch_touch_style">Stil de interfață cu mouse când joci prin touch</string>
+    <string name="fw_touch_two_finger_turn">Două degete: trage lateral pentru a roti, în sus sau în jos pentru a derula</string>
+    <string name="fw_touch_wheel">Roata de vrăji</string>
+    <string name="fw_touch_wheel_empty_fade">Arată discret sloturile goale</string>
+    <string name="fw_touch_wheel_fold">Ascunde primul rând (cele 5 interioare) fără țintă</string>
+    <string name="fw_touch_wheel_row3_hide">Ascunde al doilea rând (cele 7 exterioare) fără țintă</string>
+    <string name="fw_touch_win_bank">Bancă, poștă, casa de licitații</string>
+    <string name="fw_touch_win_character">Personaj, inventar, reputație, monede</string>
+    <string name="fw_touch_win_collections">Colecții, realizări</string>
+    <string name="fw_touch_win_group">Căutare de grup, raid, jurnalul expedițiilor</string>
+    <string name="fw_touch_win_map">Harta lumii, jurnalul de misiuni</string>
+    <string name="fw_touch_win_menus">Meniul jocului, setări</string>
+    <string name="fw_touch_win_npc">Dialoguri cu negustori, instructori, misiuni și PNJ</string>
+    <string name="fw_touch_win_other">Alte ferestre</string>
+    <string name="fw_touch_win_side_fit">Micșorează ferestrele late ca să încapă în ancorare</string>
+    <string name="fw_touch_win_social">Prieteni, breaslă, canale de chat</string>
+    <string name="fw_touch_win_spells">Cartea de vrăji, talente</string>
+    <string name="fw_touch_window_scale">Dimensiunea ferestrelor</string>
+    <string name="fw_troubleshooting">Depanare</string>
+    <string name="fw_try_again">Încearcă din nou</string>
+    <string name="fw_try_anyway">Încearcă oricum</string>
+    <string name="fw_unknown_error">eroare necunoscută</string>
+    <string name="fw_unknown_product">Produs necunoscut</string>
+    <string name="fw_update">Actualizează</string>
+    <string name="fw_update_all_count">Actualizează tot (%1$d)</string>
+    <string name="fw_update_app">Actualizează aplicația</string>
+    <string name="fw_update_failed">Actualizarea a eșuat: %1$s</string>
+    <string name="fw_update_now">Actualizează acum</string>
+    <string name="fw_updating_game">Se actualizează fișierele jocului...</string>
+    <string name="fw_updating_game_progress">Se actualizează fișierele jocului %1$d%%</string>
+    <string name="fw_use">Folosește</string>
+    <string name="fw_version_1_s">Versiunea %1$s</string>
+    <string name="fw_version_1_s_is_available">Versiunea %1$s este disponibilă.</string>
+    <string name="fw_version_and_language">"Versiune: %1$s  ·  Limbă: %2$s"</string>
+    <string name="fw_welcome">Bun venit</string>
+    <string name="fw_when_you_press_play_the_app_hands">Când apeși Joacă, aplicația predă autentificarea ta jocului într-un fișier temporar, apoi îl șterge la scurt timp după ce jocul l-a citit sau după cel mult zece minute.</string>
+    <string name="fw_where_s_the_game">Unde este jocul?</string>
+    <string name="fw_working">Se lucrează…</string>
+    <string name="fw_wow_forever_has_launched_switch_this_beta">WoW Forever a fost lansat. Treci această instalare beta la versiunea de lansare. Datele jocului, setările și addonurile sunt refolosite, așa că se descarcă doar noul program al jocului.</string>
+    <string name="fw_wow_forever_is_out">WoW Forever a apărut</string>
+    <string name="fw_wow_forever_is_out_switch_in_game">WoW Forever a apărut: treci în Fișierele jocului</string>
+    <string name="fw_wow_forever_needs_a_snapdragon_chip_with">WoW Forever necesită un cip Snapdragon cu GPU Adreno. Pe acest dispozitiv, inclusiv pe emulatoarele Android, pornirea jocului va bloca cel mai probabil aplicația.</string>
+    <string name="fw_you_can_change_the_region_once_the">Poți schimba regiunea după ce se termină actualizarea jocului.</string>
+    <string name="fw_you_can_leave_the_app_or_keep">Poți părăsi aplicația sau continua să joci cât timp se descarcă. Datele noi intră în vigoare data viitoare când jocul este închis.</string>
+    <string name="fw_your_email_and_password_are_saved_on">E-mailul și parola sunt salvate pe acest dispozitiv, criptate cu Android keystore. Jocul te autentifică automat. Codurile de autentificare se introduc în continuare în joc.</string>
+    <string name="fw_browser_sign_in_on_play">Autentificare în browser la pornirea jocului</string>
+    <string name="fw_touch_addon_settings">Setările addonului</string>
+    <string name="fw_touch_stick_deadzone">Zona moartă a stickului</string>
+    <string name="fw_layout_backups">Copii de rezervă ale aspectului</string>
+    <string name="fw_layout_backups_explanation">Înainte de fiecare pornire, ForeverGo salvează aspectele din Modul editare și tastele atribuite dacă s-au schimbat. Se păstrează ultimele %1$d.</string>
+    <string name="fw_layout_backups_none">Încă nu există copii. Una va fi salvată la următoarea pornire.</string>
+    <string name="fw_restore_last_backup">Restabilește ultima copie</string>
+    <string name="fw_restore_from">Restabilește din…</string>
+    <string name="fw_restore_pick">Alege copia de restabilit.</string>
+    <string name="fw_restore_backup_title">Restabilești copia din %1$s?</string>
+    <string name="fw_restore_backup_message">Aspectele din Modul editare și tastele atribuite revin la această copie. Închide mai întâi WoW: un joc pornit le suprascrie la ieșire.</string>
+    <string name="fw_restore">Restabilește</string>
+    <string name="fw_restore_done">Copie restabilită. Aspectele revin la următoarea pornire.</string>
+    <string name="fw_restore_game_running">WoW încă rulează. Închide jocul, apoi restabilește.</string>
+    <string name="fw_restore_failed">Copia nu a putut fi restabilită.</string>
+    <string name="fw_battery">Baterie</string>
+    <string name="fw_battery_saver">Economisire baterie în inactivitate</string>
+    <string name="fw_battery_saver_hint">Reduce rata de cadre când aplicația este în fundal, pe ecranele de încărcare și când nu mai joci. O atingere readuce viteza maximă.</string>
+    <string name="fw_battery_idle_after">Inactiv după</string>
+    <string name="fw_battery_seconds">%1$d s</string>
+</resources>

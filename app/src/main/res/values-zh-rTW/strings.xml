@@ -1,0 +1,797 @@
+﻿<resources>
+    <string name="app_name">ForeverGo</string>
+    <string name="cancel">取消</string>
+
+    <!-- Library Tabs -->
+
+    <!-- Custom Games -->
+
+    <!--Winlator-->
+    <string name="stability">穩定</string>
+    <string name="compatibility">相容性</string>
+    <string name="intermediate">平衡</string>
+    <string name="performance">高性能</string>
+    <string name="denuvo">Denuvo</string>
+    <string name="extreme">極致</string>
+    <string name="unity">Unity</string>
+    <string name="unity_mono_bleeding_edge">Unity Mono Bleeding Edge</string>
+
+    <!-- Winlator: Win Components -->
+    <string name="ok">確認</string>
+    <string name="game_executable_not_found_title">無法啟動</string>
+    <string name="game_executable_not_found">無法自動選擇可執行檔。請在容器配置中指定可執行檔路徑。</string>
+    <string name="tools_wine_processes_running_hint">%1$d 個正在執行，點按/點擊某個程序以關閉</string>
+    <string name="exit_game">退出</string>
+    <string name="keyboard">鍵盤</string>
+    <string name="resume_game">恢復遊戲</string>
+    <string name="quick_menu_title">快捷選單</string>
+    <string name="quick_menu_back">返回</string>
+    <string name="display_brightness">顯示亮度</string>
+    <string name="screen_effects_color_adjustments">色彩調整</string>
+    <string name="screen_effects_shader_toggles">著色器效果</string>
+    <string name="screen_effects_brightness">亮度</string>
+    <string name="screen_effects_contrast">對比</string>
+    <string name="screen_effects_gamma">Gamma</string>
+    <string name="screen_effects_toon">卡通描邊</string>
+    <string name="screen_effects_toon_description">加入深色描邊，呈現 cel-shading 風格外觀。</string>
+    <string name="screen_effects_fxaa">FXAA</string>
+    <string name="screen_effects_fxaa_description">以輕量的後處理抗鋸齒平滑鋸齒邊緣。</string>
+    <string name="screen_effects_vivid">鮮豔</string>
+    <string name="screen_effects_vivid_description">加入泛光與對比增強，讓畫面更有張力。</string>
+    <string name="screen_effects_crt">CRT</string>
+    <string name="screen_effects_crt_description">加入掃描線與細微的色差效果。</string>
+    <string name="screen_effects_ntsc">NTSC</string>
+    <string name="screen_effects_ntsc_description">加入復古複合電視扭曲、色彩滲色與掃描線。</string>
+    <string name="screen_effects_reset">重設</string>
+    <string name="performance_hud">效能 HUD</string>
+    <string name="performance_hud_description">顯示或隱藏遊戲內疊加層。</string>
+    <string name="performance_hud_fps_limiter">FPS 限制器</string>
+    <string name="performance_hud_fps_limiter_target">目標 FPS</string>
+    <string name="performance_hud_fps_limiter_value">%1$d FPS</string>
+    <string name="performance_hud_fps_limiter_lsfg_base">限制基礎幀率。螢幕幀率為上限乘以 LSFG 倍數。</string>
+    <string name="performance_hud_presets">預設</string>
+    <string name="performance_hud_preset_fps_only">1</string>
+    <string name="performance_hud_preset_essential">2</string>
+    <string name="performance_hud_preset_battery">3</string>
+    <string name="performance_hud_preset_full">4</string>
+    <string name="performance_hud_appearance">外觀</string>
+    <string name="performance_hud_size">大小</string>
+    <string name="performance_hud_size_small">S</string>
+    <string name="performance_hud_size_medium">M</string>
+    <string name="performance_hud_size_large">L</string>
+    <string name="performance_hud_background_opacity">背景不透明度</string>
+    <string name="performance_hud_color_intensity">顏色強度</string>
+    <string name="performance_hud_text_outline">文字描邊</string>
+    <string name="performance_hud_percentage_value">%1$d%%</string>
+    <string name="performance_hud_metrics">顯示的指標</string>
+    <string name="performance_hud_frame_rate">幀率</string>
+    <string name="performance_hud_frame_rate_graph">FPS 圖表</string>
+    <string name="performance_hud_cpu_usage">CPU 使用率</string>
+    <string name="performance_hud_cpu_usage_graph">CPU 圖表</string>
+    <string name="performance_hud_gpu_usage">GPU 使用率</string>
+    <string name="performance_hud_gpu_usage_graph">GPU 圖表</string>
+    <string name="performance_hud_ram_usage">RAM 使用量</string>
+    <string name="performance_hud_battery_level">電池電量</string>
+    <string name="performance_hud_power_draw">功耗</string>
+    <string name="performance_hud_runtime_left">剩餘時間</string>
+    <string name="performance_hud_clock_time">時間</string>
+    <string name="performance_hud_cpu_temperature">CPU 溫度</string>
+    <string name="performance_hud_gpu_temperature">GPU 溫度</string>
+
+    <!-- Controller Binding Dialog -->
+
+    <!-- Element Editor Dialog -->
+
+    <!-- Physical Controller Config -->
+
+    <!-- Toast -->
+
+    <!-- Settings -->
+
+    <!-- Library & Game Management -->
+
+    <!-- App Filter -->
+
+    <!-- Login & Connection -->
+
+    <!--Game Feedback Dialog -->
+
+    <!-- Profile & Menu -->
+    <string name="close">關閉</string>
+
+    <!-- System menu platform actions -->
+
+    <!-- Container Configuration: General -->
+
+    <!-- Container Configuration: Graphics -->
+
+    <!-- Container Configuration: Emulation -->
+
+    <!-- Container Configuration: Input -->
+    <string name="shooter_mode_on">啟用滑鼠</string>
+    <string name="shooter_mode_off">啟用搖桿</string>
+
+    <!-- Gesture Settings Dialog -->
+
+    <!-- Shooter Mode -->
+
+    <!-- Container Configuration: Rendering -->
+
+    <!-- Container Configuration: Management -->
+
+    <!-- Dialogs -->
+
+    <!-- Driver Manager -->
+
+    <!-- Contents Manager -->
+
+    <!-- Settings -->
+
+    <!-- Settings: Performance Group -->
+
+    <!-- Settings: Emulation Group -->
+
+    <!-- Settings: Debug Group -->
+
+    <!-- Settings: Info Group -->
+
+    <!-- Settings: Interface Group -->
+
+    <!-- Settings: Downloads Group -->
+
+    <!-- Login Screen -->
+
+    <!-- Generic/Reusable strings -->
+
+    <!-- Connecting to Servers Screen -->
+
+    <!-- LibraryAppScreen: Dialogs -->
+
+    <!-- LibraryAppScreen: Toast Messages -->
+
+    <!-- LibraryAppScreen: UI Labels -->
+
+    <!-- PluviaMain: Update & App Info -->
+
+    <!-- PluviaMain: Game Launch -->
+    <string name="main_installing_glibc">安裝 glibc 組件...</string>
+    <string name="main_installing_bionic">安裝Bionic元件中...</string>
+    <string name="main_loading">載入中...</string>
+
+    <!-- PluviaMain: Session Conflicts -->
+
+    <!-- PluviaMain: Save Conflicts -->
+
+    <!-- PluviaMain: Sync Errors -->
+
+    <!-- PluviaMain: Pending Operations -->
+
+    <!-- Container Config Dialog -->
+
+    <!-- Libraries Dialog -->
+
+    <!-- Chat Screen -->
+
+    <!-- Library Components -->
+
+    <!-- Best Config Compatibility Messages -->
+
+    <!-- Best Config Toast Messages -->
+
+    <string name="back">返回</string>
+
+    <!-- Options Panel -->
+
+    <!-- Game Options Panel -->
+
+    <!-- System Menu -->
+
+    <!-- Gamepad Actions -->
+
+    <!-- Search -->
+
+    <!-- Two Factor Auth -->
+
+    <!-- Contents Manager -->
+
+    <!-- Driver Manager -->
+
+    <!-- Settings Interface -->
+
+    <!-- Settings Screen -->
+
+    <!-- Contents Install Finish -->
+
+    <!-- Library Status -->
+    <!-- Wine/Proton Manager -->
+
+    <!-- Wine/Proton Manager - Status Messages -->
+
+    <!-- Amazon Games Integration -->
+
+    <!-- Library: source not logged in splash -->
+    <string name="download_failed_title">下載失敗</string>
+    <string name="download_failed_message">無法下載必要的檔案。請檢查您的網路連線後重試。</string>
+    <string name="install_failed_title">安裝失敗</string>
+    <string name="install_failed_message">無法安裝系統檔案。請重試。如果問題持續存在，請嘗試使用其他網路或使用 VPN。</string>
+
+    <!-- Workshop -->
+
+    <!-- Recommendations -->
+
+    <string name="performance_hud_battery_temperature">電池溫度</string>
+
+    <string name="screen_effects_upscaling">超解析度</string>
+    <string name="screen_effects_basic_scaling">基本縮放</string>
+    <string name="screen_effects_scaling_mode_none_desc">不縮放。</string>
+    <string name="screen_effects_scaling_mode_nearest_desc">清晰像素（復古）。</string>
+    <string name="screen_effects_scaling_mode_linear_desc">平滑縮放。</string>
+    <string name="screen_effects_scaling_mode_fill_desc">填滿螢幕，裁切邊緣。</string>
+    <string name="screen_effects_scaling_mode_stretch_desc">拉伸填滿螢幕，忽略長寬比。</string>
+    <string name="screen_effects_scaling_mode_fsr_desc">清晰的超解析度放大。</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect_desc">FSR，維持長寬比。</string>
+    <string name="screen_effects_scaling_mode_dls_desc">銳化／清晰度處理。</string>
+    <string name="screen_effects_scaling_mode_natural_desc">更暖的色調。</string>
+    <string name="screen_effects_scaling_mode_none">不縮放</string>
+    <string name="screen_effects_scaling_mode_nearest">最近鄰</string>
+    <string name="screen_effects_scaling_mode_linear">線性</string>
+    <string name="screen_effects_scaling_mode_fill">填充</string>
+    <string name="screen_effects_scaling_mode_stretch">拉伸</string>
+    <string name="screen_effects_scaling_mode_fsr">FSR</string>
+    <string name="screen_effects_scaling_mode_fsr_aspect">FSR 適配</string>
+    <string name="screen_effects_scaling_mode_dls">DLS</string>
+    <string name="screen_effects_scaling_mode_natural">自然</string>
+    <string name="screen_effects_fsr_sharpness">FSR 銳利度</string>
+    <string name="screen_effects_fsr_sharpness_value">%1$d/5</string>
+
+    <string name="tools_wine_processes_empty">未偵測到正在執行的 EXE。</string>
+    <!-- HLTB (How Long To Beat) -->
+
+    <!-- LSFG-VK frame generation -->
+    <string name="lsfg_multiplier">幀倍率</string>
+    <string name="lsfg_flow_scale">光流縮放</string>
+    <string name="lsfg_flow_scale_desc">數值越低越穩定；越高越流暢，但可能出現偽影。</string>
+    <string name="lsfg_performance_mode">效能模式</string>
+    <string name="lsfg_present_mode">呈現模式</string>
+    <string name="lsfg_present_mode_desc">建議使用 Mailbox。當輸出幀率（fps 上限 × 倍數）與螢幕更新率一致時也可使用 FIFO；低於更新率時 FIFO 可能出現晃動。</string>
+    <string name="lsfg_backend">後端</string>
+    <string name="lsfg_backend_desc">Legacy 在遊戲內執行 lsfg-vk 層；Native 在 WoW Forever 算繪器中執行影格生成。</string>
+    <string name="lsfg_backend_legacy">Legacy（層）</string>
+    <string name="lsfg_backend_native">Native（算繪器）</string>
+    <string name="lsfg_performance_mode_desc">降低畫質以提升吞吐量</string>
+    <!-- Game Launch Tips -->
+
+    <!-- Frontend Sync Settings -->
+
+    <!-- Shooter Mode Improvements -->
+
+    <!-- Sponsorship (featured slot) -->
+    <!-- Bionic FG (AI) Frame Generation -->
+
+    <!-- Power Control -->
+    <string name="fw_a_select_b_back">"A  選擇      B  返回"</string>
+    <string name="fw_game_not_installed">尚未安裝遊戲</string>
+    <string name="fw_wow_forever_is_out_switch_in_game">WoW Forever 已推出：請在遊戲檔案中切換</string>
+    <string name="fw_checking_for_game_updates">正在檢查遊戲更新…</string>
+    <string name="fw_game_version_unknown_offline">遊戲版本未知（未聯網？）</string>
+    <string name="fw_game_up_to_date">遊戲已是最新版本</string>
+    <string name="fw_install">安裝</string>
+    <string name="fw_play">開始遊戲</string>
+    <string name="fw_working">正在處理…</string>
+    <string name="fw_update">更新</string>
+    <string name="fw_download_the_game_or_find_the_copy">下載遊戲，或尋找裝置上已有的遊戲。</string>
+    <string name="fw_launch_anyway">仍然啟動</string>
+    <string name="fw_addons">插件</string>
+    <string name="fw_browse_and_install_addons">瀏覽和安裝插件</string>
+    <string name="fw_game_files">遊戲檔案</string>
+    <string name="fw_launch_version_available">正式版已推出</string>
+    <string name="fw_account">帳號</string>
+    <string name="fw_login_saved_on_this_device">已在此裝置儲存登入資訊</string>
+    <string name="fw_no_login_saved">未儲存登入資訊</string>
+    <string name="fw_settings">設定</string>
+    <string name="fw_home">主頁</string>
+    <string name="fw_the_game_may_not_run_well_on">遊戲可能無法在此裝置上流暢執行。您仍可繼續。</string>
+    <string name="fw_get_started">開始設定</string>
+    <string name="fw_playing_another_version_of_wow">遊玩其他版本的魔獸世界？</string>
+    <string name="fw_where_s_the_game">遊戲在哪裡？</string>
+    <string name="fw_allow_file_access">允許檔案存取</string>
+    <string name="fw_looking_on_internal_storage_and_sd_cards">正在搜尋內部儲存和 SD 卡…</string>
+    <string name="fw_install_fresh">全新安裝</string>
+    <string name="fw_choose_folder">選擇資料夾</string>
+    <string name="fw_reading_the_build_manifest">正在讀取版本清單…</string>
+    <string name="fw_pause">暫停</string>
+    <string name="fw_download_paused_everything_downloaded_so_far_is">下載已暫停。已下載的內容會保留。</string>
+    <string name="fw_resume">繼續</string>
+    <string name="fw_cancel_download">取消下載</string>
+    <string name="fw_back_2">返回</string>
+    <string name="fw_files_already_downloaded_are_kept_and_checked">已下載的檔案會保留，並在重試時進行檢查。</string>
+    <string name="fw_try_again">重試</string>
+    <string name="fw_check_and_repair">檢查並修復</string>
+    <string name="fw_choose_where_to_put_the_game_it">選擇遊戲安裝位置。需要約 80 GB 可用空間。</string>
+    <string name="fw_internal_storage">內部儲存</string>
+    <string name="fw_sd_card_external_storage">SD 卡 / 外部儲存</string>
+    <string name="fw_selected">已選擇</string>
+    <string name="fw_region">地區</string>
+    <string name="fw_download_and_install">下載並安裝</string>
+    <string name="fw_sign_in">登入</string>
+    <string name="fw_login_saved">登入資訊已儲存。</string>
+    <string name="fw_continue">繼續</string>
+    <string name="fw_save_login">儲存登入資訊</string>
+    <string name="fw_skip_for_now">暫時跳過</string>
+    <string name="fw_battle_net_login">戰網登入</string>
+    <string name="fw_change_login">更改登入資訊</string>
+    <string name="fw_forget_login">刪除登入資訊</string>
+    <string name="fw_how_it_works">工作原理</string>
+    <string name="fw_can_t_log_in">無法登入？</string>
+    <string name="fw_fix_a_blocked_login">解決登入受阻</string>
+    <string name="fw_blocked_login">登入受阻</string>
+    <string name="fw_open_battle_net">開啟 battle.net</string>
+    <string name="fw_close">關閉</string>
+    <string name="fw_game_account">遊戲帳號</string>
+    <string name="fw_the_game_s_choice">由遊戲選擇</string>
+    <string name="fw_app">應用</string>
+    <string name="fw_couldn_t_reach_github_to_check_for">無法連線 GitHub 檢查更新，請稍後重試。</string>
+    <string name="fw_no_app_update_found">未發現應用更新。</string>
+    <string name="fw_check_for_app_update">檢查應用更新</string>
+    <string name="fw_install_update">安裝更新</string>
+    <string name="fw_update_app">更新應用</string>
+    <string name="fw_device">裝置</string>
+    <string name="fw_about">關於</string>
+    <string name="fw_source_code_on_github">在 GitHub 檢視原始碼</string>
+    <string name="fw_troubleshooting">故障排查</string>
+    <string name="fw_controller_test">手柄測試</string>
+    <string name="fw_debug_logging_off">關閉除錯日誌</string>
+    <string name="fw_debug_logging_on">開啟除錯日誌</string>
+    <string name="fw_preparing_report">正在準備報告…</string>
+    <string name="fw_share_debug_report">分享除錯報告</string>
+    <string name="fw_copy_diagnostics">複製診斷資訊</string>
+    <string name="fw_diagnostics_copied">診斷資訊已複製。請貼到你的錯誤回報中。</string>
+    <string name="fw_couldn_t_put_the_report_together_try">無法生成報告，請重試。</string>
+    <string name="fw_frame_generation">幀生成</string>
+    <string name="fw_on">開啟</string>
+    <string name="fw_off">關閉</string>
+    <string name="fw_lossless_dll_added_a_change_applies_the">已新增 Lossless.dll。更改將在下次啟動遊戲時生效。</string>
+    <string name="fw_choose_another_file">選擇其他檔案</string>
+    <string name="fw_remove">移除</string>
+    <string name="fw_choose_lossless_dll">選擇 Lossless.dll</string>
+    <string name="fw_resolution">解析度</string>
+    <string name="fw_automatic_for_this_device">自動適配此裝置</string>
+    <string name="fw_current_install">當前安裝</string>
+    <string name="fw_unknown_product">未知產品</string>
+    <string name="fw_the_game_program_downloads_when_you_press">點選開始遊戲時將下載遊戲程式。</string>
+    <string name="fw_launch_version">正式版</string>
+    <string name="fw_downloading_wow_forever">正在下載 WoW Forever</string>
+    <string name="fw_switch_to_launch_version">切換到正式版</string>
+    <string name="fw_install_or_repair">安裝或修復</string>
+    <string name="fw_find_an_existing_copy">尋找已有遊戲</string>
+    <string name="fw_searching">正在搜尋…</string>
+    <string name="fw_search_this_device">搜尋此裝置</string>
+    <string name="fw_no_installs_found_on_internal_storage_or">內部儲存和 SD 卡中未找到已安裝的遊戲。</string>
+    <string name="fw_clear_game_data">清除遊戲資料</string>
+    <string name="fw_clearing_game_data">正在清除遊戲資料…</string>
+    <string name="fw_close_the_game_to_clear_its_data">請先關閉遊戲，再清除遊戲資料。</string>
+    <string name="fw_finish_or_cancel_the_download_to_clear">請先完成或取消下載，再清除遊戲資料。</string>
+    <string name="fw_clear_game_data_2">清除遊戲資料？</string>
+    <string name="fw_clear_data">清除資料</string>
+    <string name="fw_download_all_game_data">下載全部遊戲資料</string>
+    <string name="fw_downloading_all_game_data">正在下載全部遊戲資料</string>
+    <string name="fw_overnight_mode">夜間模式</string>
+    <string name="fw_cancel_2">取消</string>
+    <string name="fw_everything_downloaded_so_far_is_kept_and">已下載的內容會保留，重試時將繼續下載。</string>
+    <string name="fw_download_everything">下載全部資料</string>
+    <string name="fw_preparing">準備中</string>
+    <string name="fw_downloading_the_game">正在下載遊戲</string>
+    <string name="fw_download_complete">下載完成。</string>
+    <string name="fw_download_paused">下載已暫停。</string>
+    <string name="fw_nothing_is_downloading">當前沒有下載任務。</string>
+    <string name="fw_tap_or_press_any_button_to_wake">輕觸螢幕或按任意鍵喚醒。</string>
+    <string name="fw_move_a_stick_or_trigger_to_see">移動搖桿或扳機以檢視位置。</string>
+    <string name="fw_no_presses_yet">暫無按鍵記錄。</string>
+    <string name="fw_share_results">分享結果</string>
+    <string name="fw_clear">清除</string>
+    <string name="fw_input_devices">輸入裝置</string>
+    <string name="fw_open_settings">開啟設定</string>
+    <string name="fw_update_now">立即更新</string>
+    <string name="fw_later">稍後</string>
+    <string name="fw_wow_forever_is_out">WoW Forever 已推出</string>
+    <string name="fw_switch_now">立即切換</string>
+    <string name="fw_restart_your_device_first">請先重啟裝置</string>
+    <string name="fw_play_anyway">仍然開始遊戲</string>
+    <string name="fw_not_now">暫不</string>
+    <string name="fw_this_device_can_t_run_the_game">此裝置無法執行遊戲</string>
+    <string name="fw_try_anyway">仍然嘗試</string>
+    <string name="fw_allow_app_installs">允許安裝應用</string>
+    <string name="fw_browse">瀏覽</string>
+    <string name="fw_all_categories">全部分類</string>
+    <string name="fw_back_to_list">返回列表</string>
+    <string name="fw_link">連結</string>
+    <string name="fw_reading_your_addons_folder">正在讀取 AddOns 資料夾…</string>
+    <string name="fw_no_addons_installed_yet_switch_to_browse">尚未安裝插件。請切換到瀏覽頁面查詢。</string>
+    <string name="fw_nothing_found_try_another_name">未找到結果，請嘗試其他名稱。</string>
+    <string name="fw_installed">已安裝</string>
+    <string name="fw_get">獲取</string>
+    <string name="fw_switch_to_forever_version">切換到 Forever 版本</string>
+    <string name="fw_the_author_doesn_t_allow_downloads_through">作者不允許透過其他應用下載，請開啟插件頁面下載。</string>
+    <string name="fw_no_description">暫無描述。</string>
+    <string name="fw_loading_description">正在載入描述…</string>
+    <string name="fw_latest">最新版本</string>
+    <string name="fw_source">來源</string>
+    <string name="fw_this_device">此裝置</string>
+    <string name="fw_also_installs">同時安裝</string>
+    <string name="fw_folders">資料夾</string>
+    <string name="fw_your_email_and_password_are_saved_on">郵箱和密碼使用 Android 金鑰庫加密並儲存在此裝置上。遊戲將自動登入，仍需在遊戲內輸入驗證器程式碼。</string>
+    <string name="fw_no_login_saved_save_one_to_skip">尚未儲存登入資訊。儲存後可跳過登入介面，也可以每次在遊戲內登入。</string>
+    <string name="fw_when_you_press_play_the_app_hands">點選開始遊戲後，應用會透過臨時檔案將登入資訊交給遊戲，並在遊戲讀取後不久或最多十分鐘後將其刪除。</string>
+    <string name="fw_if_a_button_doesn_t_work_in">如果按鍵在遊戲中不起作用，手柄測試可以顯示按鍵傳送的內容及遊戲是否收到。</string>
+    <string name="fw_the_size_the_game_runs_at_higher">遊戲執行解析度。解析度越高畫面越清晰，但對裝置要求也越高。更改將在下次啟動遊戲時生效。</string>
+    <string name="fw_the_battle_net_region_you_play_in">選擇遊玩的戰網地區。更改將在下次啟動遊戲時生效。</string>
+    <string name="fw_you_can_change_the_region_once_the">遊戲更新完成後即可更改地區。</string>
+    <string name="fw_version_1_s_is_available">版本 %1$s 已推出。</string>
+    <string name="fw_this_app_installs_blizzard_s_wow_forever">此應用可安裝並更新暴雪的 WoW Forever 客戶端、管理插件及啟動遊戲。您需要有權遊玩 WoW Forever 的戰網帳號。這是非官方社群應用，與暴雪無關。</string>
+    <string name="fw_64_bit_arm_processor">64 位 ARM 處理器</string>
+    <string name="fw_save_your_battle_net_email_and_password">儲存戰網郵箱和密碼，即可在遊戲中自動登入。資訊將加密儲存在此裝置上。驗證器程式碼仍需在遊戲內輸入。</string>
+    <string name="fw_install_1_s">安裝 %1$s</string>
+    <string name="fw_the_download_stopped_1_s">下載已停止：%1$s</string>
+    <string name="fw_no_copy_of_1_s_found_on">此裝置上未找到 %1$s。</string>
+    <string name="fw_a_new_version_of_wow_foreverywhere_is">有新版本的 ForeverGo 可用。</string>
+    <string name="fw_this_install_is_still_on_the_beta">當前安裝仍為測試版。切換到 WoW Forever 後即可繼續遊玩。遊戲資料、設定和插件會保留，只需下載新的遊戲程式。</string>
+    <string name="fw_wow_forever_needs_a_snapdragon_chip_with">WoW Forever 需要搭載 Adreno GPU 的驍龍晶片。在此裝置（包括 Android 模擬器）上啟動遊戲很可能導致應用崩潰。</string>
+    <string name="fw_app_update_1_s">應用更新 %1$s</string>
+    <string name="fw_wow_forever_has_launched_switch_this_beta">WoW Forever 已正式推出。將測試版切換到正式版後，遊戲資料、設定和插件會保留，只需下載新的遊戲程式。</string>
+    <string name="fw_you_can_leave_the_app_or_keep">下載期間可以離開應用或繼續遊戲。新資料會在下次關閉遊戲後生效。</string>
+    <string name="fw_all_game_data_is_on_this_device">全部遊戲資料已儲存在此裝置上，遊玩時無需下載世界資料。遊戲更新後只會下載新增檔案。</string>
+    <string name="fw_on_a_slow_connection_this_can_take">網路較慢時可能需要整夜下載。開始下載後開啟夜間模式，並將裝置連線電源。</string>
+    <string name="fw_install_1_s_2">安裝 %1$s</string>
+    <string name="fw_no_game_files_at_1_s">在 %1$s 中未找到遊戲檔案。</string>
+    <string name="fw_version_1_s">版本 %1$s</string>
+    <string name="fw_the_download_stopped_1_s_2">下載已停止：%1$s</string>
+    <string name="fw_game_update_1_s_available">有可用的遊戲更新：%1$s</string>
+    <string name="fw_live_servers_need_1_s_press_a">正式伺服器需要 %1$s。按 A 更新。</string>
+    <string name="fw_live_servers_need_1_s_tap_to_update">正式伺服器需要 %1$s。點按更新。</string>
+    <string name="fw_1_s_installed_2_s_updates">已安裝 %1$s 個 · %2$s 個更新</string>
+    <string name="fw_1_s_installed">已安裝 %1$s 個</string>
+    <string name="fw_app_1_s_available">應用 %1$s 可用</string>
+    <string name="fw_app_v_1_s">應用 v%1$s</string>
+    <string name="fw_the_download_stopped_1_s_3">下載已停止：%1$s</string>
+    <string name="fw_by_1_s">作者：%1$s</string>
+    <string name="fw_open_on_1_s">在 %1$s 開啟</string>
+    <string name="fw_back">返回</string>
+    <string name="fw_cancel">取消</string>
+    <string name="fw_saved_encrypted_on_this_device_wow_will">登入資訊加密儲存在此裝置上。啟動遊戲時將自動登入。</string>
+    <string name="fw_email">電子郵箱</string>
+    <string name="fw_password">密碼</string>
+    <string name="fw_save">儲存</string>
+    <string name="fw_welcome">歡迎</string>
+    <string name="fw_find_game">尋找遊戲</string>
+    <string name="fw_device_welcome">在此裝置上游玩 %1$s</string>
+    <string name="fw_device_incompatible_gpu">不是 Adreno GPU：遊戲需要驍龍晶片</string>
+    <string name="fw_find_game_permission">應用需要“所有檔案存取權限”才能查詢和安裝遊戲。</string>
+    <string name="fw_found_installs">找到 %1$d 個已安裝的遊戲。選擇一個即可使用，無需重新下載。</string>
+    <string name="fw_downloading_to">正在從暴雪伺服器下載到 %1$s。您可以離開應用；下載會繼續，進度會顯示在通知中。</string>
+    <string name="fw_repair_at">修復將檢查 %1$s 中的每個遊戲檔案，並僅下載缺失或損壞的檔案。</string>
+    <string name="fw_free_space">剩餘 %1$.0f GB</string>
+    <string name="fw_storage_permission_message">應用需要“所有檔案存取權限”才能在此資料夾安裝和更新遊戲。請在下一介面開啟“允許存取以管理所有檔案”。</string>
+    <string name="fw_install_permission_message">Android 需要安裝更新的權限。請在下一介面開啟“允許來自此來源的應用”。</string>
+    <string name="fw_restart_device_message">此裝置已連續執行 %1$s 天。約 50 天未重啟後，遊戲時鐘會停止，登入按鈕可能不顯示，遊戲畫面也可能卡住。請重啟裝置後再開始遊戲。</string>
+    <string name="fw_clear_data_description">如果修復後遊戲仍有問題，可以刪除世界資料並重新開始。下次開始遊戲後，將在遊玩時重新下載約 67 GB 資料。設定、插件和登入資訊會保留。</string>
+    <string name="fw_clear_data_confirmation">這將刪除 %1$s 中所有魔獸世界版本的世界資料。設定、插件和登入資訊會保留。遊戲會在遊玩時重新下載資料，因此最初幾次載入會較慢。</string>
+    <string name="fw_starting_wow">正在啟動魔獸世界</string>
+    <string name="fw_return_to_setup">按 Start + Select + L2 + R2 返回設定</string>
+    <string name="fw_about_project">非官方社群專案，與暴雪娛樂無關。遊戲從暴雪官方伺服器下載，需要您自己的戰網帳號。專案基於 jaredgei/wow-forever-android（GPL-3.0）。</string>
+    <string name="fw_lossless_invalid">該檔案不是 Lossless.dll。請選擇 Lossless Scaling 資料夾中的檔案。</string>
+    <string name="fw_lossless_no_shaders">此 Lossless.dll 不包含幀生成著色器。請使用 Steam 上當前安裝的 Lossless Scaling 中的檔案。</string>
+    <string name="fw_lossless_read_failed">無法讀取該檔案，請嘗試重新複製到裝置。</string>
+    <string name="fw_streaming_note">此次下載的是遊戲程式，約 0.5 GB。首次啟動遊戲時，還會在後臺自動下載約 67 GB 的世界資料，因此最初幾次載入可能較慢。連線 Wi-Fi 並停留在登入介面可以加快下載。</string>
+    <string name="fw_first_start_note">首次啟動遊戲時，會在後臺自動下載約 67 GB 的世界資料，因此最初幾次載入可能較慢。連線 Wi-Fi 並停留在登入介面可以加快下載。</string>
+    <string name="fw_addons_require_game">請先安裝或查詢 %1$s。插件將安裝到遊戲資料夾中。</string>
+    <string name="fw_addons_installed_count">已安裝 %1$s</string>
+    <string name="fw_update_all_count">全部更新（%1$d）</string>
+    <string name="fw_required_libraries_count">需要 %1$d 個依賴庫</string>
+    <string name="fw_search_version_addons">搜尋 %1$s 插件…</string>
+    <string name="fw_addon_for_forever">適用於 WoW Forever</string>
+    <string name="fw_addon_for_classic">適用於經典版，可能無法在 Forever 中使用。</string>
+    <string name="fw_addon_version_unknown_forever">未標明遊戲版本，可能無法在 Forever 中使用。</string>
+    <string name="fw_addon_version_unknown">未標明遊戲版本，可能無法在 %1$s 中使用。</string>
+    <string name="fw_addon_for_version">適用於 %1$s</string>
+    <string name="fw_full_download_explanation">遊戲通常會在遊玩時下載世界資料。網路較慢時，載入可能耗時較長，也可能出現文字或角色缺失。您可以現在從暴雪伺服器下載全部資料，約 50 GB。</string>
+    <string name="fw_login_blocked_hint">如果登入後立即出現“You have been disconnected”，並顯示 BLZ51914400 或 BLZ51914500，則登入被暴雪阻止。</string>
+    <string name="fw_login_blocked_explanation">如果帳號從未使用過某個網路，例如移動資料或新的 Wi-Fi，暴雪可能會阻止登入。同時使用 Wi-Fi 和移動資料登入也可能被阻止。</string>
+    <string name="fw_login_blocked_step_one">1. 關閉手機中同時使用 Wi-Fi 和移動資料的設定，例如“設定”“系統”“網路”中的網路加速功能。</string>
+    <string name="fw_login_blocked_step_two">2. 點選“開啟 battle.net”，使用同一網路登入。</string>
+    <string name="fw_login_blocked_step_three">3. 返回應用並重新啟動遊戲。</string>
+    <string name="fw_login_blocked_step_four">4. 仍然出現 BLZ51914500？密碼不匹配，請透過“更改登入資訊”重新輸入。</string>
+    <string name="fw_game_account_explanation">如果戰網帳號關聯了多個魔獸世界帳號，例如 WoW1 和 WoW2，請選擇要遊玩的帳號。戰網應用的帳號選單會列出這些帳號。更改將在下次啟動遊戲時生效。</string>
+    <string name="fw_debug_report_explanation">對於其他問題，請開啟除錯日誌，重新復現問題，然後在 GitHub issue 中分享除錯報告。開啟日誌時遊戲不會自動啟動，因此開啟應用不會覆蓋遊戲日誌。報告包含裝置資訊、設定和日誌，郵箱地址和儲存的登入資訊會被移除。</string>
+    <string name="fw_frame_generation_explanation">Lossless Scaling 幀生成（LSFG）可透過插入生成幀提高幀率，但會略微增加輸入延遲。您需要 Steam 上購買的 Lossless Scaling 中的 Lossless.dll；在電腦上，它位於 Steam/steamapps/common/Lossless Scaling。將檔案複製到此裝置並在此選擇，隨後可在遊戲內選單（Back）的 LSFG 標籤頁中設定。</string>
+    <string name="fw_frame_generation_missing_shaders">此 Lossless.dll 不含幀生成著色器，遊戲將以未開啟幀生成的狀態啟動。請選擇 Steam 上當前安裝的 Lossless Scaling 中的檔案。</string>
+    <string name="fw_controller_test_explanation">按下要檢查的每個按鍵。下方會顯示每次按鍵、來源裝置以及遊戲的響應。此頁面開啟時按鍵僅用於測試；長按 B 兩秒或點選返回即可離開。</string>
+    <string name="fw_error_clear_data">無法清除遊戲資料：%1$s</string>
+    <string name="fw_error_wrong_game">此資料夾包含 %1$s，而非 %2$s。</string>
+    <string name="fw_error_save_login">無法在此裝置儲存登入資訊。您仍可在遊戲內登入。</string>
+    <string name="fw_launch_looking_up_files">正在查找遊戲用戶端檔案…</string>
+    <string name="fw_launch_downloading_client">正在下載 %1$s · 已完成 %2$d/%3$d 個檔案</string>
+    <string name="fw_launch_client_downloaded">遊戲用戶端檔案已下載</string>
+    <string name="fw_launch_syncing_indexes">正在同步遊戲索引 · 已處理 %1$d/%2$d</string>
+    <string name="fw_launch_downloading_component">正在下載 %1$s…</string>
+    <string name="fw_launch_downloading_component_percent">正在下載 %1$s · %2$d%%</string>
+    <string name="fw_launch_preparing_component">正在準備 %1$s…</string>
+    <string name="fw_preparing_components">正在準備元件…</string>
+    <string name="fw_booting_game">正在啟動魔獸世界…</string>
+    <string name="fw_launch_failed">啟動失敗</string>
+    <string name="fw_connecting_blizzard">正在連線暴雪 CDN…</string>
+    <string name="fw_reading_build">正在讀取版本 %1$s…</string>
+    <string name="fw_updating_game_progress">正在更新遊戲檔案 %1$d%%</string>
+    <string name="fw_updating_game">正在更新遊戲檔案…</string>
+    <string name="fw_finishing_update">正在完成更新…</string>
+    <string name="fw_update_failed">更新失敗：%1$s</string>
+    <string name="fw_switching_release">正在切換到正式版…</string>
+    <string name="fw_switch_release_failed">無法切換到正式版：%1$s</string>
+    <string name="fw_addon_sites_unreachable">無法連線插件網站，請檢查網路連線。</string>
+    <string name="fw_addon_installing">正在安裝 %1$s</string>
+    <string name="fw_addon_updating">正在更新 %1$s</string>
+    <string name="fw_addon_removing">正在移除 %1$s</string>
+    <string name="fw_addon_installing_link">正在透過連結安裝</string>
+    <string name="fw_addon_action_done">%1$s：完成。</string>
+    <string name="fw_addon_action_failed">%1$s失敗：%2$s</string>
+    <string name="fw_unknown_error">未知錯誤</string>
+    <string name="fw_app_update_progress">正在下載 %1$d%%</string>
+    <string name="fw_addon_not_linked">未連結</string>
+    <string name="fw_addon_downloads">%1$s 次下載</string>
+    <string name="fw_addon_not_linked_explanation">此插件未連結到 CurseForge 或 GitHub，因此沒有詳情和更新。在 CurseForge 上找到它即可連結。</string>
+    <string name="fw_find_on_curseforge">在 CurseForge 上尋找</string>
+    <string name="fw_link_addon_to_this">將 %1$s 連結到此插件</string>
+    <string name="fw_addon_linking">正在連結 %1$s</string>
+    <string name="fw_addon_pick_project">選擇 %1$s 所屬的 CurseForge 插件。</string>
+    <string name="fw_gpu_profile">%1$s 設定</string>
+    <string name="fw_version_and_language">"版本：%1$s  ·  語言：%2$s"</string>
+    <string name="fw_checking">正在檢查…</string>
+    <string name="fw_category_quests">任務與升級</string>
+    <string name="fw_category_map">地圖與導航</string>
+    <string name="fw_category_raids">團隊副本與首領</string>
+    <string name="fw_category_combat">戰鬥與統計</string>
+    <string name="fw_category_unit_frames">單位框架</string>
+    <string name="fw_category_action_bars">快捷列</string>
+    <string name="fw_category_buffs">增益與冷卻</string>
+    <string name="fw_category_bags">背包與物品</string>
+    <string name="fw_category_auction">拍賣與金幣</string>
+    <string name="fw_category_professions">專業技能</string>
+    <string name="fw_category_chat">聊天與社交</string>
+    <string name="fw_category_tooltips">提示資訊</string>
+    <string name="fw_category_interface">介面與媒體</string>
+    <string name="fw_category_class">職業</string>
+    <string name="fw_category_pvp">PvP</string>
+    <string name="fw_category_pets">坐騎與寵物</string>
+    <string name="fw_category_libraries">函式庫</string>
+    <string name="fw_category_other">其他</string>
+    <string name="fw_region_us">美洲</string>
+    <string name="fw_region_eu">歐洲</string>
+    <string name="fw_region_kr">韓國</string>
+    <string name="fw_region_tw">台灣</string>
+    <string name="fw_account_name">帳號名稱</string>
+    <string name="fw_add_addon">新增插件</string>
+    <string name="fw_add_addon_explanation">貼上 GitHub 儲存庫連結，或選擇裝置上 CurseForge 或 GitHub 插件的 ZIP 檔案。</string>
+    <string name="fw_add_an_addon">新增插件</string>
+    <string name="fw_addon_file_unreadable">無法開啟檔案</string>
+    <string name="fw_addon_job_downloading">正在下載 · %1$s MB</string>
+    <string name="fw_addon_job_downloading_of">正在下載 · %1$s / %2$s MB</string>
+    <string name="fw_addon_job_failed">失敗</string>
+    <string name="fw_addon_job_failed_because">上次失敗：%1$s</string>
+    <string name="fw_addon_job_percent">%1$d%%</string>
+    <string name="fw_addon_job_queued">等待處理</string>
+    <string name="fw_addon_job_unpacking">正在解壓縮</string>
+    <string name="fw_addon_jobs_failed">%1$d 個失敗（%2$s）</string>
+    <string name="fw_addon_jobs_installed">已安裝 %1$d 個</string>
+    <string name="fw_addon_jobs_installing">正在安裝插件 · 已完成 %1$d / %2$d</string>
+    <string name="fw_addon_jobs_updated">已更新 %1$d 個</string>
+    <string name="fw_addon_jobs_updating">正在更新插件 · 已完成 %1$d / %2$d</string>
+    <string name="fw_adopted_storage_path_too_long">應用程式安裝在設為內部儲存空間的 SD 卡時，路徑過長，遊戲無法開啟視窗。請在「設定 → 應用程式 → ForeverGo → 儲存空間 → 變更」中將應用程式移到裝置的內建儲存空間，再試一次。</string>
+    <string name="fw_app_update_download_failed">更新下載失敗</string>
+    <string name="fw_app_update_downloading_message">你可以隱藏此視窗並繼續使用應用程式。下載完成後，Android 會提示安裝。</string>
+    <string name="fw_app_update_downloading_title">正在下載 %1$s</string>
+    <string name="fw_app_update_megabytes">%1$d / %2$d MB</string>
+    <string name="fw_browser_login_forever_only">Battle.net 登入頁面僅適用於 WoW Forever。</string>
+    <string name="fw_browser_login_note">選取「開始遊戲」後會開啟 Battle.net 登入頁面。請在頁面上登入並完成驗證碼等驗證，遊戲啟動時會自動登入。各步驟會記錄在遊戲資料夾的 _forever_/Logs/BrowserLogin.log 中。</string>
+    <string name="fw_browser_login_saved_password">Battle.net 登入頁面不會讀取已儲存的密碼。若要刪除裝置上儲存的密碼，請在「Battle.net 登入」下選擇「刪除登入資訊」。</string>
+    <string name="fw_browser_login_sign_out">登出 Battle.net</string>
+    <string name="fw_browser_login_signed_out">已登出。下次開始遊戲時，登入頁面會詢問要使用哪個帳號。</string>
+    <string name="fw_choose_a_zip_file">選擇 ZIP 檔案</string>
+    <string name="fw_download_language">下載%1$s</string>
+    <string name="fw_downloading_language">正在下載語言檔案…</string>
+    <string name="fw_downloading_language_progress">正在下載語言檔案… %1$d%%</string>
+    <string name="fw_game_account_type_it">如果清單中沒有你的帳號，可在下方輸入帳號名稱。</string>
+    <string name="fw_game_language">遊戲語言</string>
+    <string name="fw_game_language_explanation">設定遊戲文字與語音的語言。尚未安裝的語言需先下載，遊戲會在下次啟動時使用該語言。</string>
+    <string name="fw_game_session_channel">遊戲執行中</string>
+    <string name="fw_game_session_channel_description">《魔獸世界》執行時顯示此通知，讓遊戲在切換應用程式後繼續執行。</string>
+    <string name="fw_game_session_text">遊戲仍在執行中</string>
+    <string name="fw_game_session_exit">結束遊戲</string>
+    <string name="fw_graphics_driver">圖形驅動程式</string>
+    <string name="fw_graphics_driver_add">新增驅動程式（ZIP）</string>
+    <string name="fw_graphics_driver_explanation">設定遊戲使用的 Vulkan 驅動程式。選擇「自動」可由應用程式為此裝置選擇合適的驅動程式。變更後若遊戲無法啟動或畫面異常，請切回「自動」。設定會在下次啟動遊戲時生效。</string>
+    <string name="fw_graphics_driver_invalid">請選擇包含 meta.json 的 adrenotools 驅動程式 ZIP 檔案。</string>
+    <string name="fw_graphics_driver_name_taken">已有名為 %1$s 的內建驅動程式。請修改 ZIP 檔案內 meta.json 中的名稱後重新新增。</string>
+    <string name="fw_graphics_driver_read_failed">無法讀取檔案。請先將檔案複製到裝置上再試。</string>
+    <string name="fw_graphics_driver_system">使用裝置內建驅動程式</string>
+    <string name="fw_graphics_driver_too_large">此 ZIP 檔案超出驅動程式檔案的大小上限。</string>
+    <string name="fw_hide">隱藏</string>
+    <string name="fw_retry">重試</string>
+    <string name="fw_sign_in_browser">Battle.net 登入頁面（實驗性）</string>
+    <string name="fw_sign_in_method">登入方式</string>
+    <string name="fw_sign_in_method_explanation">選擇遊戲登入 Battle.net 的方式。如果登入後反覆出現 BLZ51914400 或「你已斷線」，可嘗試使用 Battle.net 登入頁面。</string>
+    <string name="fw_sign_in_saved_login">已儲存的登入資訊（電子郵件和密碼）</string>
+    <string name="fw_use">使用</string>
+    <string name="fw_game_files_repair_description">從暴雪伺服器下載 %1$s。修復時會檢查所有檔案，只下載遺失或損毀的檔案。</string>
+    <string name="fw_first_time_files">正在下載首次啟動所需檔案…</string>
+    <string name="fw_launching_game">正在啟動遊戲…</string>
+    <string name="fw_configuring_container">正在設定 %1$s 容器…</string>
+    <string name="fw_creating_prefix">正在建立首次啟動環境…</string>
+    <string name="fw_extracting_proton">正在解壓縮 Proton 11 ARM64EC（約 10 秒）…</string>
+    <string name="fw_extracting_dxvk">正在解壓縮 DXVK ARM64…</string>
+    <string name="fw_installing_driver">正在安裝 %1$s 驅動程式…</string>
+    <string name="fw_browser_login_title">Battle.net 網頁登入</string>
+    <string name="fw_browser_login_starting">正在啟動 Battle.net 網頁登入…</string>
+    <string name="fw_browser_login_finishing">正在完成 Battle.net 登入…</string>
+    <string name="fw_browser_login_launching">正在使用 Battle.net 工作階段啟動《魔獸世界》…</string>
+    <string name="fw_browser_login_timeout">網頁登入逾時，請重試。</string>
+    <string name="fw_browser_login_failed">Battle.net 登入失敗，請重試。</string>
+    <string name="fw_browser_login_build_unavailable">Battle.net 暫不接受此遊戲版本，請稍後重試。</string>
+    <string name="fw_browser_login_rejected">Battle.net 拒絕了登入（狀態碼 %1$d）。</string>
+    <string name="fw_browser_login_start_failed">網頁登入無法啟動遊戲。請重試，或在啟動器中改用密碼登入。</string>
+    <string name="fw_browser_login_helper_stopped">Wine 登入輔助程式在登入完成前停止了（狀態碼 %1$d）。詳情請查看遊戲資料夾中的 _forever_/Logs/BrowserLogin.log。</string>
+    <string name="fw_browser_login_no_drive">網頁登入找不到遊戲所在的磁碟機。</string>
+    <string name="fw_browser_login_no_build">網頁登入無法讀取已安裝的遊戲版本。</string>
+    <string name="fw_browser_login_remove_file">請先刪除舊的 login.txt，再使用網頁登入。</string>
+    <string name="fw_browser_login_prepare_failed">無法初始化網頁登入。</string>
+    <string name="fw_browser_login_protect_failed">無法保護網頁登入要求。</string>
+    <string name="fw_browser_login_path_spaces">使用網頁登入時，遊戲路徑不能包含空格。</string>
+    <string name="fw_browser_login_bad_address">Battle.net 傳回了不支援的登入網址。</string>
+    <string name="fw_browser_login_bad_redirect">登入頁面嘗試開啟不支援的網址。請取消後重試。</string>
+    <string name="fw_browser_login_insecure">無法驗證登入頁面的安全連線。</string>
+    <string name="fw_browser_login_load_failed">無法載入登入頁面。請檢查網路後重試。</string>
+    <string name="fw_browser_login_page_failed">Battle.net 無法完成網頁登入，請稍後重試。</string>
+    <string name="fw_frame_generation_session_missing_shaders">本次執行已關閉影格生成：Lossless.dll 缺少所需的著色器。請在設定中換一個檔案。</string>
+    <string name="fw_frame_generation_after_crash">上次套用圖形更新時遊戲當機，本次啟動已關閉影格生成。下次啟動時會恢復。</string>
+
+    <!-- ForeverGo -->
+    <string name="fw_addon_accept">接受</string>
+    <string name="fw_addon_dismiss">忽略</string>
+    <string name="fw_addon_dismissing">正在忽略 %1$s 的建議</string>
+    <string name="fw_addon_other">其他…</string>
+    <string name="fw_addon_suggestion">連結到 %2$s 的 %1$s（CurseForge）？</string>
+    <string name="fw_allowed">已允許</string>
+    <string name="fw_app_update">應用程式更新</string>
+    <string name="fw_bgs_attempt_inactive">戰網登入嘗試已失效。</string>
+    <string name="fw_bgs_connection_closed">戰網已關閉登入連線，請重試。</string>
+    <string name="fw_bgs_connection_ended">戰網連線已中斷，請檢查網路後重試。</string>
+    <string name="fw_bgs_identity_unavailable">無法取得已安裝的用戶端或裝置識別。</string>
+    <string name="fw_bgs_invalid_message">戰網回傳了無效的通訊協定訊息。</string>
+    <string name="fw_bgs_no_browser_sign_in">戰網未提供瀏覽器登入方式。</string>
+    <string name="fw_bgs_no_response">戰網回應逾時，請重試。</string>
+    <string name="fw_bgs_not_accepted">戰網未接受此次登入，請重新登入。</string>
+    <string name="fw_bgs_queue_timeout">戰網登入排隊時間過長，請稍後重試。</string>
+    <string name="fw_bgs_ticket_invalid">瀏覽器登入票證無效。</string>
+    <string name="fw_bgs_unsupported_challenge">戰網要求進行不支援的登入驗證。</string>
+    <string name="fw_controls">操作方式</string>
+    <string name="fw_controls_hint">觸控模式會顯示螢幕法術輪盤、移動搖桿和按鈕；手把模式會讓出螢幕供手把使用。下次點擊「開始遊戲」時生效。</string>
+    <string name="fw_files">檔案</string>
+    <string name="fw_from">來自</string>
+    <string name="fw_game_options">遊戲選項</string>
+    <string name="fw_hold_b_to_leave">按住 B 離開</string>
+    <string name="fw_home_franchise">World of Warcraft</string>
+    <string name="fw_in_the_game">遊戲內</string>
+    <string name="fw_paste">貼上</string>
+    <string name="fw_paste_nothing">剪貼簿中沒有可貼上的文字。</string>
+    <string name="fw_paste_pasting">即將貼上到遊戲中，請保持文字方塊處於選取狀態。</string>
+    <string name="fw_press">按</string>
+    <string name="fw_qm_end">結束</string>
+    <string name="fw_qm_open_hub">開啟 ForeverGo 設定</string>
+    <string name="fw_qm_pad_keyboard">螢幕鍵盤</string>
+    <string name="fw_qm_pad_voice">語音按鈕</string>
+    <string name="fw_qm_tab_controller">手把</string>
+    <string name="fw_qm_tab_effects">特效</string>
+    <string name="fw_qm_tab_hud">HUD</string>
+    <string name="fw_qm_tab_lsfg">LSFG</string>
+    <string name="fw_qm_tab_tools">工具</string>
+    <string name="fw_qm_ui_mode">介面模式</string>
+    <string name="fw_qm_ui_mode_auto">自動</string>
+    <string name="fw_qm_ui_mode_desktop">桌面</string>
+    <string name="fw_qm_ui_mode_pad">手把</string>
+    <string name="fw_qm_ui_mode_touch">觸控</string>
+    <string name="fw_recommended">建議</string>
+    <string name="fw_saved">已儲存</string>
+    <string name="fw_settings_controls_path">設定 › 操作方式</string>
+    <string name="fw_settings_game">遊戲</string>
+    <string name="fw_settings_graphics">畫面</string>
+    <string name="fw_setup">設定</string>
+    <string name="fw_smart_graphics_summary">在維持目標 FPS 的同時，為每個區域提供最佳畫質</string>
+    <string name="fw_smart_graphics_title">Forever 智慧畫質</string>
+    <string name="fw_touch_addon_ui">適合觸控的遊戲視窗和 HUD（以下全部選項）</string>
+    <string name="fw_touch_auto_loot">自動拾取</string>
+    <string name="fw_touch_bag_scale">背包大小</string>
+    <string name="fw_touch_bags">將背包停靠在左側並放大</string>
+    <string name="fw_touch_beacon">視窗開啟時通知應用程式</string>
+    <string name="fw_touch_big_close">更大的關閉按鈕</string>
+    <string name="fw_touch_big_nameplates">更大的名條</string>
+    <string name="fw_touch_cast_on_down">按下按鈕時施法，而非放開時</string>
+    <string name="fw_touch_change_in_game">在遊戲中變更：ForeverGo 設定 (/forevergo)</string>
+    <string name="fw_touch_chat_preview">將聊天摺疊為幾行</string>
+    <string name="fw_touch_chat_preview_lines">顯示的聊天行數</string>
+    <string name="fw_touch_combined_bags">合併為一個背包</string>
+    <string name="fw_touch_controls">觸控操作</string>
+    <string name="fw_touch_controls_hint">下次點擊「開始遊戲」時生效。在此變更設定也會重設您在遊戲中透過 /ftui 所做的變更。</string>
+    <string name="fw_touch_controls_subtitle">螢幕控制項、法術輪盤、遊戲視窗、背包、HUD、手感</string>
+    <string name="fw_touch_dim">將視窗後方的遊戲畫面調暗</string>
+    <string name="fw_touch_dim_alpha">調暗程度</string>
+    <string name="fw_touch_dock_left">將視窗停靠在左側並放大</string>
+    <string name="fw_touch_feel_camera">鏡頭直接控制，無平滑處理</string>
+    <string name="fw_touch_feel_targeting">更容易選取目標和互動</string>
+    <string name="fw_touch_group_overlay">螢幕控制項</string>
+    <string name="fw_touch_haptics">觸覺回饋：按鍵、搖桿推滿、戰鬥、低生命值和警報</string>
+    <string name="fw_touch_hide_tutorials">隱藏教學</string>
+    <string name="fw_touch_hud">移動遊戲 HUD，避開螢幕控制項</string>
+    <string name="fw_touch_hud_buffs">增益和減益</string>
+    <string name="fw_touch_hud_chat">聊天視窗</string>
+    <string name="fw_touch_hud_hide_bars">隱藏預設快捷列</string>
+    <string name="fw_touch_hud_micro_menu">微型選單</string>
+    <string name="fw_touch_hud_minimap">小地圖</string>
+    <string name="fw_touch_hud_tracker">任務追蹤</string>
+    <string name="fw_touch_hud_unit_frames">擺放玩家、目標和施法條框架</string>
+    <string name="fw_touch_item_menu">更大的物品選單，不顯示提示</string>
+    <string name="fw_touch_kb_swipe">三指點按開啟鍵盤，四指點按開啟快捷選單</string>
+    <string name="fw_touch_key_buttons">跳躍和使用按鈕</string>
+    <string name="fw_touch_key_size">跳躍和使用按鈕大小</string>
+    <string name="fw_touch_less">更少</string>
+    <string name="fw_touch_mic">語音按鈕</string>
+    <string name="fw_touch_mod_latch">Shift、Ctrl 和 Alt 鎖定</string>
+    <string name="fw_touch_more">更多</string>
+    <string name="fw_touch_off">關</string>
+    <string name="fw_touch_on">開</string>
+    <string name="fw_touch_one_window">一次只開啟一個視窗</string>
+    <string name="fw_touch_pad_handoff">連接手把時隱藏這些控制項</string>
+    <string name="fw_touch_pad_style">連接手把時的手把介面樣式</string>
+    <string name="fw_touch_pet_cluster">寵物按鈕</string>
+    <string name="fw_touch_quest_box">使用 ForeverGo 任務框</string>
+    <string name="fw_touch_quick_buttons">快捷按鈕</string>
+    <string name="fw_touch_stick">移動搖桿</string>
+    <string name="fw_touch_stick_autorun">將搖桿推到最前方即可自動奔跑</string>
+    <string name="fw_touch_stick_lock">鎖定搖桿：搖桿位置固定，觸碰其區域內任意位置即可操控</string>
+    <string name="fw_touch_stick_size">移動搖桿大小</string>
+    <string name="fw_touch_touch_style">觸控遊玩時的滑鼠介面樣式</string>
+    <string name="fw_touch_two_finger_turn">雙指：左右拖曳可轉向，上下拖曳可捲動</string>
+    <string name="fw_touch_wheel">法術輪盤</string>
+    <string name="fw_touch_wheel_empty_fade">淡淡顯示空欄位</string>
+    <string name="fw_touch_wheel_fold">無目標時隱藏第 1 圈（內 5 個）</string>
+    <string name="fw_touch_wheel_row3_hide">無目標時隱藏第 2 圈（外 7 個）</string>
+    <string name="fw_touch_win_bank">銀行、郵件、拍賣場</string>
+    <string name="fw_touch_win_character">角色、物品欄、聲望、通貨</string>
+    <string name="fw_touch_win_collections">收藏、成就</string>
+    <string name="fw_touch_win_group">隊伍搜尋器、團隊、地城導覽</string>
+    <string name="fw_touch_win_map">世界地圖、任務日誌</string>
+    <string name="fw_touch_win_menus">遊戲選單、設定</string>
+    <string name="fw_touch_win_npc">商人、訓練師、任務和對話視窗</string>
+    <string name="fw_touch_win_other">其他視窗</string>
+    <string name="fw_touch_win_side_fit">縮小過寬的視窗以適應停靠區</string>
+    <string name="fw_touch_win_social">好友、公會、聊天頻道</string>
+    <string name="fw_touch_win_spells">法術書、天賦</string>
+    <string name="fw_touch_window_scale">視窗大小</string>
+    <string name="fw_browser_sign_in_on_play">開始遊戲時於瀏覽器登入</string>
+    <string name="fw_touch_addon_settings">插件設定</string>
+    <string name="fw_touch_stick_deadzone">搖桿死區</string>
+    <string name="fw_layout_backups">版面配置備份</string>
+    <string name="fw_layout_backups_explanation">每次啟動前，如果編輯模式版面配置和按鍵綁定有變更，ForeverGo 會儲存它們。保留最近 %1$d 份。</string>
+    <string name="fw_layout_backups_none">尚無備份。下次啟動時會儲存一份。</string>
+    <string name="fw_restore_last_backup">還原最新備份</string>
+    <string name="fw_restore_from">從備份還原…</string>
+    <string name="fw_restore_pick">選擇要還原的備份。</string>
+    <string name="fw_restore_backup_title">還原 %1$s 的備份？</string>
+    <string name="fw_restore_backup_message">你的編輯模式版面配置和按鍵綁定將還原為此備份。請先關閉 WoW：執行中的遊戲會在結束時覆寫它們。</string>
+    <string name="fw_restore">還原</string>
+    <string name="fw_restore_done">備份已還原。下次啟動時版面配置即會恢復。</string>
+    <string name="fw_restore_game_running">WoW 仍在執行。請關閉遊戲後再還原。</string>
+    <string name="fw_restore_failed">無法還原備份。</string>
+    <string name="fw_battery">電池</string>
+    <string name="fw_battery_saver">閒置時省電</string>
+    <string name="fw_battery_saver_hint">應用程式在背景、載入畫面或停止操作時降低影格率。觸碰螢幕即可恢復全速。</string>
+    <string name="fw_battery_idle_after">閒置判定時間</string>
+    <string name="fw_battery_seconds">%1$d 秒</string>
+</resources>

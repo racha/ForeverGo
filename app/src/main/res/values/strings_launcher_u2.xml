@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_home_franchise">World of Warcraft</string>
+    <string name="fw_home_title" translatable="false">Forever</string>
+    <string name="fw_game_options">Game options</string>
+    <string name="fw_app_update">App update</string>
+</resources>

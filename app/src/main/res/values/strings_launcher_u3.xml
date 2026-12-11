@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_saved">Saved</string>
+    <string name="fw_settings_game">Game</string>
+    <string name="fw_settings_graphics">Graphics</string>
+    <string name="fw_settings_controls_path">Settings › Controls</string>
+    <string name="fw_touch_controls_subtitle">Overlay, spellwheel, game windows, bags, HUD, feel</string>
+</resources>

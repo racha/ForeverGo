@@ -1,0 +1,349 @@
+package app.gamenative.wow.touch
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.util.Log
+import com.winlator.xserver.XKeycode
+
+enum class SessionMode { TOUCH, PAD, DESKTOP }
+
+/** What one reducer step asks the caller to do: switch the sink/views to [mode], and/or send [send] to the addon. */
+data class SessionStep(val changed: Boolean = false, val send: Control? = null)
+
+/** The session [uiMode] asks for, given the hand-off setting and the connected controllers. Pure. */
+fun sessionMode(uiMode: UiMode, handoff: Boolean, pads: Int) = when (uiMode) {
+    UiMode.AUTO -> if (handoff && pads > 0) SessionMode.PAD else SessionMode.TOUCH
+    UiMode.TOUCH -> SessionMode.TOUCH
+    UiMode.PAD -> SessionMode.PAD
+    UiMode.DESKTOP -> SessionMode.DESKTOP
+}
+
+/**
+ * Pure session rules, no Android. The app owns the wanted mode; the beacon only acknowledges it.
+ * A pad change must hold for PAD_DEBOUNCE_MS (a controller that flaps while pairing must not flip the HUD),
+ * except the first count after attach, which applies at once so a launch with a pad never shows the touch HUD.
+ * An explicit [UiMode] wins over pads and applies at once; AUTO follows the pad count and the hand-off setting.
+ */
+class SessionReducer(private val attachedAt: Long) {
+    var mode = SessionMode.TOUCH
+        private set
+    private var pads = 0
+    private var handoff = true
+    private var uiMode = UiMode.AUTO
+    private var pendingSince = -1L
+    private var lastSend = -1L
+    private var blindSent = false
+    private var seeded = false
+    private var mismatchAt = -1L
+    private var defer = false
+
+    private fun wanted() = sessionMode(uiMode, handoff, pads)
+
+    private fun control() = when (mode) {
+        SessionMode.TOUCH -> Control.SESSION_TOUCH
+        SessionMode.PAD -> Control.SESSION_PAD
+        SessionMode.DESKTOP -> Control.SESSION_DESKTOP
+    }
+
+    private fun commit(now: Long): SessionStep {
+        mode = wanted()
+        pendingSince = -1L
+        lastSend = now
+        mismatchAt = -1L
+        defer = false
+
+        return SessionStep(changed = true, send = control())
+    }
+
+    private fun settle(now: Long, immediate: Boolean): SessionStep {
+        if (wanted() == mode) return SessionStep().also { pendingSince = -1L }
+        if (immediate) return commit(now)
+        if (pendingSince < 0) pendingSince = now
+
+        return SessionStep()
+    }
+
+    fun onPads(count: Int, now: Long): SessionStep {
+        pads = count
+        val first = !seeded
+        seeded = true
+
+        return settle(now, immediate = first)
+    }
+
+    fun onHandoffSetting(on: Boolean, now: Long): SessionStep {
+        if (on == handoff) return SessionStep()
+        handoff = on
+
+        return settle(now, immediate = false)
+    }
+
+    fun onUiMode(chosen: UiMode, now: Long): SessionStep {
+        if (chosen == uiMode) return SessionStep()
+        uiMode = chosen
+
+        return settle(now, immediate = true)
+    }
+
+    /** [beacon] must already be null when stale. Call about every 200 ms. A mismatch resends every 300 ms for the first 3 s, then every 1 s. */
+    fun tick(now: Long, beacon: BeaconState?): SessionStep {
+        if (pendingSince >= 0 && now - pendingSince >= TouchSpec.PAD_DEBOUNCE_MS) return commit(now)
+        if (beacon == null) {
+            if (blindSent || now - attachedAt < BLIND_RESEND_MS) return SessionStep()
+            blindSent = true
+            lastSend = now
+
+            return SessionStep(send = control())
+        }
+        val touch = mode == SessionMode.TOUCH
+        if (beacon.session == touch) {
+            mismatchAt = -1L
+            defer = false
+            return SessionStep()
+        }
+        if (mismatchAt < 0) mismatchAt = now
+        // A chord while typing would land in the edit box. The first tick after it clears sends at once.
+        if (beacon.typing) {
+            defer = true
+            return SessionStep()
+        }
+        val interval = if (now - mismatchAt < FAST_WINDOW_MS) FAST_RESEND_MS else TouchSpec.RECONCILE_MS
+        if (!defer && lastSend >= 0 && now - lastSend < interval) return SessionStep()
+        defer = false
+        lastSend = now
+
+        return SessionStep(send = control())
+    }
+
+    companion object {
+        const val BLIND_RESEND_MS = 5000L
+        const val FAST_RESEND_MS = 300L
+        const val FAST_WINDOW_MS = 3000L
+    }
+}
+
+/**
+ * Who keeps pad slot 0 connected, pure. Every input-device rescan rewrote the slot as "a physical controller or Winlator's on-screen
+ * pad" and so dropped the touch stick's pad: the game announced a disconnect at each rescan and a connect at the next push. The stick
+ * claims the slot at its first real push and keeps it for the session, so the game meets one pad, once. A new run starts unclaimed.
+ */
+class TouchPadClaim {
+    @Volatile var claimed = false
+        private set
+
+    fun onStick(x: Float, y: Float) { if (x != 0f || y != 0f) claimed = true }
+
+    fun slotConnected(physical: Boolean, overlayPad: Boolean) = physical || overlayPad || claimed
+}
+
+/** The debug line for a beacon change in session, window, edit or noPad; null when none of them changed. Pure. */
+fun beaconChange(prev: BeaconState?, next: BeaconState?): String? {
+    if ((prev == null) != (next == null)) return if (next == null) "beacon gone" else "beacon back: ${flags(next)}"
+    if (prev == null || next == null) return null
+
+    return if (flags(prev) == flags(next)) null else "beacon ${flags(prev)} -> ${flags(next)}"
+}
+
+private fun flags(b: BeaconState) = listOf("session" to b.session, "window" to b.window, "edit" to b.edit, "noPad" to b.noPad).filter { it.second }.joinToString("+") { it.first }.ifEmpty { "none" }
+
+/**
+ * AFK pad drop, pure. After a long AFK the game can drop the stick's virtual pad and never list it again, while the app still
+ * writes it. With the beacon's noPad set the app re-plugs it: at most every [GAP_MS], [MAX_TRIES] times until the game lists a
+ * pad again, so a pad the game refuses is not unplugged forever.
+ */
+class PadReplug {
+    private var lastAt = Long.MIN_VALUE / 2
+    private var tries = 0
+
+    fun due(noPad: Boolean, now: Long): Boolean {
+        if (!noPad) { tries = 0; return false }
+        if (tries >= MAX_TRIES || now - lastAt < GAP_MS) return false
+
+        lastAt = now
+        tries++
+        return true
+    }
+
+    companion object {
+        const val GAP_MS = 5000L
+        const val MAX_TRIES = 3
+    }
+}
+
+/**
+ * Phantom pad rule, pure. The virtual pad's slot reports connected only from its first non-neutral write, so the game meets the
+ * pad at the first real stick push, never at login. Outside the touch session the slot belongs to a physical controller: only a
+ * release (neutral) still goes through, so a stick held through the hand-off cannot leave the character running.
+ */
+fun stickReachesPad(mode: SessionMode, enabled: Boolean, x: Float, y: Float) = (x == 0f && y == 0f) || (enabled && mode == SessionMode.TOUCH)
+
+/**
+ * Save on stop, no Android. Hub edits reach SavedVariables only on a reload or logout, and the game is killed rather than
+ * quit, so with the beacon's dirty bit set the app sends RELOAD first. The client writes the file as the reload starts, before
+ * the loading screen drops the beacon; a beacon that is gone or clean means it is on disk. SAVE_WAIT_MS caps the wait.
+ */
+class SaveOnStop(private val startedAt: Long, beacon: BeaconState?) {
+    val send = if (beacon?.dirty == true) Control.RELOAD else null
+
+    fun done(now: Long, beacon: BeaconState?) = send == null || beacon?.dirty != true || now - startedAt >= TouchSpec.SAVE_WAIT_MS
+}
+
+/** Wanted session mode, last beacon and the Back rule. Main thread only. */
+object TouchSession {
+    private const val TICK_MS = 200L
+    /** Debug log tag: state changes only, never per frame. The report zip carries them (logcat). */
+    const val TAG = "FGo"
+    private const val BEACON_STALE_MS = 1500L
+
+    var mode = SessionMode.TOUCH
+        private set
+    var beacon: BeaconState? = null
+        private set
+    var beaconAt = 0L
+        private set
+
+    /** Strip v2 message; it stays on screen through a cinematic, when [beacon] is gone. */
+    var ui: BeaconUi? = null
+        private set
+
+    /** Auto-run started by the stick and not cancelled yet; camera drags then steer the run. */
+    @Volatile var autoRunning = false
+
+    /** Touch layer is live: the sink exists and the HUD is the touch session's. */
+    val attached get() = sink != null
+
+    /** Opens the Quick Menu (4-finger tap). */
+    var onQuickMenu: (() -> Unit)? = null
+
+    private val listeners = mutableListOf<() -> Unit>()
+    private val handler = Handler(Looper.getMainLooper())
+    private var sink: TouchSink? = null
+    private var context: Context? = null
+    private var reducer: SessionReducer? = null
+    private var pads = 0
+    private var saving = false
+    private var replug = PadReplug()
+
+    private val ticker = object : Runnable {
+        override fun run() {
+            val (current, ctx) = reducer to context
+            if (current == null || ctx == null) return
+            val now = SystemClock.uptimeMillis()
+            apply(current.onUiMode(TouchSettings.uiMode(ctx), now))
+            apply(current.onHandoffSetting(TouchSettings.bool(ctx, TouchOption.PAD_HANDOFF), now))
+            val fresh = beacon.takeIf { now - beaconAt <= BEACON_STALE_MS }
+            apply(current.tick(now, fresh))
+            if (mode == SessionMode.TOUCH && replug.due(fresh?.noPad == true, now)) sink?.replugPad("auto")
+            handler.postDelayed(this, TICK_MS)
+        }
+    }
+
+    fun attach(context: Context, sink: TouchSink) {
+        detach()
+        this.sink = sink
+        this.context = context
+        val now = SystemClock.uptimeMillis()
+        val created = SessionReducer(now).also { reducer = it }
+        created.onHandoffSetting(TouchSettings.bool(context, TouchOption.PAD_HANDOFF), now)
+        apply(created.onUiMode(TouchSettings.uiMode(context), now))
+        apply(created.onPads(pads, now))
+        handler.postDelayed(ticker, TICK_MS)
+    }
+
+    fun detach() {
+        handler.removeCallbacks(ticker)
+        listeners.clear()
+        beacon = null
+        ui = null
+        autoRunning = false
+        mode = SessionMode.TOUCH
+        sink = null
+        context = null
+        reducer = null
+        replug = PadReplug()
+    }
+
+    fun listen(listener: () -> Unit): () -> Unit {
+        listeners.add(listener)
+        return { listeners.remove(listener) }
+    }
+
+    fun onBeacon(bits: Int?) {
+        val next = bits?.let { BeaconState(it) }
+        beaconChange(beacon, next)?.let { Log.i(TAG, it) }
+        beacon = next
+        if (bits != null) beaconAt = SystemClock.uptimeMillis()
+        listeners.toList().forEach { it() }
+    }
+
+    fun onBeaconUi(ui: BeaconUi?) {
+        this.ui = ui
+        listeners.toList().forEach { it() }
+    }
+
+    /** Escape opens the game's own "skip cinematic?" dialog; the addon clears the movie flag while it is up. */
+    fun skipMovie() = sink?.tap(Chord(emptyList(), XKeycode.KEY_ESC))
+
+    /** Count of connected game controllers; remembered before attach so a launch with a pad hands off at once. */
+    fun onPads(count: Int) {
+        pads = count
+        val current = reducer ?: return
+        apply(current.onPads(count, SystemClock.uptimeMillis()))
+    }
+
+    /** Quick menu Spellwheel switch: the addon applies it live (Settings.lua only updates on the next launch). */
+    fun wheel(on: Boolean) = sink?.control(if (on) Control.WHEEL_ON else Control.WHEEL_OFF)
+
+    /** Quick menu row: opens the ForeverGo settings hub in game (the addon refuses in combat). */
+    fun openHub() = sink?.control(Control.OPEN_HUB)
+
+    /** Quick menu Reload: lets go of every held key, button and latch, re-plugs the stick's pad and reloads the addon UI. */
+    fun reload() {
+        val target = sink ?: return
+        Log.i(TAG, "reload from the quick menu")
+        target.releaseAll()
+        target.replugPad("manual")
+        target.control(Control.RELOAD)
+    }
+
+    /** Runs [stop] at once, or after a RELOAD has saved unsent hub edits (see [SaveOnStop]). A second call while saving is dropped. */
+    fun saveThenStop(stop: () -> Unit) {
+        if (saving) return
+        val gate = SaveOnStop(SystemClock.uptimeMillis(), beacon)
+        val (target, send) = sink to gate.send
+        if (target == null || send == null) return stop()
+
+        saving = true
+        target.control(send)
+        handler.post(object : Runnable {
+            override fun run() {
+                if (gate.done(SystemClock.uptimeMillis(), beacon)) { saving = false; stop() } else handler.postDelayed(this, TouchSpec.SAVE_POLL_MS)
+            }
+        })
+    }
+
+    /** Back in the touch session is always Esc: returns true when sent (caller stops), false outside touch mode to open the Quick Menu as before. */
+    fun onBack(): Boolean {
+        val target = sink
+        if (target == null || mode != SessionMode.TOUCH) return false
+        target.tap(Chord(emptyList(), XKeycode.KEY_ESC))
+        target.hideKeyboard()
+
+        return true
+    }
+
+    private fun apply(step: SessionStep) {
+        val target = sink ?: return
+        val reduced = reducer ?: return
+        // The sink stays enabled in every mode: taps must still click the game UI while a controller is connected.
+        if (step.changed) {
+            if (mode != reduced.mode) Log.i(TAG, "mode ${mode} -> ${reduced.mode}")
+            mode = reduced.mode
+            target.releaseAll()
+        }
+        step.send?.let(target::control)
+        if (step.changed) listeners.toList().forEach { it() }
+    }
+}
