@@ -2,6 +2,7 @@ dofile("app/src/test/lua/guard.lua")
 unpack = unpack or table.unpack
 -- Run from the repo root: lua app/src/test/lua/quests_spec.lua
 local ADDON = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local combat, now, session = false, 100, true
 local cursor, mouseDown = 0, false
@@ -154,8 +155,12 @@ ObjectiveTrackerFrame = new("Frame", nil, home)
 ObjectiveTrackerFrame.w, ObjectiveTrackerFrame.h = 260, 800
 ObjectiveTrackerFrame:SetPoint("TOPLEFT", home, "TOPLEFT", 3, -4)
 
-assert(loadfile(ADDON .. "Hud.lua"))("ForeverGo", ns)
-assert(loadfile(ADDON .. "Quests.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "Hud.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "Quests.lua"))("ForeverGo", ns)
 local Q = ns.Quests
 local box, header, scroll, child = Q.frame, Q.header, Q.scroll, Q.child
 assert(box and box.name == "ForeverywhereTouchQuests" and scroll.kind == "ScrollFrame" and scroll.child == child, "box: our scroll frame and child")
@@ -478,7 +483,8 @@ ObjectiveTrackerHeaderFont, ObjectiveTrackerLineFont = {}, {}
 local atlases = { ["UI-QuestTracker-Primary-Objective-Header"] = true, ["UI-QuestTrackerButton-Secondary-Collapse"] = true, ["UI-QuestTrackerButton-Secondary-Expand"] = true, QuestTurnin = true }
 C_Texture = { GetAtlasInfo = function(name) return atlases[name] and {} or nil end }
 local ns2 = { app = {}, Listen = function() end, Element = function(d) return d end, Session = function() return true end, On = function() return true end, Dp = ns.Dp, AfterCombat = ns.AfterCombat, char = {} }
-assert(loadfile(ADDON .. "Quests.lua"))("ForeverGo", ns2)
+ForeverGoUI = ns2
+assert(loadfile(TOUCH .. "Quests.lua"))("ForeverGo", ns2)
 local Q2 = ns2.Quests
 assert(Q2.fonts.header == "ObjectiveTrackerHeaderFont" and Q2.fonts.line == "ObjectiveTrackerLineFont", "tracker font objects")
 assert(Q2.header.art.atlas == "UI-QuestTracker-Primary-Objective-Header" and Q2.header.text.font == "ObjectiveTrackerHeaderFont", "tracker header atlas")

@@ -2,6 +2,7 @@
 -- Core settings: v3 fallback, v4 app/addon/shared ownership, last change wins (tie to the app), one-time import, dirty flag.
 dofile("app/src/test/lua/guard.lua")
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local function newFrame()
 	local f = {}
@@ -26,6 +27,8 @@ local function boot(app, db, char)
 	ForeverGoAppSettings, ForeverywhereTouchAppSettings, ForeverywhereTouchDB, ForeverywhereTouchCharDB = app, nil, nil, nil
 	ForeverGoDB, ForeverGoCharDB = db, char
 	assert(loadfile(DIR .. "Core.lua"))("ForeverGo", ns)
+	-- ns.Element and ns.SetPlace are ForeverGo_Touch's (TouchCore.lua).
+	assert(loadfile(TOUCH .. "TouchCore.lua"))()
 	ns.Fire("ADDON_LOADED", "ForeverGo")
 	return ns
 end

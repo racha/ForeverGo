@@ -97,8 +97,8 @@ class BeaconV2Test {
         val v1cells = BooleanArray(BeaconCodec.CELLS)
         booleanArrayOf(true, false, true, true).copyInto(v1cells)
         for (i in 0 until BeaconCodec.PAYLOAD) v1cells[4 + i] = v1 shr i and 1 == 1
-        v1cells[28] = Integer.bitCount(v1) % 2 == 1
-        v1cells[29] = true
+        v1cells[BeaconCodec.CELLS - 2] = Integer.bitCount(v1) % 2 == 1
+        v1cells[BeaconCodec.CELLS - 1] = true
 
         val buf = ByteBuffer.allocateDirect(width * height * 4).order(order)
         for (y in 0 until height) for (x in 0 until width) {

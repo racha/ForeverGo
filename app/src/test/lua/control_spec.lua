@@ -1,6 +1,7 @@
 -- Run from the repo root: /opt/homebrew/bin/lua app/src/test/lua/control_spec.lua
 dofile("app/src/test/lua/guard.lua")
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local lockdown, cvars, binds, clears, scripts = false, { InputDeviceInterfaceStyle = "1" }, {}, {}, {}
 local function newFrame(name)
@@ -38,10 +39,12 @@ function hooksecurefunc() end
 function print() end
 
 local ns = {}
-local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or DIR) .. name))("ForeverGo", ns) end
+-- Core files from ForeverGo/, touch files from ForeverGo_Touch/.
+local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or io.open(TOUCH .. name) and TOUCH or DIR) .. name))("ForeverGo", ns) end
 ForeverGoAppSettings = nil
 load("Settings.lua")
 load("Core.lua")
+load("TouchCore.lua")
 load("Control.lua")
 load("ForeverGo.lua")
 ForeverGoDB = nil
@@ -131,18 +134,18 @@ click(nil, "SESSION_TOUCH")
 ns.Set("padStyle", false)
 click(nil, "SESSION_PAD")
 assert(cvars.InputDeviceInterfaceStyle == "0", "padStyle off keeps style")
--- C_CVar.SetTempCVar, when the client has it, takes the runtime values (never saved); SetCVar is not called. A refusing
--- SetTempCVar falls back to SetCVar.
+-- InputDeviceInterfaceStyle is a plain SetCVar even where the client has C_CVar.SetTempCVar: the reload it asks for must find it.
 local temps, plainSets, realSet = {}, 0, SetCVar
-SetCVar = function(k, v) plainSets = plainSets + 1; realSet(k, v) end
+SetCVar = function(k, v) if k == "InputDeviceInterfaceStyle" then plainSets = plainSets + 1 end realSet(k, v) end
 C_CVar = { SetTempCVar = function(k, v) temps[k] = v; cvars[k] = tostring(v) end }
 ns.Set("padStyle", true)
 click(nil, "SESSION_PAD")
-assert(temps.InputDeviceInterfaceStyle == "1" and cvars.InputDeviceInterfaceStyle == "1" and plainSets == 0, "pad style as a temp CVar")
-C_CVar.SetTempCVar = function() error("refused") end
+assert(temps.InputDeviceInterfaceStyle == nil and cvars.InputDeviceInterfaceStyle == "1" and plainSets == 1, "pad style saved, not temp")
 click(nil, "SESSION_TOUCH")
-assert(cvars.InputDeviceInterfaceStyle == "0" and plainSets == 2, "a refused temp CVar falls back to SetCVar")
+assert(cvars.InputDeviceInterfaceStyle == "0" and plainSets == 2, "touch style saved")
 C_CVar, SetCVar = nil, realSet
+-- Every one of those was a live write after FWT_READY: the gamepad UI needs a fresh load.
+assert(ns.styleWritten == true and ns.reloadWanted == true, "a live style write asks for a reload")
 
 -- The client closing gives the player's own CVars back (false = the client default); a /reload keeps the touch values.
 function GetCVarDefault(k) return ({ SoftTargetIconEnemy = "0" })[k] end
@@ -181,7 +184,9 @@ assert(ForeverGoCharDB.session.v == "desktop" and ForeverGoCharDB.session.at == 
 -- /reload: a newer saved mode boots before any chord. A matching InputDeviceInterfaceStyle is not written.
 -- A newer Settings.lua launch mode wins (a tie goes to the launch, same as a shared key).
 local function bootSession(char, launch, style)
-	ForeverGoCharDB = char
+	-- A reload starts a fresh Lua state: no db until ADDON_LOADED.
+	ForeverGoCharDB, ns.db, ns.char = nil, nil, nil
+	ns.styleWritten, ns.saveWanted, ns.reloadWanted = nil, nil, nil
 	ForeverGoAppSettings.session = launch
 	cvars.InputDeviceInterfaceStyle = style
 	local writes = 0
@@ -192,6 +197,11 @@ local function bootSession(char, launch, style)
 	end
 	load("Core.lua")
 	load("Control.lua")
+	-- Core loads the mode's addon at ADDON_LOADED; ForeverGo_Touch starts with TouchCore.lua (ns.Secure).
+	C_AddOns = { LoadAddOn = function(name) if name == "ForeverGo_Touch" then load("TouchCore.lua") end return true end }
+	-- The client loads saved variables after the files run, then fires ADDON_LOADED.
+	ForeverGoCharDB = char
+	ns.Fire("ADDON_LOADED", "ForeverGo")
 	SetCVar = set
 	return writes
 end
@@ -202,6 +212,7 @@ assert(not ns.Session() and ns.SessionKind() == "pad" and ns.Secure.attrs.sessio
 
 writes = bootSession({ session = { v = "pad", at = 2000 } }, { v = "touch", at = 1000 }, "0")
 assert(writes == 1 and cvars.InputDeviceInterfaceStyle == "1", "a different style is still written once")
+assert(not ns.styleWritten and not ns.reloadWanted, "the boot write asks for no reload (no loop)")
 
 writes = bootSession({ session = { v = "pad", at = 1000 } }, { v = "touch", at = 3000 }, "0")
 assert(writes == 0 and ns.Session() and ns.SessionKind() == "touch" and ns.Secure.shown == true, "a newer launch mode wins")

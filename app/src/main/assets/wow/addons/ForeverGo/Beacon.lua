@@ -1,9 +1,9 @@
 local _, ns = ...
 if not ns.app then return end
--- 30 black/white cells along the bottom-left of the game frame, read back by the app's BeaconReader (layout: iteration2.md 4.6).
--- Payload bit n sits in cell n + 4 (0-based); the Lua index of a 0-based cell is cell + 1.
+-- 31 black/white cells along the bottom-left of the game frame, read back by the app's BeaconReader (layout: iteration2.md 4.6,
+-- one payload cell more since bit 24). Payload bit n sits in cell n + 4 (0-based); the Lua index of a 0-based cell is cell + 1.
 -- The client runs Lua 5.1: no bit operators, so bits are plain arithmetic.
-local CELLS, CELL_PX, PAYLOAD = 30, 4, 24
+local CELLS, CELL_PX, PAYLOAD = 31, 4, 25
 local DOCK_STEPS, HOVER_TICK = 63, 0.03
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local ALERT_KIND = {
@@ -27,8 +27,10 @@ local hover, bagsOpen, bookOpen = false, false, false
 local addonEdit, alertFlip, alertKind, pressFlip, errorFlip = false, false, 0, false, false
 local sampler
 
--- Blizzard's own list of open bags (the frame names differ between clients).
+-- Blizzard's own list of open bags (the frame names differ between clients). Touch only: a controller session only reads Blizzard frames, and not these.
 local function bagShown()
+	if not ns.Session() then return false end
+
 	local manager = ContainerFrameSettingsManager
 	local ok, shown = pcall(function() return manager and #manager:GetBagsShown() > 0 end)
 	return ok and shown or false
@@ -77,6 +79,8 @@ end
 -- Right edge of the left UI column (docked panel or bags) as 0..63, most significant bit first (cell 14 holds the high bit);
 -- 0 when nothing is open. The app treats a finger that lands left of it as a UI drag (spell pickup), never a camera turn.
 local function bagRight()
+	if not ns.Session() then return 0 end
+
 	local manager = ContainerFrameSettingsManager
 	local ok, frames = pcall(function() return manager and manager:GetBagsShown() end)
 	local right = 0
@@ -93,7 +97,7 @@ local function bookRight() return ns.Book and ns.Book.Right() or 0 end
 -- The hub docks like a window while it sits on the left; on the right its right edge would mark the whole screen as UI.
 local function hubRight()
 	local f = ForeverGoHub
-	if not (ns.Hub.IsOpen() and f) then return 0 end
+	if not (ns.Hub and ns.Hub.IsOpen() and f) then return 0 end
 
 	local k = f:GetEffectiveScale() / UIParent:GetEffectiveScale()
 	if (f:GetLeft() or 0) * k > ns.Screen() / 2 then return 0 end
@@ -133,7 +137,7 @@ local function encode()
 	-- UI state, not combat: the main button's icon says "interact" (Context.lua: a soft interact in reach, or a lootable or
 	-- interactable target, native's rows 2-5), so the app puts the real Interact key over it.
 	put(19, ns.Context and ns.Context.Kind() == "interact" or not ns.Context and select(2, pcall(UnitExists, "softinteract")) == true)
-	put(20, ns.Hub.IsOpen())
+	put(20, ns.Hub and ns.Hub.IsOpen())
 	-- Hub edits reach SavedVariables only on a reload or logout: the app reloads before it stops the game.
 	put(21, ns.IsDirty())
 	-- UI state: flips on every touch press of one of our buttons, so the app taps the phone like its own Jump button.
@@ -141,6 +145,8 @@ local function encode()
 	-- The one exception to UI-only, the user's call (2026-12-11): flips on a failed cast or a red error, so the app can tap
 	-- twice. It carries no spell, unit, value or message, and the app never acts on it beyond the haptic.
 	put(23, errorFlip)
+	-- The mode changed since this UI load, or the voice button's Edit Mode saved: the app sends RELOAD (Core ns.reloadWanted).
+	put(24, ns.reloadWanted)
 
 	local ones = 0
 	for n = 0, PAYLOAD - 1 do ones = ones + bits[n] end
@@ -162,7 +168,7 @@ local function paint()
 	local bits, parity = encode()
 	local values = { 1, 0, 1, 1 }
 	for n = 0, PAYLOAD - 1 do values[n + 5] = bits[n] end
-	values[29], values[30] = parity, 1
+	values[CELLS - 1], values[CELLS] = parity, 1
 
 	for i = 1, CELLS do
 		local v = values[i]
@@ -173,7 +179,7 @@ local function paint()
 	end
 end
 
--- Strip v2 (slashplayed.md 3 and ideas 6 and 8): 48 colour cells right after the 30 above, 3 bits each (red, green and
+-- Strip v2 (slashplayed.md 3 and ideas 6 and 8): 48 colour cells right after the 31 above, 3 bits each (red, green and
 -- blue fully on or off, so a 16-bit or dithered surface still reads). A frame is 18 bytes, most significant bit first:
 -- 'G', version 2, seq, chunk index * 16 + chunk count, 12 payload bytes, Fletcher-16 over the 16 before it (sum2, sum1).
 -- seq moves on whenever the message changes; a message over 12 bytes shows one chunk per frame.
@@ -354,24 +360,29 @@ function ns.BeaconBits()
 end
 
 ns.BeaconV2 = { Cells = frameCells, Payload = payload }
+-- ForeverGo_Touch hooks chat, Blizzard's Edit Mode and the hub with this and sets ns.beaconHooked. The core hooks nothing.
+ns.BeaconRefresh = refresh
+
+-- Without those hooks (controller mode) typing (bit 3, the Android keyboard on chat) and Blizzard's Edit Mode (bit 4) are polled:
+-- reads only, a few times a second.
+local POLL_TICK = 0.2
+local poller = CreateFrame("Frame")
+local polled, typed, edited = 0, false, false
+poller:SetScript("OnUpdate", function(_, dt)
+	if ns.beaconHooked then return end
+
+	polled = polled + dt
+	if polled < POLL_TICK then return end
+
+	polled = 0
+	local nowTyping, nowEdit = typing(), editOpen()
+	if nowTyping == typed and nowEdit == edited then return end
+
+	typed, edited = nowTyping, nowEdit
+	refresh()
+end)
 
 ns.Listen("PLAYER_LOGIN", function()
-
-	local owner = ChatFrameUtil or _G
-	local activate = ChatFrameUtil and "ActivateChat" or "ChatEdit_ActivateChat"
-	local deactivate = ChatFrameUtil and "DeactivateChat" or "ChatEdit_DeactivateChat"
-	if type(owner[activate]) == "function" then hooksecurefunc(owner, activate, refresh) end
-	if type(owner[deactivate]) == "function" then hooksecurefunc(owner, deactivate, refresh) end
-
-	if EditModeManagerFrame and EditModeManagerFrame.EnterEditMode then
-		hooksecurefunc(EditModeManagerFrame, "EnterEditMode", refresh)
-		hooksecurefunc(EditModeManagerFrame, "ExitEditMode", refresh)
-	end
-
-	-- Our own table: every open and close (close button, Escape, combat) goes through these two.
-	hooksecurefunc(ns.Hub, "Open", refresh)
-	hooksecurefunc(ns.Hub, "Close", refresh)
-
 	layout()
 	stripLayout()
 	refresh()

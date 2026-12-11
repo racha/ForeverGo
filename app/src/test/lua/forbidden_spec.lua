@@ -2,7 +2,8 @@
 -- HookScript( on a frame this addon created (a lowercase local) stays: the secure header must not replace
 -- SecureHandlerStateTemplate's OnAttributeChanged. A Blizzard frame is a global, so that receiver is refused.
 dofile("app/src/test/lua/guard.lua")
-local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local ADDONS = "app/src/main/assets/wow/addons/"
+local DIRS = { ADDONS .. "ForeverGo/", ADDONS .. "ForeverGo_Touch/", ADDONS .. "ForeverGo_Controller/" }
 
 local function listLua(dir)
 	local pipe = assert(io.popen('ls "' .. dir .. '"'))
@@ -185,15 +186,39 @@ assertOk("Hud.lua", 'hooksecurefunc(EditModeManagerFrame, "ExitEditMode", reques
 assertOk("Hud.lua", 'pcall(hooksecurefunc, ObjectiveTrackerFrame, "ApplySystemAnchor", function() end)\n')
 assertOk("Bags.lua", 'hooksecurefunc("UpdateContainerFrameAnchors", layout)\n')
 
-local found = 0
-local names = listLua(DIR)
-for i = 1, #names do
-	found = found + 1
-	local f = assert(io.open(DIR .. names[i]))
-	local src = f:read("*a")
-	f:close()
-	local bad = problems(names[i], src)
-	if #bad > 0 then error(table.concat(bad, "\n")) end
+-- The core and ForeverGo_Controller run in controller mode, where any hook or move of a Blizzard frame taints Edit Mode and the
+-- gamepad UI: their only hooks are the core beacon's read-only post-hooks on the chat edit box (owner = ChatFrameUtil).
+-- The core and ForeverGo_Controller hook nothing (ForeverGo_Touch hooks chat for the beacon; the core polls instead) and add no
+-- chat filter.
+local function controllerProblems(name, src)
+	local out = {}
+	for _, line in ipairs(codeLines(src)) do
+		local where = name .. ":" .. line.n
+		for _, word in ipairs({ "hooksecurefunc", "HookScript", "AddMessageEventFilter", "ns.Raw", "MoveBlizz", "C_EditMode", "EditModeManagerFrame:" }) do
+			if line.text:find(word, 1, true) then out[#out + 1] = where .. " " .. word end
+		end
+	end
+	return out
 end
-assert(found > 0, "no addon lua")
+
+assert(#controllerProblems("Beacon.lua", 'hooksecurefunc(EditModeManagerFrame, "EnterEditMode", refresh)\n') > 0)
+assert(#controllerProblems("Beacon.lua", 'if type(owner[activate]) == "function" then hooksecurefunc(owner, activate, refresh) end\n') > 0)
+assert(#controllerProblems("Control.lua", 'if addFilter then addFilter("CHAT_MSG_SYSTEM", padNotice) end\nlocal f = ChatFrameUtil.AddMessageEventFilter\n') > 0)
+assert(#controllerProblems("Control.lua", "pcall(C_EditMode.GetLayouts)\n") > 0)
+assert(#controllerProblems("Beacon.lua", "local manager = EditModeManagerFrame\nreturn manager.editModeActive\n") == 0)
+
+local found = 0
+for d, dir in ipairs(DIRS) do
+	local names = listLua(dir)
+	for i = 1, #names do
+		found = found + 1
+		local f = assert(io.open(dir .. names[i]))
+		local src = f:read("*a")
+		f:close()
+		local bad = problems(names[i], src)
+		if d ~= 2 then for _, p in ipairs(controllerProblems(names[i], src)) do bad[#bad + 1] = p end end
+		if #bad > 0 then error(table.concat(bad, "\n")) end
+	end
+end
+assert(found > 25, "addon lua in all three folders")
 print("forbidden_spec ok")

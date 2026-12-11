@@ -3,8 +3,8 @@
 -- (ns.char.bagPos = distances of the window's top-right corner from the screen's top-right, UIParent units).
 -- Never call UpdateContainerFrameAnchors or SetCVar from here: both taint Blizzard's bag layout. Blizzard frames are only read and
 -- anchored; the drag handles are our own frames.
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 local COLUMN_GAP = 11
 local DRAG_SLOP, DOUBLE_TAP, POLL = 6, 0.35, 0.1

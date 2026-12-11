@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- The Actions library: data for the touch spellbook (Spellbook.lua) and the Buttons page's picker. Sources (api.Spells, Macros,
 -- Items, MountsAndToys, Go, Load), rank entries (api.Expand), the wheel map, Describe, Search.
 -- Ranks: our buttons are slot-free (Slotless.lua). "Rank N" casts that rank's spell ID and stays at it; "Max Rank" casts by

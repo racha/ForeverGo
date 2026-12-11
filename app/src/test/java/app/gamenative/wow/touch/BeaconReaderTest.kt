@@ -16,8 +16,8 @@ class BeaconReaderTest {
         val c = BooleanArray(BeaconCodec.CELLS)
         sync.copyInto(c)
         for (i in 0 until BeaconCodec.PAYLOAD) c[4 + i] = bits shr i and 1 == 1
-        c[28] = (Integer.bitCount(bits) % 2 == 1) == parityOk
-        c[29] = true
+        c[BeaconCodec.CELLS - 2] = (Integer.bitCount(bits) % 2 == 1) == parityOk
+        c[BeaconCodec.CELLS - 1] = true
 
         return c
     }
@@ -89,7 +89,7 @@ class BeaconReaderTest {
     @Test fun rejectsSyncParityEndAndBadGeometry() {
         assertNull(BeaconReader.sample(frame(cells(6, parityOk = false)), 200, 200, 40))
         assertNull(BeaconReader.sample(frame(cells(6).also { it[0] = false }), 200, 200, 40))
-        assertNull(BeaconReader.sample(frame(cells(6).also { it[29] = false }), 200, 200, 40))
+        assertNull(BeaconReader.sample(frame(cells(6).also { it[BeaconCodec.CELLS - 1] = false }), 200, 200, 40))
         assertNull(BeaconReader.sample(frame(BooleanArray(BeaconCodec.CELLS)), 200, 200, 40))
         assertNull(BeaconReader.sample(ByteBuffer.allocateDirect(64), 200, 200, 40))
         assertNull(BeaconReader.sample(frame(cells(6), width = 100), 100, 100, 40))

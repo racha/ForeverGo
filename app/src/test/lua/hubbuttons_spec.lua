@@ -4,6 +4,7 @@
 -- or macro, keys point to Layout, the cog cannot be hidden, and the quick-button count, size and spacing rows.
 dofile("app/src/test/lua/guard.lua")
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
 
 local noop = function() end
@@ -74,8 +75,9 @@ function SetOverrideBindingClick() end
 function GetCVar() end
 
 local ns = {}
-local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or DIR) .. name))("ForeverGo", ns) end
-for _, name in ipairs({ "Settings.lua", "Core.lua", "Control.lua", "Options.lua", "Hub.lua" }) do load(name) end
+-- Core files from ForeverGo/, touch files from ForeverGo_Touch/.
+local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or io.open(TOUCH .. name) and TOUCH or DIR) .. name))("ForeverGo", ns) end
+for _, name in ipairs({ "Settings.lua", "Core.lua", "TouchCore.lua", "Control.lua", "Options.lua", "Hub.lua" }) do load(name) end
 
 
 -- The newest frame with this label or text (a rebuilt page makes new rows).

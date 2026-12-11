@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- The hub's Spellwheel page (design §2.4). Geometry rows go through Wheel.SetGeo: a refusal (the 4 dp gap guard) keeps the
 -- value and shows why under the stepper. The hub is closed in combat; a change made from elsewhere then lays out after it.

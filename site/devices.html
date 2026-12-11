@@ -23,43 +23,96 @@
 				<a href="faq.html">FAQ</a>
 				<a href="safety.html">Safety</a>
 			</nav>
+
+			<a class="btn" href="https://github.com/racha/ForeverGo/releases/latest">Download</a>
+
+			<details class="menu">
+				<summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+
+				<nav aria-label="Main, mobile">
+					<a href="index.html">Home</a>
+					<a href="guide.html">Guide</a>
+					<a href="devices.html" aria-current="page">Devices</a>
+					<a href="upscaling.html">Upscaling</a>
+					<a href="addons.html">Addons</a>
+					<a href="faq.html">FAQ</a>
+					<a href="safety.html">Safety</a>
+				</nav>
+			</details>
 		</div>
 	</header>
 
-	<main class="wrap page">
-		<h1>Supported devices</h1>
+	<main>
+		<section class="pagehero center">
+			<div class="wrap">
+				<p class="kicker">Devices</p>
+				<h1 class="title">Check Your Phone</h1>
+				<p class="lede">ForeverGo is tested on Snapdragon phones. Here's what you need.</p>
+			</div>
+		</section>
 
-		<table>
-			<tr><th>Chip</th><td>Snapdragon with an Adreno GPU. Other chips (Exynos, Tensor, MediaTek, emulators) will most likely crash.</td></tr>
-			<tr><th>Android</th><td>Android 10 or newer, 64-bit (arm64).</td></tr>
-			<tr><th>RAM</th><td>8 GB at least; 12 GB or more recommended.</td></tr>
-			<tr><th>Storage</th><td>About 80 GB free in the game folder.</td></tr>
-			<tr><th>Account</th><td>Your own Battle.net account with World of Warcraft: Forever.</td></tr>
-		</table>
+		<div class="wrap page">
+			<h2 class="title">Requirements</h2>
+			<div class="scroll">
+				<table>
+					<tr><th>Chip</th><td>Snapdragon with an Adreno GPU. Other chips (Exynos, Tensor, MediaTek, emulators) will most likely crash.</td></tr>
+					<tr><th>Android</th><td>Android 10 or newer, 64-bit (arm64).</td></tr>
+					<tr><th>RAM</th><td>8 GB at least; 12 GB or more recommended.</td></tr>
+					<tr><th>Storage</th><td>About 80 GB free in the game folder.</td></tr>
+					<tr><th>Account</th><td>Your own Battle.net account with World of Warcraft: Forever.</td></tr>
+				</table>
+			</div>
 
-		<h2>Tested</h2>
+			<h2 class="title">Tested Phones</h2>
 
-		<div class="panel">
-			<p><strong>Samsung Galaxy S26 Ultra</strong> (Snapdragon): tested.</p>
+			<div class="panel">
+				<p><strong>Samsung Galaxy S26 Ultra</strong> (Snapdragon): tested.</p>
+			</div>
+
+			<p>Other Snapdragon phones should work, but we haven't tried them. Tried one? Tell us how it went in <a href="https://github.com/racha/ForeverGo/issues">Issues</a>, with the phone model.</p>
 		</div>
 
-		<p>Other Snapdragon phones should work, but we haven't tried them. Tried one? Tell us how it went in <a href="https://github.com/racha/ForeverGo/issues">Issues</a>, with the phone model.</p>
+		<section class="band closer center" aria-labelledby="go-title">
+			<div class="wrap">
+				<h2 class="title" id="go-title">Ready to Play?</h2>
+				<p class="lede">Download ForeverGo, sign in with Battle.net, and step back into Azeroth.</p>
+				<div class="actions">
+					<a class="btn" href="https://github.com/racha/ForeverGo/releases/latest">Download Now</a>
+
+					<a class="btn alt" href="guide.html">Get Started</a>
+				</div>
+			</div>
+		</section>
 	</main>
 
 	<footer>
 		<div class="wrap">
-			<nav aria-label="Footer">
-				<a href="privacy.html">Privacy</a>
-				<a href="terms.html">Terms</a>
-				<a href="legal.html">Legal</a>
-				<a href="https://github.com/racha/ForeverGo/blob/main/LICENSE">Licence (GPL-3.0)</a>
-				<a href="https://github.com/racha/ForeverGo/blob/main/THIRD_PARTY_NOTICES">Third-party notices</a>
-				<a href="https://github.com/racha/ForeverGo">GitHub</a>
-			</nav>
+			<div class="cols">
+				<div class="fbrand">
+					<img src="img/crest.svg" alt="">
 
-			<p>ForeverGo is a fan project. It is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft, Battle.net and all game art are trademarks or copyrights of Blizzard Entertainment, Inc.</p>
+					<p>Made by <strong>HouseLegend</strong> · <a href="https://github.com/racha">github.com/racha</a> · <a href="https://www.curseforge.com/members/houselegend/projects">CurseForge</a>. Free and open source under GPL-3.0.</p>
+				</div>
 
-			<p>Made by <strong>HouseLegend</strong> · <a href="https://github.com/racha">github.com/racha</a> · <a href="https://www.curseforge.com/members/houselegend/projects">CurseForge</a>. Free and open source under GPL-3.0.</p>
+				<div>
+					<p class="coltitle">Play</p>
+					<ul><li><a href="https://github.com/racha/ForeverGo/releases/latest">Download</a></li><li><a href="guide.html">Guide</a></li><li><a href="devices.html">Devices</a></li><li><a href="faq.html">FAQ</a></li></ul>
+				</div>
+
+				<div>
+					<p class="coltitle">Explore</p>
+					<ul><li><a href="upscaling.html">Upscaling</a></li><li><a href="addons.html">Addons</a></li><li><a href="safety.html">Safety</a></li><li><a href="https://github.com/racha/ForeverGo">GitHub</a></li></ul>
+				</div>
+
+				<div>
+					<p class="coltitle">Legal</p>
+					<ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="legal.html">Legal</a></li><li><a href="https://github.com/racha/ForeverGo/blob/main/LICENSE">Licence (GPL-3.0)</a></li><li><a href="https://github.com/racha/ForeverGo/blob/main/THIRD_PARTY_NOTICES">Third-party notices</a></li></ul>
+				</div>
+			</div>
+
+			<div class="legal">
+				<p>ForeverGo is a fan project. It is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft, Battle.net and all game art are trademarks or copyrights of Blizzard Entertainment, Inc.</p>
+			</div>
 		</div>
 	</footer>
 </body>

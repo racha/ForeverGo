@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- The hub's What's new page: one section per version, newest first, one bullet per line. The newest version counts as
 -- seen once the page is opened (ns.db.whatsNewSeen); until then spec.badge() is true for the tab's "new" marker. A version

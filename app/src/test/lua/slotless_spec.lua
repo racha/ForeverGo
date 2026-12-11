@@ -77,7 +77,8 @@ function tip:Hide() self.shown = false end
 local placed = 0
 ns.TipPlace = function(t) assert(t == tip) placed = placed + 1 end
 ns.GoActions = { EnsureMacro = function(row) return "FG " .. row[1] end }
-assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/Slotless.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/Slotless.lua"))("ForeverGo", ns)
 local S = ns.Slotless
 
 -- Attributes per kind: a Max spell by name, a rank by its ID, an item as "item:ID", a macro by name.

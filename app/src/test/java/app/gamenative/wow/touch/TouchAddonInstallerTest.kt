@@ -34,6 +34,22 @@ class TouchAddonInstallerTest {
         assertFalse(File(char, "SavedVariables/ForeverywhereTouch.lua").exists())
     }
 
+    @Test fun aMissingAddonFolderIsSkippedNotTheRest() {
+        val addOns = Files.createTempDirectory("addons").toFile()
+        val assets = mockk<android.content.res.AssetManager>()
+        every { assets.list(any()) } returns emptyArray()
+        every { assets.list("wow/addons/ForeverGo") } returns arrayOf("Core.lua")
+        every { assets.list("wow/addons/ForeverGo_Controller") } returns arrayOf("Controller.lua")
+        every { assets.open(any()) } answers { "-- ${firstArg<String>()}".byteInputStream() }
+        val context = mockk<android.content.Context> { every { this@mockk.assets } returns assets }
+
+        TouchAddonInstaller.installFolders(context, addOns)
+
+        assertTrue(File(addOns, "ForeverGo/Core.lua").exists())
+        assertFalse("no ForeverGo_Touch assets: skipped", File(addOns, "ForeverGo_Touch").exists())
+        assertEquals("-- wow/addons/ForeverGo_Controller/Controller.lua", File(addOns, "ForeverGo_Controller/Controller.lua").readText())
+    }
+
     @Test fun existingForeverGoFileIsNeverOverwritten() {
         val accounts = Files.createTempDirectory("wtf").toFile()
         val account = File(accounts, "ME")

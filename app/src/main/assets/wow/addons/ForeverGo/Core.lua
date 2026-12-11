@@ -19,31 +19,15 @@
 --                               the same key replaces the waiting one.
 --   ns.CanTouch(frame)          false while the frame is protected and combat lockdown is on.
 --   ns.Screen()                 UIParent width, height in UIParent units.
---   ns.Rect(name)               an overlay rect in UIParent units from the top-left: left, top, right, bottom; nil
---                               when the app turned that control off.
---   ns.Dock()                   the window area: { left, right, top, topWide, narrowRight, bottom }, UIParent units
---                               from the top-left (see ns.Fit).
---   ns.Fit(w, h, target)        scale, topInset for a w x h window (unscaled units): the largest scale <= target that
---                               fits the dock. A window narrower than the top button row's left edge uses the full
---                               height; a wider one starts below that row.
 --   ns.SetPanelRight(x)/ns.PanelRight()  the docked window's right edge in UIParent units, or nil (Windows sets it,
 --                               Bags reads it). A change fires FWT_DOCK_CHANGED.
 --   ns.Print(msg)               one chat line.
 --   ns.Dp(v) / ns.Unit(v)       dp -> UIParent units (1 dp = UIParent height / (screen height / density)), and back.
---   ns.Grid()                   the phone canvas in UIParent units: w, h, insets L T R B, gap (inside a cluster),
---                               cluster (between clusters). 1 dp = UIParent height / 384. Left inset is the cutout + 10.
 --   ns.Session()                touch session live (touch and not sessionOff). ns.SetSession(on, mode) stores mode
---                               ("touch", "pad" or "desktop") on the character when it changes. ns.SessionKind() reads it.
---   ns.Element(def)             registers a movable HUD element: def = { id, name, frame, default = { point, x, y, scale,
---                               visible }, minScale, maxScale, apply = function(place), removable, blizz }. x, y are dp toward the
---                               screen centre from the anchor point. The saved place (CharDB.layout[id] or default) is applied
---                               out of combat, and again on FWT_LAYOUT. Returns def.
---   ns.Elements()               ordered list of defs. ns.Place(id) a copy of the effective place. ns.SetPlace(id, place) saves
---                               it and fires FWT_LAYOUT(id).
---   ns.Secure                   the session header (SecureHandlerStateTemplate): attribute "session" 1/0, shown only while the
---                               session is live. Modules parent their protected roots to it.
---   ns.SetEditing(on)           out of combat: Edit Mode clears the "type" of every button under ns.Secure, and puts it back.
---                               The first combat frame puts it back in restricted code.
+--                               ("touch", "pad" or "desktop") and when on the character. ns.SessionKind() reads it.
+--   ns.reloadWanted             beacon bit 24 asks the app for a reload: the mode's addon (ForeverGo_Touch or
+--                               ForeverGo_Controller) is not the loaded one, ns.saveWanted (a save only a reload applies)
+--                               or ns.styleWritten (InputDeviceInterfaceStyle changed live). ns.UpdateReload() recomputes it.
 -- Messages: FWT_READY (saved variables loaded), FWT_SETTING(key), FWT_ENABLED(on) (a master changed or /ftui on|off),
 -- FWT_SCREEN (UI scale or display size changed), FWT_DOCK_CHANGED, FWT_LAYOUT(id), FWT_EDIT(on), FWT_ALERT(kind), FWT_PAGE(n).
 local addonName, ns = ...
@@ -62,7 +46,6 @@ if not (beat and now and now - beat <= HEARTBEAT_MAX_AGE) then return print("|cf
 ForeverGoUI = ns
 
 local PREFIX = "|cffe0b040ForeverGo|r: "
-local MARGIN, FLOOR_SCALE = 16, 0.6
 
 ns.DEFAULTS = {
 	touch = true, addonUi = true,
@@ -86,7 +69,6 @@ local appValues = legacy and app.values or app.appValues
 if type(appValues) ~= "table" then appValues = {} end
 local appShared = type(app.shared) == "table" and app.shared or {}
 local appDefaults = type(app.defaults) == "table" and app.defaults or {}
-local appRects = type(app.rects) == "table" and app.rects or {}
 local stamp = tonumber(app.stamp) or 0
 
 -- Same rule as a shared key: the newer `at` wins, and a tie goes to the app. Settings.lua `session` is this launch
@@ -244,18 +226,36 @@ local function remember(mode)
 	local char = ns.char
 	if not char then return end
 
-	local saved = char.session
-	if type(saved) == "table" and saved.v == mode then return end
-
+	-- Always a fresh `at`, also for the mode already saved: an older pad@T1 loses to a touch launch at T2, so the reload after
+	-- SESSION_PAD would boot touch again and ask for another reload, every few seconds.
 	char.session = { v = mode, at = time() }
 end
 
 function ns.SessionKind() return kind end
 
+-- Touch hooks and moves Blizzard frames, which taints Edit Mode and the gamepad UI, so each mode has its own addon and only that
+-- one loads, once per UI load. Another mode needs a reload: ns.reloadWanted, which the beacon hands to the app.
+local function modeAddon(mode) return mode == "touch" and "ForeverGo_Touch" or "ForeverGo_Controller" end
+local loadedAddon
+
+function ns.UpdateReload()
+	ns.reloadWanted = not not (ns.saveWanted or ns.styleWritten or (loadedAddon ~= nil and modeAddon(kind) ~= loadedAddon))
+end
+
 function ns.SetSession(on, mode)
 	if mode ~= "touch" and mode ~= "pad" and mode ~= "desktop" then mode = on and "touch" or "pad" end
-	if kind ~= mode then kind = mode; remember(kind) end
+	kind = mode
+	remember(kind)
+	ns.UpdateReload()
 	ns.SetSessionOff(mode ~= "touch")
+end
+
+-- A failed load still counts as this mode's: otherwise the app would reload every few seconds for an addon that never loads.
+local function loadMode(mode)
+	loadedAddon = modeAddon(mode)
+	local load = C_AddOns and C_AddOns.LoadAddOn or LoadAddOn
+	local ok, loaded, reason = pcall(load, loadedAddon)
+	if not (ok and loaded) then ns.Print(("%s did not load: %s"):format(loadedAddon, tostring(ok and reason or loaded))) end
 end
 
 local waiting, order = {}, {}
@@ -274,28 +274,8 @@ end)
 
 function ns.CanTouch(frame) return not (InCombatLockdown() and frame:IsProtected()) end
 
--- Edit Mode systems swap SetPoint, ClearAllPoints, SetScale and Hide for Lua that writes Edit Mode state
--- (EditModeSystemMixin:OnSystemLoad), so calling those from here taints it. The *Base copies are the original C methods.
-function ns.Raw(frame, method, ...) return (frame[method .. "Base"] or frame[method])(frame, ...) end
-
--- Puts a Blizzard frame at point on UIParent, scale first: offsets are in the frame's own scale. A managed frame in its default
--- position is left alone, its container lays it out again on every pass.
-function ns.MoveBlizz(frame, point, x, y, scale)
-	if not (frame and frame.SetPoint) or not ns.CanTouch(frame) then return false end
-	if frame.isManagedFrame and frame.IsInDefaultPosition and frame:IsInDefaultPosition() then return false end
-
-	if scale then ns.Raw(frame, "SetScale", scale) end
-	local s = frame.GetScale and frame:GetScale() or 1
-	if not s or s == 0 then s = 1 end
-	ns.Raw(frame, "ClearAllPoints")
-	ns.Raw(frame, "SetPoint", point, UIParent, point, x / s, y / s)
-	return true
-end
-
 function ns.Screen() return UIParent:GetWidth(), UIParent:GetHeight() end
 
-local WHEEL_RESERVE_DP = 262
-local elements, byId = {}, {}
 local screenInfo = type(app.screen) == "table" and app.screen or {}
 
 function ns.Dp(v)
@@ -311,126 +291,6 @@ function ns.Unit(v) return v / ns.Dp(1) end
 -- Camera cutout depth in UIParent units (0 when the app reports none). It can be on either side edge.
 function ns.Cutout() return ns.Dp(tonumber(screenInfo.cutout) or 0) end
 
--- One canvas for every touch HUD cluster. Insets are 10 top, 10 bottom, 16 right; the left inset clears the camera cutout.
-local GRID_T, GRID_B, GRID_R, GRID_L, GRID_GAP, GRID_CLUSTER = 10, 10, 16, 10, 8, 16
-
-function ns.Grid()
-	local w, h = ns.Screen()
-	local cut = ns.Cutout and ns.Cutout() or 0
-
-	return {
-		w = w, h = h,
-		L = cut + ns.Dp(GRID_L), T = ns.Dp(GRID_T), R = ns.Dp(GRID_R), B = ns.Dp(GRID_B),
-		gap = ns.Dp(GRID_GAP), cluster = ns.Dp(GRID_CLUSTER),
-	}
-end
-
--- An element's frame rect in UIParent units from the top-left, or nil while the frame has no position yet.
-local function frameRect(frame)
-	if not frame or not frame.GetRect then return nil end
-
-	local l, b, w, h = frame:GetRect()
-	if not l then return nil end
-
-	local s = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
-	local _, sh = ns.Screen()
-	return l * s, sh - (b + h) * s, (l + w) * s, sh - b * s
-end
-
-function ns.Rect(name)
-	local rect = appRects[name]
-	if type(rect) == "table" then
-		local w, h = ns.Screen()
-		return rect[1] * w, rect[2] * h, rect[3] * w, rect[4] * h
-	end
-
-	local def = byId[name]
-	if def then return frameRect(def.frame) end
-
-	return nil
-end
-
--- The right edge stops at the leftmost control whose centre is in the right half and below the top quarter of the screen.
-local function rightLimit(w, h)
-	local limit = w
-	local function consider(l, t, r, b)
-		if l and (l + r) / 2 > w * 0.5 and (t + b) / 2 > h * 0.25 then limit = math.min(limit, l) end
-	end
-	for _, rect in pairs(appRects) do
-		if type(rect) == "table" then consider(rect[1] * w, rect[2] * h, rect[3] * w, rect[4] * h) end
-	end
-	for i = 1, #elements do
-		local def = elements[i]
-		if def.frame and not def.blizz and def.frame:IsShown() then consider(frameRect(def.frame)) end
-	end
-	-- Until Wheel.lua registers its element (or when it is off), keep the old 262 dp footprint of the spellwheel and its button column free.
-	if not byId.wheel then limit = math.min(limit, w - ns.Dp(WHEEL_RESERVE_DP)) end
-
-	return limit
-end
-
--- Windows with the ForeverGo crest (the PortraitFrameTemplate corner: Hub.lua, Spellbook.lua) draw its ring CREST_RISE frame
--- units above their top. A window at scale (UIParent units per frame unit) whose crest may start at top (UIParent units from
--- the screen's top) puts its own top here: the whole crest on screen, 4 dp clear.
-local CREST_RISE = 16
-ns.CREST_RISE = CREST_RISE
-
-function ns.CrestTop(top, scale) return top + ns.Dp(4) + CREST_RISE * scale end
-
--- The crest in that corner's round portrait. PortraitFrameTemplate's 62 unit slot at (-5, 7) and Blizzard's round mask inset
--- (2, 0, -2, -4): a 58 unit circle. Crest.tga's artwork (the banner's tips) reaches CREST_REACH of its half-width from the
--- centre; its corners are plain background. So it is scaled until that reach stays CREST_PAD of the circle's width clear of the
--- edge on every side, over a disc in that same background colour (the file's own bytes), so the corners melt into it.
-local PORTRAIT, PORTRAIT_MASK = { size = 62, x = -5, y = 7, l = 2, t = 0, r = -2, b = 4 }, [[Interface\CharacterFrame\TempPortraitAlphaMask]]
-local CREST_FILE, CREST_PAD, CREST_REACH, CREST_BACK = [[Interface\AddOns\ForeverGo\Crest]], 0.12, 65 / 64, { 16 / 255, 28 / 255, 37 / 255 }
-
--- The crest's side in a circle that wide; its artwork then spans circle * (1 - 2 * CREST_PAD).
-function ns.CrestSize(circle) return circle * (1 - 2 * CREST_PAD) / CREST_REACH end
-
--- owner draws the textures (the window, or a holder above its fill); returns the crest, its disc and the mask.
-function ns.CrestPortrait(owner)
-	local P = PORTRAIT
-	local mask = owner:CreateMaskTexture()
-	mask:SetTexture(PORTRAIT_MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-	mask:SetPoint("TOPLEFT", owner, "TOPLEFT", P.x + P.l, P.y - P.t)
-	mask:SetPoint("BOTTOMRIGHT", owner, "TOPLEFT", P.x + P.size + P.r, P.y - P.size + P.b)
-	local back = owner:CreateTexture(nil, "OVERLAY", nil, 1)
-	back:SetAllPoints(mask)
-	back:SetColorTexture(CREST_BACK[1], CREST_BACK[2], CREST_BACK[3], 1)
-	back:AddMaskTexture(mask)
-	local crest = owner:CreateTexture(nil, "OVERLAY", nil, 2)
-	local d = ns.CrestSize(P.size - P.l + P.r)
-	crest:SetSize(d, d)
-	crest:SetPoint("CENTER", mask, "CENTER", 0, 0)
-	crest:SetTexture(CREST_FILE)
-	crest:AddMaskTexture(mask)
-
-	return crest, back, mask
-end
-
-function ns.Dock()
-	local w, h = ns.Screen()
-	local right = rightLimit(w, h) - MARGIN
-	local rowLeft, rowTop, _, rowBottom = ns.Rect("topRow")
-	local topWide, narrowRight = MARGIN, right
-	if rowLeft and rowTop < h * 0.25 then
-		topWide = rowBottom + MARGIN
-		narrowRight = math.min(right, rowLeft - MARGIN)
-	end
-
-	-- The left edge also clears the camera cutout, which sits mid-height on the left in landscape.
-	return { left = MARGIN + ns.Cutout(), right = right, top = MARGIN, topWide = topWide, narrowRight = narrowRight, bottom = h - MARGIN }
-end
-
-function ns.Fit(w, h, target)
-	local dock = ns.Dock()
-	local narrow = math.min(target, (dock.bottom - dock.top) / h)
-	if w * narrow <= dock.narrowRight - dock.left then return math.max(narrow, FLOOR_SCALE), dock.top end
-
-	local wide = math.min(target, (dock.bottom - dock.topWide) / h, (dock.right - dock.left) / w)
-	return math.max(wide, FLOOR_SCALE), dock.topWide
-end
-
 local panelRight
 
 function ns.PanelRight() return panelRight end
@@ -444,6 +304,10 @@ end
 
 ns.Listen("ADDON_LOADED", function(name)
 	if name ~= addonName then return end
+
+	-- First, from the saved mode (saved variables are in by now): the mode addon's files run as they did inside ForeverGo, before
+	-- ns.db, and its FWT_READY listeners wait for the one below instead of running as each file registers them.
+	loadMode(bootKind())
 
 	-- The addon was ForeverywhereTouch: adopt its saved tables once (the app renamed the files), then drop the old names.
 	if type(ForeverGoDB) ~= "table" or not next(ForeverGoDB) then ForeverGoDB = ForeverywhereTouchDB end
@@ -481,127 +345,20 @@ ns.Listen("ADDON_LOADED", function(name)
 	ForeverGoCharDB = char
 	ns.char = char
 
+	-- Saved variables load after the files run, so the file-scope bootKind never saw the saved mode: a reload in pad came back
+	-- as touch, the app sent pad again, and the style switch reloaded again (a loop with a controller).
+	local boot = bootKind()
+	if boot ~= kind then kind = boot; ns.SetSessionOff(kind ~= "touch") end
+
 	-- Whatever was set before this load is on disk now.
 	ns.Dirty(false)
 	ns.Fire("FWT_READY")
-	for i = 1, #elements do ns.Fire("FWT_LAYOUT", elements[i].id) end
+	-- ForeverGo_Touch's movable elements, after every FWT_READY listener (as before the split).
+	for _, def in ipairs(ns.Elements and ns.Elements() or {}) do ns.Fire("FWT_LAYOUT", def.id) end
 end)
 
 for _, event in ipairs({ "UI_SCALE_CHANGED", "DISPLAY_SIZE_CHANGED" }) do
 	ns.Listen(event, function() ns.Fire("FWT_SCREEN") end)
-end
-
-local function copy(place)
-	local out = {}
-	for k, v in pairs(place) do out[k] = v end
-
-	return out
-end
-
-function ns.Elements() return elements end
-
-function ns.Place(id)
-	local def = byId[id]
-	if not def then return nil end
-
-	local saved = ns.char and ns.char.layout[id]
-	return copy(type(saved) == "table" and saved or def.default)
-end
-
-local function samePlace(a, b)
-	if type(a) ~= "table" or type(b) ~= "table" then return a == b end
-	for k, v in pairs(a) do if b[k] ~= v then return false end end
-	for k, v in pairs(b) do if a[k] ~= v then return false end end
-
-	return true
-end
-
-function ns.SetPlace(id, place)
-	if not byId[id] or not ns.char then return end
-
-	if not samePlace(ns.char.layout[id], place) then ns.Dirty(true) end
-	ns.char.layout[id] = copy(place)
-	ns.Fire("FWT_LAYOUT", id)
-end
-
-local function applyPlace(def)
-	local place = ns.Place(def.id)
-	if def.apply then return def.apply(place) end
-
-	local frame = def.frame
-	if not frame then return end
-
-	local point = place.point or "CENTER"
-	local scale = place.scale or 1
-	local x, y = ns.Dp(place.x or 0), ns.Dp(place.y or 0)
-	if point:find("RIGHT") then x = -x end
-	if point:find("TOP") then y = -y end
-	frame:SetScale(scale)
-	frame:ClearAllPoints()
-	frame:SetPoint(point, UIParent, point, x / scale, y / scale)
-	if frame.SetShown then frame:SetShown(place.visible ~= false) end
-end
-
-function ns.Element(def)
-	if not byId[def.id] then elements[#elements + 1] = def end
-	byId[def.id] = def
-	if ns.char then ns.AfterCombat("layout:" .. def.id, function() applyPlace(def) end) end
-
-	return def
-end
-
-ns.Listen("FWT_LAYOUT", function(id)
-	local def = byId[id]
-	if def then ns.AfterCombat("layout:" .. id, function() applyPlace(def) end) end
-end)
-
-ns.Listen("FWT_SCREEN", function()
-	for i = 1, #elements do ns.Fire("FWT_LAYOUT", elements[i].id) end
-end)
-
-ns.Secure = CreateFrame("Frame", "ForeverywhereTouchSecure", UIParent, "SecureHandlerStateTemplate")
-
-local function syncSecure()
-	local secure = ns.Secure
-	if not secure.SetAttribute then return end
-
-	local live = ns.Session()
-	secure:SetAttribute("session", live and 1 or 0)
-	if secure.SetShown then secure:SetShown(live) end
-end
-
--- Before Wheel.lua and Hud.lua build under this frame. FWT_READY repeats it once saved variables are normalized. A /reload in
--- combat skips it: the protected frame can't be shown then, and FWT_READY's AfterCombat catches up.
-if not InCombatLockdown() then syncSecure() end
-ns.Listen("FWT_READY", function() ns.AfterCombat("session", syncSecure) end)
-
--- _onstate-editing (self = ns.Secure): "1" moves each descendant's "type" to "fwt-type", "0" moves it back unless something
--- set a new type meanwhile. GetChildList in combat lists only protected frames, which are the ones with a type.
-ns.EDIT_SNIPPET = [[
-local on = newstate == "1"
-local stack = newtable()
-self:GetChildList(stack)
-while #stack > 0 do
-	local frame = tremove(stack)
-	frame:GetChildList(stack)
-	local kind, kept = frame:GetAttribute("type"), frame:GetAttribute("fwt-type")
-	if on and kind then
-		frame:SetAttribute("fwt-type", kind)
-		frame:SetAttribute("type", nil)
-	elseif not on and kept then
-		if kind == nil then frame:SetAttribute("type", kept) end
-		frame:SetAttribute("fwt-type", nil)
-	end
-end
-]]
--- The buttons are live from the first combat frame even when the insecure PLAYER_REGEN_DISABLED handler is late or errors
--- (Touchbars COMBAT_SNIPPET, SPTouchBars.lua L746; MIT, Straw Dynamics / rollarz).
-ns.COMBAT_SNIPPET = [[if newstate == "1" and self:GetAttribute("state-editing") == "1" then self:SetAttribute("state-editing", "0") end]]
-
-if ns.Secure.SetAttribute and RegisterStateDriver then
-	ns.Secure:SetAttribute("_onstate-editing", ns.EDIT_SNIPPET)
-	ns.Secure:SetAttribute("_onstate-combat", ns.COMBAT_SNIPPET)
-	RegisterStateDriver(ns.Secure, "combat", "[combat] 1; 0")
 end
 
 local function yes(fn, unit)
@@ -609,19 +366,6 @@ local function yes(fn, unit)
 	if not ok or (issecretvalue and issecretvalue(v)) then return "?" end
 
 	return v and "yes" or "no"
-end
-
--- The active Edit Mode layout's name: Blizzard's presets come first in activeLayout's numbering (as Hud.lua combines them).
-local function layoutName()
-	local ok, info = pcall(C_EditMode and C_EditMode.GetLayouts)
-	if not ok or type(info) ~= "table" then return "?" end
-
-	local manager = EditModePresetLayoutManager
-	local presets = manager and manager.GetCopyOfPresetLayouts and manager:GetCopyOfPresetLayouts() or {}
-	local i = info.activeLayout or 0
-	local layout = i <= #presets and presets[i] or (info.layouts or {})[i - #presets]
-
-	return layout and layout.layoutName or "?"
 end
 
 -- Last 20 samples for /fgo status. A combat payload can be secret: store "secret", never test it.
@@ -648,44 +392,10 @@ local function recordBlocked(addon, func)
 	})
 end
 
--- Active layout index and name; a secret index is never compared, so layoutName() is skipped.
-local function activeLayout()
-	local ok, info = pcall(C_EditMode and C_EditMode.GetLayouts)
-	if not ok or type(info) ~= "table" then return "?", "?" end
-
-	local i = info.activeLayout
-	if issecretvalue and issecretvalue(i) then return "secret", "secret" end
-
-	return i or "?", diagText(layoutName())
-end
-
-local function cvarStyle()
-	if not GetCVar then return "?" end
-
-	local ok, value = pcall(GetCVar, "InputDeviceInterfaceStyle")
-	if not ok then return "?" end
-
-	return diagText(value)
-end
-
-local function recordLayout(reason)
-	local index, name = activeLayout()
-	diagPush("layoutDiag", {
-		t = time(), index = index, name = name, style = cvarStyle(),
-		session = ns.Session() and "active" or "off", reason = reason,
-	})
-end
+ns.DiagText, ns.DiagPush = diagText, diagPush
 
 ns.Listen("ADDON_ACTION_BLOCKED", function(addon, func) recordBlocked(addon, func) end)
 ns.Listen("ADDON_ACTION_FORBIDDEN", function(addon, func) recordBlocked(addon, func) end)
-ns.Listen("EDIT_MODE_LAYOUTS_UPDATED", function() recordLayout("EDIT_MODE_LAYOUTS_UPDATED") end)
-ns.Listen("PLAYER_ENTERING_WORLD", function() recordLayout("PLAYER_ENTERING_WORLD") end)
-ns.Listen("FWT_ENABLED", function() recordLayout("FWT_ENABLED") end)
-ns.Listen("CVAR_UPDATE", function(name)
-	if (issecretvalue and issecretvalue(name)) or type(name) ~= "string" or name:lower() ~= "inputdeviceinterfacestyle" then return end
-
-	recordLayout("CVAR_UPDATE")
-end)
 
 -- /forevergo status: one compact read-only block.
 function ns.Status()
@@ -699,16 +409,6 @@ function ns.Status()
 	return {
 		("ForeverGo %s · %s · heartbeat %s · style %s"):format(version, ns.Session() and "active" or "off", age, style),
 		("soft enemy %s · interact %s · friend %s · kind %s"):format(soft("softenemy"), interact, soft("softfriend"), ns.Context and ns.Context.Kind() or "-"),
-		("Edit Mode layout: %s"):format(layoutName()),
+		("Edit Mode layout: %s"):format(ns.LayoutName and ns.LayoutName() or "n/a"),
 	}
 end
-
-function ns.SetEditing(on)
-	if InCombatLockdown() or not ns.Secure.SetAttribute then return end
-
-	ns.Secure:SetAttribute("state-editing", on and "1" or "0")
-end
-
-ns.Listen("FWT_ENABLED", function()
-	ns.AfterCombat("session", syncSecure)
-end)

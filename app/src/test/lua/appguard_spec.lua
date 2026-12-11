@@ -2,16 +2,26 @@
 -- ForeverGo runs only while the app's Settings.lua heartbeat is fresh (Core.lua HEARTBEAT_MAX_AGE, 600 s). The checked-in,
 -- neutral Settings.lua (a start by hand, or this folder copied to a PC), a missing heartbeat or one 11 min old: every file of
 -- the TOC loads inert. It reads no WoW API but the clock and print, writes no global and prints one line, so nothing registers
--- an event, frame, hook, slash command, binding, CVar or Edit Mode layout write.
+-- an event, frame, hook, slash command, binding, CVar or Edit Mode layout write. The inert core never loads ForeverGo_Touch or
+-- ForeverGo_Controller, and their files return at the top while ForeverGoUI is unset.
 dofile("app/src/test/lua/guard.lua")
-local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local ADDONS = "app/src/main/assets/wow/addons/"
+local DIR = ADDONS .. "ForeverGo/"
 local NOW = 1765300000
 
-local files = {}
-for line in io.lines(DIR .. "ForeverGo.toc") do
-	if line:match("%.lua$") then files[#files + 1] = line end
+local function toc(folder)
+	local out = {}
+	for line in io.lines(ADDONS .. folder .. "/" .. folder .. ".toc") do
+		if line:match("%.lua$") then out[#out + 1] = line end
+	end
+	return out
 end
-assert(files[1] == "Settings.lua" and #files > 20, "TOC read")
+
+local files = toc("ForeverGo")
+assert(files[1] == "Settings.lua" and #files > 5, "core TOC read")
+local touchFiles, padFiles = toc("ForeverGo_Touch"), toc("ForeverGo_Controller")
+assert(touchFiles[1] == "TouchCore.lua" and #touchFiles > 15, "touch TOC read")
+assert(#padFiles == 1, "controller TOC read")
 
 local function boot(settings)
 	local touched, printed = {}, {}
@@ -36,6 +46,19 @@ local function inert(settings, what)
 	assert(#touched == 0, what .. ": inert addon touched " .. table.concat(touched, ", "))
 	assert(next(ns) == nil, what .. ": namespace stays empty")
 	assert(#printed == 1 and printed[1]:find("ForeverGo app did not start this game"), what .. ": one chat line")
+end
+
+-- A mode addon without the core's namespace reads ForeverGoUI and nothing else.
+for _, entry in ipairs({ { "ForeverGo_Touch", touchFiles }, { "ForeverGo_Controller", padFiles } }) do
+	for _, name in ipairs(entry[2]) do
+		local reads = {}
+		local env = setmetatable({}, {
+			__index = function(_, key) reads[#reads + 1] = key end,
+			__newindex = function(_, key) reads[#reads + 1] = "wrote " .. tostring(key) end,
+		})
+		assert(loadfile(ADDONS .. entry[1] .. "/" .. name, "t", env))()
+		assert(#reads == 1 and reads[1] == "ForeverGoUI", name .. " without the core touched " .. table.concat(reads, ", "))
+	end
 end
 
 inert(nil, "checked-in Settings.lua")

@@ -4,6 +4,7 @@ unpack = unpack or table.unpack
 -- Blizzard's Edit Mode layouts are never written, created or switched: every C_EditMode write below is a guarded mock that
 -- fails the spec when addon code calls it. Positions come from ns.HudRects() and "blz:*" moves in ForeverGoCharDB.layout.
 local ADDON = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 Enum = { EditModeLayoutType = { Preset = 0, Account = 1, Character = 2 }, EditModeSystem = {} }
 
@@ -119,7 +120,10 @@ C_EditMode = {
 	OnLayoutDeleted = function() error("OnLayoutDeleted") end,
 }
 
-assert(loadfile(ADDON .. "Hud.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "Hud.lua"))("ForeverGo", ns)
 
 -- Our XP bar's frames, built once like at login (the later CreateFrame mocks only cover the frames they test).
 local function xpPart(name)
@@ -326,7 +330,8 @@ ChatFrame1 = {
 ChatFrameUtil = { ActivateChat = function() end, DeactivateChat = function() end }
 ns.flags.chatPreview = true
 ns.Get = function() return 3 end
-assert(loadfile(ADDON .. "Chat.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "Chat.lua"))("ForeverGo", ns)
 fire("FWT_READY")
 assert(height == 3 * 14 + 8, "folded")
 ChatFrameUtil.ActivateChat()

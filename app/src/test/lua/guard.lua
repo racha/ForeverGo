@@ -3,7 +3,7 @@
 -- unless that file is allowed. Edit Mode layout writes are allowed nowhere: the account's layouts sync to the player's PC.
 -- Calls made by the spec itself pass, so setup and simulated users still work. Addon code wraps some writes in pcall, which
 -- would swallow the throw, so every violation is also printed to stderr at once and makes the process exit 1 when the spec ends.
-local ADDON = "/addons/ForeverGo/"
+local ADDON = "/addons/ForeverGo[^/]*/"
 local SELF = debug.getinfo(1, "S").source
 
 local guard = { violations = {} }

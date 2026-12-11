@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- Hub pages Windows/HUD, Feel and App link. Labels and ranges come from ns.OPTION_ROWS (Options.lua). A row greys while any
 -- master above it is off: the parent chain of the app's Touch controls screen (AccountSettingsScreens.kt TOUCH_GROUPS).

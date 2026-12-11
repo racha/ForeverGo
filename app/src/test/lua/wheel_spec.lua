@@ -1,6 +1,7 @@
 -- Run from the repo root: lua app/src/test/lua/wheel_spec.lua
 dofile("app/src/test/lua/guard.lua")
 local ADDON = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local combat, cursor, modified, fighting = false, nil, false, false
 local slotsWithAction = {}
@@ -261,8 +262,12 @@ end
 ns.Listen("FWT_LAYOUT", function(id) local def = elements[id] if def and def.id ~= "wheel" then ns.AfterCombat("layout:" .. id, function() def.apply(ns.Place(id)) end) end end)
 local function regen() combat = false; local jobs = waiting; waiting = {}; for _, fn in pairs(jobs) do fn() end end
 
-assert(loadfile(ADDON .. "Slotless.lua"))("ForeverGo", ns)
-assert(loadfile(ADDON .. "Wheel.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "Slotless.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "Wheel.lua"))("ForeverGo", ns)
 local W = ns.Wheel
 local header, buttons, dots, main = W.header, W.buttons, W.dots, W.main
 
@@ -388,7 +393,7 @@ local ux, uy, us = kt:match('Placed%("key:USE", Anchor%.BOTTOMRIGHT, ([%d%.]+)f,
 local half = 19 * tonumber(us)
 assert(math.abs(2 * half - G.main) < 0.5, "Use is as big as the main button")
 assert(math.abs(tonumber(ux) + half - G.insetX) < 0.2 and math.abs(tonumber(uy) + half - G.insetY) < 0.2, "Use stays centred on the main button")
-local hud = assert(io.open(ADDON .. "Hud.lua")):read("*a")
+local hud = assert(io.open(TOUCH .. "Hud.lua")):read("*a")
 assert(math.abs(W.Reach(G) - tonumber(hud:match("WHEEL_REACH_DP = ([%d%.]+)"))) < 0.05, "Hud.lua WHEEL_REACH_DP matches")
 assert(W.Reach(G) >= spec.box - spec.slots[1].x + G.slot / 2 - 1e-9 and W.Reach(G) > jump.x + jump.size, "Reach covers the leftmost slot")
 local jr, jcx, jcy = jump.size / 2, jump.x + jump.size / 2, jump.y + jump.size / 2
@@ -1136,8 +1141,10 @@ end
 missingAtlas["gamepad-actionbar-circleslot-border-normal"] = true
 missingAtlas["gamepad-targeting-hostile"] = true
 local ns2 = { app = {}, Secure = ns.Secure, char = { page = 1, layout = {} }, Dp = ns.Dp, Get = ns.Get, On = ns.On, Listen = function() end, Fire = function() end, AfterCombat = function(_, fn) fn() end, Element = function(def) return def end, Place = function() return {} end }
-assert(loadfile(ADDON .. "Slotless.lua"))("ForeverGo", ns2)
-assert(loadfile(ADDON .. "Wheel.lua"))("ForeverGo", ns2)
+ForeverGoUI = ns2
+assert(loadfile(TOUCH .. "Slotless.lua"))("ForeverGo", ns2)
+ForeverGoUI = ns2
+assert(loadfile(TOUCH .. "Wheel.lua"))("ForeverGo", ns2)
 assert(not ns2.Slot.Native() and ns2.Wheel.buttons[1].fwtSlot.border.atlas == "talents-node-circle-yellow", "fallback look")
 local fb = ns2.Wheel.buttons[1]
 assert(rawget(fb.InterruptDisplay.Base.Base, "atlas") == nil and rawget(fb.TargetReticleAnimFrame.Base, "atlas") == nil and rawget(fb.AutoCastOverlay.Corners, "atlas") == nil, "no atlases: template art kept")

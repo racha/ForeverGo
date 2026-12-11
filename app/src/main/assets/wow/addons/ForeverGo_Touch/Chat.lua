@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- Chat preview: ChatFrame1 shrinks to a few lines while no edit box is active and returns to its own height while typing,
 -- while Edit Mode is open, and when the feature is off. Own logic, no Edit Mode layout writes.
 

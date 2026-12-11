@@ -1,6 +1,7 @@
 -- Run from the repo root: lua app/src/test/lua/status_spec.lua
 -- Core.lua ns.Status(): the /forevergo status block. Read-only: no CVar, attribute or saved variable changes.
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 dofile("app/src/test/lua/guard.lua")
 
 local clock, cvars, units, objects, writes = 1000, { InputDeviceInterfaceStyle = "0" }, {}, {}, 0
@@ -33,6 +34,8 @@ UIParent.GetWidth = function() return 1664 end
 local ns = {}
 assert(loadfile("app/src/test/lua/Settings.lua"))("ForeverGo", ns)
 assert(loadfile(DIR .. "Core.lua"))("ForeverGo", ns)
+assert(ns.Status()[3] == "Edit Mode layout: n/a", "the layout name comes from ForeverGo_Touch")
+assert(loadfile(TOUCH .. "TouchCore.lua"))()
 ns.Context = { Kind = function() return "interact" end }
 
 clock = 1042

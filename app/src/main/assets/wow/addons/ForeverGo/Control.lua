@@ -17,8 +17,11 @@ local COMMANDS = {
 	-- Quick menu Spellwheel switch; Settings.lua only carries it from the next launch.
 	WHEEL_ON = function() ns.Set("wheel", true) end,
 	WHEEL_OFF = function() ns.Set("wheel", false) end,
-	-- Quick menu "Open ForeverGo settings"; the hub refuses in combat.
-	OPEN_HUB = function() ns.Hub.Open() end,
+	-- Quick menu "Open ForeverGo settings"; the hub refuses in combat. In controller mode it is the voice button's Edit Mode.
+	OPEN_HUB = function()
+		local open = ns.Hub or ns.PadEdit
+		if open then open.Open() end
+	end,
 }
 
 -- Reload. C_UI.Reload is forbidden to addon code on this client (ADDON_ACTION_FORBIDDEN "Reload()", 2026-12-11), from a key or a
@@ -84,8 +87,7 @@ local function setRuntime(name, value)
 	pcall(SetCVar, name, value)
 end
 
--- Runtime pad/touch handoff. InputDeviceInterfaceStyle changes during a session, so it cannot move to Config.wtf.
--- Set only when the value differs. pcall: an unknown CVar must not break the session switch.
+-- Runtime pad/touch handoff. Set only when the value differs. pcall: an unknown CVar must not break the session switch.
 -- Camera Following Style: the touch feel writes "never" (Config.wtf, feelCamera) so the camera only turns on a drag; with a pad
 -- the left stick should swing it in behind the character like Blizzard's controller default ("smart": only while moving).
 local function setFollow()
@@ -96,7 +98,12 @@ local function setFollow()
 	if tostring(have) ~= want then setRuntime("cameraSmoothStyle", want) end
 end
 
-local function setStyle()
+-- A style written after FWT_READY leaves this load's UI built for the other style (the gamepad UI comes up tainted), so it asks
+-- for a reload (ns.styleWritten). Plain SetCVar, not temp: the reload must find the new value, or it would write and ask again.
+-- The app rewrites Config.wtf for the mode at every launch, so a saved value never outlives the session.
+local styleReady
+
+local function setStyle(live)
 	if not GetCVar then return end
 
 	local mouse = mkb()
@@ -105,24 +112,38 @@ local function setStyle()
 	local types = Enum and Enum.InputDeviceInterfaceType
 	local want = tostring(mouse and (types and types.Mkb or 0) or (types and types.Gamepad or 1))
 	local have = GetCVar("InputDeviceInterfaceStyle")
-	if tostring(have) ~= want then setRuntime("InputDeviceInterfaceStyle", want) end
+	if tostring(have) == want then return end
+
+	pcall(SetCVar, "InputDeviceInterfaceStyle", want)
+	if not live then return end
+
+	ns.styleWritten = true
+	ns.UpdateReload()
 end
 
 ns.Listen("PLAYER_LOGIN", bind)
 ns.Listen("FWT_SETTING", function(key) if key == "touch" then bind() end end)
 
 ns.Listen("FWT_ENABLED", function(on)
-	ns.AfterCombat("secure", function()
-		ns.Secure:SetAttribute("session", on and 1 or 0)
-		ns.Secure:SetShown(on)
-	end)
-	ns.AfterCombat("style", setStyle)
+	-- ns.Secure is ForeverGo_Touch's.
+	if ns.Secure then
+		ns.AfterCombat("secure", function()
+			ns.Secure:SetAttribute("session", on and 1 or 0)
+			ns.Secure:SetShown(on)
+		end)
+	end
+	local live = styleReady
+	ns.AfterCombat("style", function() setStyle(live) end)
 	ns.AfterCombat("follow", setFollow)
 end)
 
--- Before Wheel.lua / Hud.lua load: the restored mode is already on, and a CVar that already matches is not written. Never in
--- combat (a /reload mid-fight): FWT_ENABLED's AfterCombat applies it.
-if not InCombatLockdown() then setStyle(); setFollow() end
+-- Once saved variables are in (FWT_READY): the mode is known only then, and a style written from a wrong guess reloads the UI on
+-- this client. A CVar that already matches is not written. In combat (a /reload mid-fight) it waits.
+ns.Listen("FWT_READY", function()
+	styleReady = true
+	ns.AfterCombat("style", function() setStyle(false) end)
+	ns.AfterCombat("follow", setFollow)
+end)
 
 -- The client is closing: the player's own CVars go back, so the account copy it uploads holds theirs, not the touch feel the app wrote
 -- into Config.wtf. Not PLAYER_LOGOUT: a /reload fires that too and then plays on with these values. closingClient is false on /reload

@@ -226,13 +226,16 @@ function W.SetEntry(set, i, entry)
 	fire("FWT_WHEEL", set, i)
 	return true
 end
-assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/Slotless.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/Slotless.lua"))("ForeverGo", ns)
 for i, b in ipairs(wheelButtons) do
 	b.fgOnSet = function(_, entry) W.SetEntry(1, i, entry) end
 	b.scripts.OnReceiveDrag = ns.Slotless.Receive
 end
-assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/Actions.lua"))("ForeverGo", ns)
-assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/Spellbook.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/Actions.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/Spellbook.lua"))("ForeverGo", ns)
 local Actions, Book = ns.Actions, ns.Book
 local L = Book.L
 

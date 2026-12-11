@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- Touch-friendly CVars (soft targeting, camera, auto loot, nameplates, tutorials) are written into Config.wtf by the app
 -- before launch (TouchCVars), never set here: a CVar set from addon Lua taints every Blizzard read of it.

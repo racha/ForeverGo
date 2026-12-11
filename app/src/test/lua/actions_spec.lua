@@ -119,7 +119,10 @@ local ns = {
 }
 local function fire(e, ...) for _, fn in ipairs(listeners[e] or {}) do fn(...) end end
 
-assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/Actions.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+
+ForeverGoUI = ns
+assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/Actions.lua"))("ForeverGo", ns)
 local api = ns.Actions
 
 -- Sources ------------------------------------------------------------------------------------------------------------------

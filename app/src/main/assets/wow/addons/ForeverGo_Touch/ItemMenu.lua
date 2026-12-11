@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- Double-tap on an item button opens Blizzard's own context menu (MenuUtil.CreateContextMenu) with the actions that
 -- need Shift/Ctrl on a PC. Tap and hold stay untouched: we only post-hook the buttons' Blizzard click handlers, we

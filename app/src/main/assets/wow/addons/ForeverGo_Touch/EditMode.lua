@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- In-game HUD Edit Mode over ns.Elements(): grid, drag to move, scale, hide, Reset Position, Undo / Cancel / Save / Exit,
 -- one layout per character, a draft when combat starts. Knows nothing about modules: every element is a ns.Element def.
 -- Patterns: Blizzard_EditMode (EditModeGridMixin lines from the centre, EditModeSystemSelectionLayout nine-slice kits

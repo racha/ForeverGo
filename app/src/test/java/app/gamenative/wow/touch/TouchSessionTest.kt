@@ -5,12 +5,17 @@ import android.view.KeyEvent
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TouchSessionTest {
-    private fun beacon(session: Boolean, typing: Boolean = false) = BeaconState((if (session) 1 else 0) or (if (typing) 1 shl 3 else 0))
+    private fun beacon(session: Boolean, typing: Boolean = false, reload: Boolean = false, edit: Boolean = false, hub: Boolean = false) =
+        BeaconState(
+            (if (session) 1 else 0) or (if (typing) 1 shl 3 else 0) or (if (edit) 1 shl 4 else 0) or (if (hub) 1 shl 20 else 0) or
+                (if (reload) 1 shl 24 else 0),
+        )
 
     private fun reducer() = SessionReducer(0).also { it.onPads(0, 0) }
 
@@ -84,6 +89,41 @@ class TouchSessionTest {
         assertEquals(Control.SESSION_PAD, r.tick(300, beacon(true)).send)
         assertNull(r.tick(600, beacon(false)).send)
         assertNull(r.tick(5000, beacon(false)).send)
+    }
+
+    @Test fun reloadOnlyWhenTheAddonAsks() {
+        val r = reducer()
+        r.onUiMode(UiMode.PAD, 0)
+        assertNull("a pad ack alone: no reload", r.tick(300, beacon(false)).send)
+        assertNull("typing waits", r.tick(400, beacon(false, typing = true, reload = true)).send)
+        assertEquals("the old mode's beacon gets the mode again, not a reload", Control.SESSION_PAD, r.tick(500, beacon(true, reload = true)).send)
+        assertEquals(Control.RELOAD, r.tick(600, beacon(false, reload = true)).send)
+        assertNull("once per 5 s", r.tick(5599, beacon(false, reload = true)).send)
+        assertEquals(Control.RELOAD, r.tick(5600, beacon(false, reload = true)).send)
+        assertNull(r.tick(9000, beacon(false)).send)
+        r.onUiMode(UiMode.TOUCH, 10000)
+        assertNull(r.tick(10100, beacon(true)).send)
+        assertEquals("touch asks too (back from the pad)", Control.RELOAD, r.tick(10700, beacon(true, reload = true)).send)
+    }
+
+    @Test fun reloadWaitsForEditModeAndHub() {
+        val r = reducer()
+        r.onUiMode(UiMode.PAD, 0)
+        assertNull("Edit Mode open holds it", r.tick(300, beacon(false, reload = true, edit = true)).send)
+        assertNull("the hub open holds it", r.tick(400, beacon(false, reload = true, hub = true)).send)
+        assertEquals("both closed: reload at once", Control.RELOAD, r.tick(500, beacon(false, reload = true)).send)
+    }
+
+    @Test fun aSteadyBeaconStaysFreshWhileSampled() {
+        // BeaconReader delivers changes only: a reload request that never changes keeps beaconAt at 600.
+        val r = reducer()
+        r.onUiMode(UiMode.PAD, 0)
+        val asks = beacon(false, reload = true)
+        assertEquals(Control.RELOAD, r.tick(600, freshBeacon(asks, 600, 600, 600)).send)
+        assertNull(r.tick(3000, freshBeacon(asks, 600, 3000, 3000)).send)
+        assertEquals("the gap ends while still sampled: asks again", Control.RELOAD, r.tick(5600, freshBeacon(asks, 600, 5600, 5600)).send)
+        assertNull("no sample for 1.5 s: stale", freshBeacon(asks, 600, 5600, 7101))
+        assertNotNull(freshBeacon(asks, 7000, 5600, 7101))
     }
 
     @Test fun noBeaconSendsOnceAfterFiveSeconds() {
@@ -200,11 +240,11 @@ class TouchSessionTest {
         assertEquals(SessionMode.PAD, r.mode)
     }
 
-    @Test fun cursorLayerHidesOnlyForController() {
+    @Test fun cursorLayerStaysInEveryMode() {
         listOf(BeaconState(0), null).forEach { b ->
             assertTrue(WowTouchLayer.shown("cursor", SessionMode.TOUCH, b, padVoice = false))
             assertTrue(WowTouchLayer.shown("cursor", SessionMode.DESKTOP, b, padVoice = false))
-            assertFalse(WowTouchLayer.shown("cursor", SessionMode.PAD, b, padVoice = true))
+            assertTrue(WowTouchLayer.shown("cursor", SessionMode.PAD, b, padVoice = false))
         }
     }
 

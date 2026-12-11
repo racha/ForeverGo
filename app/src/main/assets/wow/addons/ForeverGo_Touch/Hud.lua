@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- The touch HUD over Blizzard's own frames. Positions come from ns.HudRects() and the player's moves in our Edit Mode
 -- (ForeverGoCharDB.layout, ids "blz:*"); Blizzard's Edit Mode layouts are never written, created or switched: they sync to
 -- the player's PC. Settings only a layout holds (aura rows, party style, frame sizes) stay whatever the active layout says.

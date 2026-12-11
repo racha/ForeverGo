@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- Quick buttons (real action buttons, per character), pet cluster, stance row, Menu and Bags buttons and the menu rail, and
 -- the Blizzard icons drawn under the Android Jump / Use / mic keys. Every control is registered as an ns.Element (EditMode
 -- moves them); Menu, Bags, the stance row, Jump and the mic are linked to the wheel cluster (ns.Link). Every round button

@@ -38,6 +38,7 @@ class SessionReducer(private val attachedAt: Long) {
     private var seeded = false
     private var mismatchAt = -1L
     private var defer = false
+    private var lastReload = -1L
 
     private fun wanted() = sessionMode(uiMode, handoff, pads)
 
@@ -101,7 +102,14 @@ class SessionReducer(private val attachedAt: Long) {
         if (beacon.session == touch) {
             mismatchAt = -1L
             defer = false
-            return SessionStep()
+            // The addon asks (beacon reload bit) when its loaded mode addon is not this mode's: touch code taints Blizzard's gamepad
+            // UI, so only a reload into ForeverGo_Controller gives clean face buttons. Also after its voice button Edit Mode saves.
+            // The gap stops a bit that stays set from reloading in a loop. Typing, an open Edit Mode or the hub hold it: a reload
+            // would drop the text or the unsaved drafts.
+            if (!beacon.reload || beacon.typing || beacon.edit || beacon.hub) return SessionStep()
+            if (lastReload >= 0 && now - lastReload < RELOAD_GAP_MS) return SessionStep()
+            lastReload = now
+            return SessionStep(send = Control.RELOAD)
         }
         if (mismatchAt < 0) mismatchAt = now
         // A chord while typing would land in the edit box. The first tick after it clears sends at once.
@@ -121,6 +129,7 @@ class SessionReducer(private val attachedAt: Long) {
         const val BLIND_RESEND_MS = 5000L
         const val FAST_RESEND_MS = 300L
         const val FAST_WINDOW_MS = 3000L
+        const val RELOAD_GAP_MS = 5000L
     }
 }
 
@@ -190,12 +199,20 @@ class SaveOnStop(private val startedAt: Long, beacon: BeaconState?) {
     fun done(now: Long, beacon: BeaconState?) = send == null || beacon?.dirty != true || now - startedAt >= TouchSpec.SAVE_WAIT_MS
 }
 
+private const val BEACON_STALE_MS = 1500L
+
+/**
+ * [beacon] while the game still paints it. BeaconReader hands over changes only, so [beaconAt] stops moving on a steady beacon
+ * (a reload request that waits out the reducer's gap); [sampleAt] is its last valid sample, changed or not.
+ */
+internal fun freshBeacon(beacon: BeaconState?, beaconAt: Long, sampleAt: Long, now: Long) =
+    beacon.takeIf { now - maxOf(beaconAt, sampleAt) <= BEACON_STALE_MS }
+
 /** Wanted session mode, last beacon and the Back rule. Main thread only. */
 object TouchSession {
     private const val TICK_MS = 200L
     /** Debug log tag: state changes only, never per frame. The report zip carries them (logcat). */
     const val TAG = "FGo"
-    private const val BEACON_STALE_MS = 1500L
 
     var mode = SessionMode.TOUCH
         private set
@@ -233,7 +250,7 @@ object TouchSession {
             val now = SystemClock.uptimeMillis()
             apply(current.onUiMode(TouchSettings.uiMode(ctx), now))
             apply(current.onHandoffSetting(TouchSettings.bool(ctx, TouchOption.PAD_HANDOFF), now))
-            val fresh = beacon.takeIf { now - beaconAt <= BEACON_STALE_MS }
+            val fresh = freshBeacon(beacon, beaconAt, BeaconReader.sampleAt, now)
             apply(current.tick(now, fresh))
             if (mode == SessionMode.TOUCH && replug.due(fresh?.noPad == true, now)) sink?.replugPad("auto")
             handler.postDelayed(this, TICK_MS)

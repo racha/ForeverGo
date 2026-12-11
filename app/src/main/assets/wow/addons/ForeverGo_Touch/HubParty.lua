@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- Party page: the party and raid frames' size, from our own storage (ns.HudGroupScale, per character). Their style, width and
 -- border stay whatever the active Blizzard Edit Mode layout says.

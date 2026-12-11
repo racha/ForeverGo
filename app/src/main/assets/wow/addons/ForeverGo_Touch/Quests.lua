@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- ForeverGo quest box: the watched quests in Blizzard's tracker fonts, colours and art, inside the HUD tracker rect. With
 -- questBox on, Hud.lua parks ObjectiveTrackerFrame and calls ns.Quests.Place(rect) instead of clipping the Blizzard tracker.
 -- The box holds secure quest-item buttons, which makes it and its scroll frame protected: Show/Hide/SetPoint/SetScale run out

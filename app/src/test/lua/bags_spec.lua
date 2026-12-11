@@ -2,6 +2,7 @@ dofile("app/src/test/lua/guard.lua")
 unpack = unpack or table.unpack
 -- Run from the repo root: /opt/homebrew/bin/lua app/src/test/lua/bags_spec.lua
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local function newFrame(w, h)
 	local f = { w = w, h = h, scale = 1, points = {}, protected = false, visible = true, scripts = {} }
@@ -50,9 +51,11 @@ local hook
 function hooksecurefunc(_, fn) hook = fn end
 
 local ns = {}
-local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or DIR) .. name))("ForeverGo", ns) end
+-- Core files from ForeverGo/, touch files from ForeverGo_Touch/.
+local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or io.open(TOUCH .. name) and TOUCH or DIR) .. name))("ForeverGo", ns) end
 load("Settings.lua")
 load("Core.lua")
+load("TouchCore.lua")
 load("Bags.lua")
 ForeverGoDB = nil
 ns.Fire("ADDON_LOADED", "ForeverGo")

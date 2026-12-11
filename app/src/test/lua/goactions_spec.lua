@@ -75,7 +75,8 @@ function ns.Spellbook()
 	if book and book:IsShown() then return book end
 end
 
-local chunk = assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/GoActions.lua"))
+local chunk = assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/GoActions.lua"))
+ForeverGoUI = ns
 chunk("ForeverGo", ns)
 local api = ns.GoActions
 

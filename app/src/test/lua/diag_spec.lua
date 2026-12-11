@@ -2,6 +2,7 @@
 -- Blocked-action and Edit Mode layout diagnostics. Read-only: C_EditMode.GetLayouts only.
 dofile("app/src/test/lua/guard.lua")
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local clock, combat, cvars = 5000, false, { InputDeviceInterfaceStyle = "0" }
 local calls, boom = {}, false
@@ -49,6 +50,8 @@ local ns = {}
 assert(loadfile("app/src/test/lua/Settings.lua"))("ForeverGo", ns)
 assert(loadfile(DIR .. "Core.lua"))("ForeverGo", ns)
 assert(ns.app, "core loaded")
+-- The layout diag is ForeverGo_Touch's; the blocked log stays in the core.
+assert(loadfile(TOUCH .. "TouchCore.lua"))()
 SlashCmdList = {}
 assert(loadfile(DIR .. "Options.lua"))("ForeverGo", ns)
 
@@ -178,7 +181,7 @@ end
 assert(has("blocked: none") and has("layout: none"), "status empty diag")
 onlyReads()
 
-local hudFile = assert(io.open(DIR .. "Hud.lua"))
+local hudFile = assert(io.open(TOUCH .. "Hud.lua"))
 local hud = hudFile:read("*a")
 hudFile:close()
 assert(not hud:find("imported on fresh installs", 1, true), "export comment")

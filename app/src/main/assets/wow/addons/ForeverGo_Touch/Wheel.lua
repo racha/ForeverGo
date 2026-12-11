@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- Spellwheel "1·5·7": a context button bottom-right, an inner arc of 5 and an outer arc of 7 slot-free action buttons
 -- (Slotless.lua: secure attributes from our own entries, ActionButtonTemplate's art and effects), 4 looping quarter pages.
 -- Each page shows one stored set (ns.char.wheelSets, see Wheel actions); the page snippet copies its attributes onto the 12

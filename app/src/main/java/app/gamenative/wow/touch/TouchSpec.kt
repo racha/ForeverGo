@@ -49,7 +49,8 @@ private fun cs(key: XKeycode) = Chord(listOf(XKeycode.KEY_CTRL_L, XKeycode.KEY_S
 object TouchSpec {
     const val ADDON_FOLDER = "ForeverGo"
     const val OLD_ADDON_FOLDER = "ForeverywhereTouch"   // the addon's name before ForeverGo
-    const val ADDON_ASSET_DIR = "wow/addons/ForeverGo"   // under assets/
+    // The core (ADDON_FOLDER: Settings.lua, heartbeat, SavedVariables) loads one of the other two per mode (Core.lua loadMode).
+    val ADDON_FOLDERS = listOf(ADDON_FOLDER, "ForeverGo_Touch", "ForeverGo_Controller")
     // key timing
     const val TAP_HOLD_MS = 60L
     const val MOD_LEAD_MS = 0L          // raise to 30 if modified chords misfire on device

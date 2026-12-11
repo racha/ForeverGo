@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- Slot-free action buttons: a SecureActionButtonTemplate button driven by attributes set from our own entry, never an action
 -- slot, so nothing the desktop or controller bars hold can show up on ours, and ours never land on theirs.
 -- entry (plain, serialisable): { kind = "spell" | "item" | "macro", id = spell ID | item ID | macro name, name = spell name,

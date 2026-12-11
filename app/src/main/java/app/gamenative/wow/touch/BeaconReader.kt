@@ -20,7 +20,7 @@ object BeaconReader {
     private const val WHITE_SUM = 384
     private const val CHANNEL_ON = 127
 
-    // Never a valid value: cell masks use 30 bits, payloads 24.
+    // Never a valid value: cell masks use 31 bits, payloads 25.
     internal const val NONE = -1
 
     /** uptimeMillis of the last valid sample, changed or not. TouchSession.beaconAt only moves on a change. */

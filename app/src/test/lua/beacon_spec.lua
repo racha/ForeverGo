@@ -1,5 +1,5 @@
 -- Run: /opt/homebrew/bin/lua app/src/test/lua/beacon_spec.lua (from the repo root). Stubs only the WoW API Beacon.lua touches.
--- Checks the painted 30-cell strip against iteration2.md 4.6, decoding it the way BeaconCodec does.
+-- Checks the painted 31-cell strip against iteration2.md 4.6, decoding it the way BeaconCodec does.
 dofile("app/src/test/lua/guard.lua")
 
 local settings = { touch = true, beacon = true }
@@ -60,7 +60,8 @@ function _G.GetCursorInfo() return live.cursor end
 function _G.GetMouseFoci() return live.foci or {} end
 function _G.GetCurrentKeyBoardFocus() return live.keyFocus end
 _G.InputUtil = { IsGamepadUIEnabled = function() return live.gamepad or false end }
--- A post-hook on a table, as the client does it; Beacon hooks only ns.Hub here (no chat or Edit Mode globals are stubbed).
+-- A post-hook on a table, as the client does it. Beacon hooks no Blizzard frame or hub itself; ForeverGo_Touch hooks ns.Hub with
+-- ns.BeaconRefresh (TouchCore.lua), done here the same way.
 function _G.hooksecurefunc(t, name, fn)
 	local orig = t[name]
 	t[name] = function(...)
@@ -95,37 +96,39 @@ local function fire(event, ...) for _, fn in ipairs(handlers[event] or {}) do fn
 
 assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/Beacon.lua"))("ForeverGo", ns)
 fire("PLAYER_LOGIN")
+hooksecurefunc(ns.Hub, "Open", ns.BeaconRefresh)
+hooksecurefunc(ns.Hub, "Close", ns.BeaconRefresh)
 assert(beaconFrame == frames[1], "beacon frame is the first frame created")
 local sampler = frames[3]
 assert(stripFrame == frames[2] and sampler.name == nil, "v2 strip, then the sampler")
 
 local px = 768 / 1080
-assert(#beaconFrame.textures == 30, "30 cells")
-assert(math.abs(beaconFrame.w - 120 * px) < 1e-9, "strip is 120 physical px wide")
-assert(math.abs(beaconFrame.textures[30].x - 116 * px) < 1e-9, "last cell sits at 116 px")
+assert(#beaconFrame.textures == 31, "31 cells")
+assert(math.abs(beaconFrame.w - 124 * px) < 1e-9, "strip is 124 physical px wide")
+assert(math.abs(beaconFrame.textures[31].x - 120 * px) < 1e-9, "last cell sits at 120 px")
 
 -- Expected payload string for the bit positions that are on (payload bit n = character n + 1).
 local function expect(on)
 	local s = {}
-	for n = 1, 24 do s[n] = "0" end
+	for n = 1, 25 do s[n] = "0" end
 	for _, bit in ipairs(on) do s[bit + 1] = "1" end
 
 	return table.concat(s)
 end
 
--- Mirrors BeaconCodec.decode: sync 1011 in cells 0-3, end 1 in cell 29, even parity over cells 4-27 stored in cell 28.
+-- Mirrors BeaconCodec.decode: sync 1011 in cells 0-3, end 1 in cell 30, even parity over cells 4-28 stored in cell 29.
 local function decode()
 	local values = {}
-	for i = 1, 30 do values[i] = beaconFrame.textures[i].v end
+	for i = 1, 31 do values[i] = beaconFrame.textures[i].v end
 	assert(table.concat(values, "", 1, 4) == "1011", "sync")
-	assert(values[30] == 1, "end cell")
+	assert(values[31] == 1, "end cell")
 
 	local ones, payload = 0, {}
-	for i = 5, 28 do
+	for i = 5, 29 do
 		ones = ones + values[i]
 		table.insert(payload, values[i])
 	end
-	assert((ones % 2 == 1) == (values[29] == 1), "parity")
+	assert((ones % 2 == 1) == (values[30] == 1), "parity")
 
 	return table.concat(payload)
 end
@@ -257,8 +260,8 @@ check("cursor gone", { 0, 17, 18 })
 screenHeight = 1440
 fire("FWT_SCREEN")
 local px2 = 768 / 1440
-assert(counts("points") == points + 30, "FWT_SCREEN re-anchors every cell once")
-assert(math.abs(beaconFrame.w - 120 * px2) < 1e-9 and math.abs(beaconFrame.textures[30].x - 116 * px2) < 1e-9, "strip resized to the new pixel")
+assert(counts("points") == points + 31, "FWT_SCREEN re-anchors every cell once")
+assert(math.abs(beaconFrame.w - 124 * px2) < 1e-9 and math.abs(beaconFrame.textures[31].x - 120 * px2) < 1e-9, "strip resized to the new pixel")
 assert(decode() == expect({ 0, 17, 18 }), "bits unchanged by a screen change")
 
 -- Hub open (bit 20): Open and Close repaint on their own. On the left its right edge (416 of 1664 -> DOCKR 16, bit 11)
@@ -361,7 +364,7 @@ end
 local function u16(p, at) return (p[at] * 256 + p[at + 1]) / 65535 end
 
 assert(#stripFrame.textures == 48, "48 strip cells")
-assert(math.abs(stripFrame.x - 120 * 768 / 1440) < 1e-9 and math.abs(stripFrame.w - 192 * 768 / 1440) < 1e-9, "strip: 192 px right after the 120 px of v1")
+assert(math.abs(stripFrame.x - 124 * 768 / 1440) < 1e-9 and math.abs(stripFrame.w - 192 * 768 / 1440) < 1e-9, "strip: 192 px right after the 124 px of v1")
 
 -- A corrupted cell is rejected by the checksum, for every cell of the frame.
 reset({})
@@ -434,5 +437,13 @@ assert(not stripFrame.shown, "strip hidden when beacon off")
 settings.beacon = true
 fire("FWT_SETTING", "beacon")
 assert(stripFrame.shown, "strip shown again")
+
+-- Bit 24: the core wants a reload (another mode's addon, or the voice button's Edit Mode saved).
+ns.reloadWanted = true
+fire("FWT_ENABLED")
+assert(decode():sub(25, 25) == "1", "reload wanted sets bit 24")
+ns.reloadWanted = nil
+fire("FWT_ENABLED")
+assert(decode():sub(25, 25) == "0", "no reload wanted clears bit 24")
 
 print("beacon_spec: ok")

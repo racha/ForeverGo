@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- The hub's Buttons page (design §2.4): every button by cluster (Spellwheel cluster, quick buttons, pet ring). Tapping one opens
 -- its card at the top: size (its element scale), visible, and what it does. Quick buttons change their action and can be removed;

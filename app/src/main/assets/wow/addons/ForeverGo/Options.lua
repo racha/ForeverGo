@@ -1,14 +1,10 @@
 local _, ns = ...
 if not ns.app then return end
 
--- /ftui (/forevergo, /fgo) and the Options > AddOns page, which opens the settings hub (Hub.lua). The Options page stays a canvas of
--- our own frames, never a vertical-layout category: Options' search reads every setting initializer and tainted on ours (FCT).
+-- /ftui (/forevergo, /fgo). The Options > AddOns page and `open` are touch only (ForeverGo_Touch/TouchCore.lua).
 -- ns.OPTION_ROWS: every key in ns.DEFAULTS with its label and kind (check, or slider with min/max/step), for the hub pages.
 
-local HEADER = "Touch-friendly settings for ForeverGo. They open in their own window beside the game."
-local CATEGORY_NAME = "ForeverGo"
 local DUMP_SYSTEMS = { "MinimapCluster", "ObjectiveTrackerFrame", "BuffFrame", "DebuffFrame", "ChatFrame1", "MicroMenuContainer", "BagsBar" }
-local OPEN_NAMES = "character, spells, map, bags, menu, settings, social, collections, group"
 
 local function check(key, label) return { key = key, label = label, kind = "check" } end
 local function slider(key, label, min, max, step) return { key = key, label = label, kind = "slider", min = min, max = max, step = step } end
@@ -118,10 +114,10 @@ end
 local function beaconString()
 	local bits = ns.BeaconBits and ns.BeaconBits()
 	if type(bits) == "string" then return bits end
-	if type(bits) ~= "table" then return string.rep("-", 24) end
+	if type(bits) ~= "table" then return string.rep("-", 25) end
 
 	local out = {}
-	for i = 1, 24 do out[i] = bits[i] and bits[i] ~= 0 and "1" or "0" end
+	for i = 1, 25 do out[i] = bits[i] and bits[i] ~= 0 and "1" or "0" end
 
 	return table.concat(out)
 end
@@ -142,10 +138,11 @@ end
 
 local function status()
 	for _, line in ipairs(ns.Status()) do say(line) end
-	local dock = ns.Dock()
 	local w, h = ns.Screen()
 	say(string.format("touch %s  addonUi %s  dockLeft %s  stamp %s", tostring(ns.Get("touch")), tostring(ns.Get("addonUi")), tostring(ns.On("dockLeft")), tostring(ns.app.stamp)))
-	say(string.format("screen %.0f x %.0f  dock L %.0f R %.0f T %.0f topWide %.0f narrowR %.0f B %.0f", w, h, dock.left, dock.right, dock.top, dock.topWide, dock.narrowRight, dock.bottom))
+	-- ns.Dock lives in ForeverGo_Touch.
+	local dock = ns.Dock and ns.Dock()
+	if dock then say(string.format("screen %.0f x %.0f  dock L %.0f R %.0f T %.0f topWide %.0f narrowR %.0f B %.0f", w, h, dock.left, dock.right, dock.top, dock.topWide, dock.narrowRight, dock.bottom)) end
 	say(string.format("windowScale %s  panelRight %s", tostring(ns.Get("windowScale")), tostring(ns.PanelRight())))
 	say(string.format("session %s  page %s  beacon %s", tostring(ns.Session()), tostring(ns.char and ns.char.page or "-"), beaconString()))
 	local db = ns.db
@@ -162,35 +159,6 @@ local function pad()
 		tostring(api.IsEnabled and api.IsEnabled()), tostring(GetCVar("GamePadEnable"))))
 end
 
-local function shownFirst(name, open)
-	local frame = _G[name]
-	if frame and frame:IsShown() then return end
-
-	open()
-end
-
--- Show-only openers: a second `open` of the same window leaves it open so a dump can follow.
-local OPENERS = {
-	character = function() ToggleCharacter("PaperDollFrame", true) end,
-	spells = function() shownFirst("PlayerSpellsFrame", PlayerSpellsUtil.OpenToSpellBookTab) end,
-	map = function() shownFirst("WorldMapFrame", ToggleWorldMap) end,
-	bags = function() OpenAllBags() end,
-	menu = function() shownFirst("GameMenuFrame", GameMenuFrame_Show or ToggleGameMenu) end,
-	settings = function() shownFirst("SettingsPanel", function() SettingsPanel:Open() end) end,
-	social = function() shownFirst("FriendsFrame", ToggleFriendsFrame) end,
-	collections = function() shownFirst("CollectionsJournal", ToggleCollectionsJournal) end,
-	group = function() shownFirst("PVEFrame", ToggleLFDParentFrame) end,
-}
-
-local function open(what)
-	local opener = OPENERS[what or ""]
-	if not opener then return say("open <" .. OPEN_NAMES .. ">") end
-	if InCombatLockdown() then return say("not in combat") end
-
-	local ok, err = pcall(opener)
-	if not ok then say("open " .. what .. " failed: " .. tostring(err)) end
-end
-
 local function setScale(arg)
 	local value = tonumber(arg)
 	if not value then return say("scale <1.0-2.4>") end
@@ -201,7 +169,11 @@ end
 
 local function handle(input)
 	local cmd, rest = (input or ""):lower():match("^%s*(%S*)%s*(.-)%s*$")
-	if cmd == "" then return ns.Hub.Open() end
+	if cmd == "" then
+		if ns.Hub then return ns.Hub.Open() end
+
+		return say("ForeverGo settings are in touch mode. /fgo edit moves the voice button.")
+	end
 	if cmd == "on" or cmd == "off" then
 		ns.SetSessionOff(cmd == "off")
 		return say(cmd == "off" and "off until /ftui on or reload" or "on")
@@ -209,65 +181,31 @@ local function handle(input)
 	if cmd == "scale" then return setScale(rest) end
 	if cmd == "pad" then return pad() end
 	if cmd == "status" then return status() end
-	if cmd == "open" then return open(rest) end
+	if cmd == "open" then
+		if not ns.OpenWindow then return say("open is in touch mode") end
+
+		return ns.OpenWindow(rest)
+	end
 	if cmd == "dump" then return dump() end
 	if cmd == "hud" then
 		for _, line in ipairs(ns.HudReport and ns.HudReport() or { "hud is not loaded" }) do say(line) end
 		return
 	end
 	if cmd == "edit" then
-		if not (ns.EditMode and ns.EditMode.Toggle) then return say("edit mode is not loaded") end
+		local edit = ns.EditMode or ns.PadEdit
+		if not (edit and edit.Toggle) then return say("edit mode is not loaded") end
 
-		return ns.EditMode.Toggle()
+		return edit.Toggle()
 	end
 	if cmd == "diag" and rest == "clear" then
 		if ns.db then ns.db.blocked, ns.db.layoutDiag = nil, nil end
 		return say("diag cleared")
 	end
 
-	say("/ftui [on|off|scale <n>|status|pad|open <" .. OPEN_NAMES .. ">|dump|hud|edit|diag clear]")
+	say("/ftui [on|off|scale <n>|status|pad|open <window>|dump|hud|edit|diag clear]")
 end
 
 SLASH_FTUI1 = "/ftui"
 SLASH_FTUI2 = "/forevergo"
 SLASH_FTUI3 = "/fgo"
 SlashCmdList.FTUI = handle
-
-local function buildPage()
-	local page = CreateFrame("Frame")
-	page.name = CATEGORY_NAME
-
-	local title = page:CreateFontString(nil, "ARTWORK", "GameFontNormalHuge")
-	title:SetPoint("TOPLEFT", 16, -16)
-	title:SetText(CATEGORY_NAME)
-
-	local hint = page:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-	hint:SetPoint("TOPLEFT", 16, -48)
-	hint:SetWidth(560)
-	hint:SetJustifyH("LEFT")
-	hint:SetText(HEADER)
-
-	local open = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
-	open:SetPoint("TOPLEFT", 16, -80)
-	open:SetSize(240, 40)
-	open:SetText("Open ForeverGo settings")
-	open:SetScript("OnClick", function() ns.Hub.Open() end)
-
-	return page
-end
-
-local registered = false
-
-local function register()
-	if registered or InCombatLockdown() then return end
-	if not (Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory) then return end
-
-	local ok, page = pcall(buildPage)
-	if not ok then return ns.Print("options page failed: " .. tostring(page)) end
-
-	registered = true
-	Settings.RegisterAddOnCategory(Settings.RegisterCanvasLayoutCategory(page, page.name))
-end
-
-ns.Listen("PLAYER_LOGIN", register)
-ns.Listen("PLAYER_REGEN_ENABLED", register)

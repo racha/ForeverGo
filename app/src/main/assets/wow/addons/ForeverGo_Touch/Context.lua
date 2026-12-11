@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- The Spellwheel's main button icon, as the crossbar's X / Square button picks it (Blizzard_GamepadActionBars
 -- MainActionBarFrame.lua interactActions / ResolveNonBindableInteract / UpdateInteractIcons / RefreshAttackFlash): the first
 -- row that holds wins. Only the icon, the red attack flash and the kind change here (textures, so in combat too); the tap

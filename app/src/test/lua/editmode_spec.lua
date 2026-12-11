@@ -1,6 +1,7 @@
 -- Run from the repo root: lua app/src/test/lua/editmode_spec.lua
 dofile("app/src/test/lua/guard.lua")
 local ADDON = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 local W, H = 1664, 768
 
 local stub
@@ -82,7 +83,10 @@ ns.Link = {
 	Offset = function(l, t, w, h) local cx, cy = mainCentre() return l + w / 2 - cx, cy - t - h / 2 end,
 }
 
-assert(loadfile(ADDON .. "EditMode.lua"))("x", ns)
+ForeverGoUI = ns
+
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "EditMode.lua"))("x", ns)
 local EM = ns.EditMode
 
 -- Geometry: nearest of 9 anchors and the plain rule for x, y toward the centre.
@@ -504,7 +508,8 @@ local grid, added = { slot = 32, gap = 6 }, 0
 ns.Hub.AddPage = function(id, spec) page = { id = id, spec = spec } end
 ns.Buttons = { QuickGrid = function() return { slot = grid.slot, gap = grid.gap } end, SetQuickGrid = function(k, v) grid[k] = v end }
 ns.AddQuick = function() added = added + 1 end
-assert(loadfile(ADDON .. "HubLayout.lua"))("x", ns)
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "HubLayout.lua"))("x", ns)
 assert(page.id == "layout" and page.spec.order == 10 and page.spec.icon == "Interface\\AddOns\\ForeverGo\\Art\\tab_layout")
 page.content = frame()
 page.content.GetParent = function() return frame() end

@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- ForeverGo's touch spellbook (design C · Ledger): our own frame ForeverGoBook, a tall panel on the far left edge, drawn at the
 -- hub's 0.8. Native square side tabs on the book's right edge switch pages: Spellbook (every spec's class spells under a
 -- header per skill line; the default), General (Attack, racials), Professions, Items, Mounts & toys (only with the journals),

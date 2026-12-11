@@ -3,6 +3,7 @@
 -- restricted code. The snippets run here against fake frame handles, as SecureHandlerStateTemplate would run them.
 dofile("app/src/test/lua/guard.lua")
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local lockdown, drivers = false, {}
 
@@ -40,10 +41,12 @@ UIParent.GetHeight = function() return 768 end
 UIParent.GetWidth = function() return 1664 end
 
 local ns = {}
-local function load_(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or DIR) .. name))("ForeverGo", ns) end
+-- Core files from ForeverGo/, touch files from ForeverGo_Touch/.
+local function load_(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or io.open(TOUCH .. name) and TOUCH or DIR) .. name))("ForeverGo", ns) end
 ForeverGoAppSettings = nil
 load_("Settings.lua")
 load_("Core.lua")
+load_("TouchCore.lua")
 
 local secure = ns.Secure
 assert(#drivers == 1 and drivers[1].frame == secure and drivers[1].id == "combat" and drivers[1].rule == "[combat] 1; 0", "one [combat] driver on ns.Secure")

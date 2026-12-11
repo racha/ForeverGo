@@ -36,6 +36,12 @@ class VoiceTalkButton(context: Context, private val sink: TouchSink, private val
     private val bubblePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xCC101018.toInt() }
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); textSize = 15f * dp }
     private val rect = RectF()
+    private val discPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xB3000000.toInt() }
+    private val glyphPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); strokeCap = Paint.Cap.ROUND }
+
+    /** ForeverGo_Touch draws the voice button's face; outside touch mode that addon is not loaded, so this view draws its own. */
+    var drawFace = false
+        set(value) { if (field != value) { field = value; invalidate() } }
 
     private var recognizer: SpeechRecognizer? = null
     private var pointerId = -1
@@ -146,7 +152,22 @@ class VoiceTalkButton(context: Context, private val sink: TouchSink, private val
         recognizer = null
     }
 
+    // A dark disc with a microphone: capsule, cradle arc and stand, in fractions of the radius.
+    private fun drawMic(canvas: Canvas) {
+        val (cx, cy, r) = Triple(width / 2f, height / 2f, radius)
+        canvas.drawCircle(cx, cy, r, discPaint)
+        glyphPaint.style = Paint.Style.FILL
+        rect.set(cx - 0.2f * r, cy - 0.55f * r, cx + 0.2f * r, cy + 0.15f * r)
+        canvas.drawRoundRect(rect, 0.2f * r, 0.2f * r, glyphPaint)
+        glyphPaint.style = Paint.Style.STROKE
+        glyphPaint.strokeWidth = 0.09f * r
+        rect.set(cx - 0.36f * r, cy - 0.3f * r, cx + 0.36f * r, cy + 0.32f * r)
+        canvas.drawArc(rect, 0f, 180f, false, glyphPaint)
+        canvas.drawLine(cx, cy + 0.32f * r, cx, cy + 0.55f * r, glyphPaint)
+    }
+
     override fun onDraw(canvas: Canvas) {
+        if (drawFace) drawMic(canvas)
         if (bubbleText.isNotEmpty()) {
             val maxW = 232f * dp
             val shown = textPaint.breakText(bubbleText, false, maxW - 20f * dp, null).let { n -> if (n < bubbleText.length) "…" + bubbleText.takeLast(n - 1) else bubbleText }

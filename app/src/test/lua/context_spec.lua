@@ -3,6 +3,7 @@
 -- attack flash follows melee / auto shot, secret or failed reads fall to the attack icon.
 dofile("app/src/test/lua/guard.lua")
 local ADDON = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local SECRET = setmetatable({}, { __eq = function() error("secret compared") end })
 issecretvalue = function(v) return rawequal(v, SECRET) end
@@ -69,7 +70,10 @@ local ns = {
 function ns.Listen(event, fn) handlers[event] = handlers[event] or {}; table.insert(handlers[event], fn) end
 function ns.Fire(event, ...) fired[#fired + 1] = { event, ... }; for _, fn in ipairs(handlers[event] or {}) do fn(...) end end
 
-assert(loadfile(ADDON .. "Context.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+
+ForeverGoUI = ns
+assert(loadfile(TOUCH .. "Context.lua"))("ForeverGo", ns)
 local C = ns.Context
 
 local function resolve(setup)

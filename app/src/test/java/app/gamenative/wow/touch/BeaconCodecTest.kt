@@ -11,8 +11,8 @@ class BeaconCodecTest {
         val c = BooleanArray(BeaconCodec.CELLS)
         booleanArrayOf(true, false, true, true).copyInto(c)
         for (i in 0 until BeaconCodec.PAYLOAD) c[4 + i] = bits shr i and 1 == 1
-        c[28] = (Integer.bitCount(bits) % 2 == 1) == parityOk
-        c[29] = end
+        c[BeaconCodec.CELLS - 2] = (Integer.bitCount(bits) % 2 == 1) == parityOk
+        c[BeaconCodec.CELLS - 1] = end
 
         return c
     }
@@ -62,5 +62,12 @@ class BeaconCodecTest {
         val dirty = BeaconState(BeaconCodec.decode(cells(1 shl 21))!!)
         assertTrue(dirty.dirty)
         assertFalse(dirty.hub || dirty.window)
+    }
+
+    @Test fun reloadBit() {
+        val reload = BeaconState(BeaconCodec.decode(cells(1 shl 24))!!)
+        assertTrue(reload.reload)
+        assertFalse(reload.dirty || reload.error || reload.session)
+        assertFalse(BeaconState(BeaconCodec.decode(cells(1 shl 23))!!).reload)
     }
 }

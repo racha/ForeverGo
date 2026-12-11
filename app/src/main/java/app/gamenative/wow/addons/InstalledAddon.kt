@@ -1,5 +1,6 @@
 package app.gamenative.wow.addons
 
+import app.gamenative.wow.touch.TouchSpec
 import kotlinx.serialization.Serializable
 
 /** Where an addon came from: a provider id (see `ProviderIds`) plus that provider's project and file ids. */
@@ -32,8 +33,8 @@ data class InstalledAddon(
     val linked: Boolean get() = source?.provider == ProviderIds.CURSEFORGE || source?.provider == ProviderIds.GITHUB
 }
 
-/** Folder TouchAddonInstaller writes (`TouchSpec.ADDON_FOLDER`). Compared without case. */
-internal fun isBundledAddonFolder(name: String) = name.equals("ForeverGo", ignoreCase = true)
+/** Folders TouchAddonInstaller writes (`TouchSpec.ADDON_FOLDERS`), by exact name: a player's own `ForeverGo_Plugin` is theirs. Compared without case. */
+internal fun isBundledAddonFolder(name: String) = TouchSpec.ADDON_FOLDERS.any { it.equals(name, ignoreCase = true) }
 
 /** Provider ids used in [SourceRef.provider] and `AddonProvider.id`. */
 object ProviderIds {

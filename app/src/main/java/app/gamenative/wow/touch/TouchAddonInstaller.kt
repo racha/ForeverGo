@@ -22,20 +22,16 @@ object TouchAddonInstaller {
 
     /** Forever always gets the addon, also in controller mode, so it can drop its bindings and give the HUD layout back. */
     fun sync(context: Context, gameRoot: File, product: WowProduct, touch: Boolean) {
-        val target = File(gameRoot, "${product.flavorDir}/Interface/AddOns/${TouchSpec.ADDON_FOLDER}")
+        val addOns = File(gameRoot, "${product.flavorDir}/Interface/AddOns")
+        val target = File(addOns, TouchSpec.ADDON_FOLDER)
         try {
             // The addon was renamed; both folders would load.
-            File(gameRoot, "${product.flavorDir}/Interface/AddOns/${TouchSpec.OLD_ADDON_FOLDER}").deleteRecursively()
+            File(addOns, TouchSpec.OLD_ADDON_FOLDER).deleteRecursively()
             if (product != WowProduct.FOREVER) {
-                if (target.exists()) target.deleteRecursively()
+                TouchSpec.ADDON_FOLDERS.forEach { File(addOns, it).deleteRecursively() }
                 return
             }
-            val names = context.assets.list(TouchSpec.ADDON_ASSET_DIR)
-            if (names.isNullOrEmpty()) return Timber.w("Touch addon assets missing: ${TouchSpec.ADDON_ASSET_DIR}")
-            target.mkdirs()
-            // Overwritten each launch so an app update ships its addon changes.
-            names.forEach { name -> copyAsset(context, "${TouchSpec.ADDON_ASSET_DIR}/$name", File(target, name)) }
-            target.listFiles()?.filter { it.name !in names }?.forEach { it.deleteRecursively() }
+            installFolders(context, addOns)
             // Key moves and hub settings saved in game first, so Settings.lua carries them and newer in-game changes win.
             val wtf = File(gameRoot, "${product.flavorDir}/WTF")
             renameSavedVariables(File(wtf, "Account"))
@@ -51,6 +47,25 @@ object TouchAddonInstaller {
             if (touch) TouchKeySync.watch(context, wtf) else TouchKeySync.stop()
         } catch (e: Exception) {
             Timber.w(e, "Touch addon sync failed")
+        }
+    }
+
+    /**
+     * Overwritten each launch so an app update ships its addon changes. Settings.lua is written by [sync], into the core only.
+     * A folder missing from the assets is skipped, not the rest: the core must still get Settings.lua and the heartbeat.
+     */
+    internal fun installFolders(context: Context, addOns: File) {
+        for (folder in TouchSpec.ADDON_FOLDERS) {
+            val asset = "wow/addons/$folder"
+            val names = context.assets.list(asset)
+            if (names.isNullOrEmpty()) {
+                Timber.w("Touch addon assets missing: $asset")
+                continue
+            }
+            val dir = File(addOns, folder)
+            dir.mkdirs()
+            names.forEach { name -> copyAsset(context, "$asset/$name", File(dir, name)) }
+            dir.listFiles()?.filter { it.name !in names }?.forEach { it.deleteRecursively() }
         }
     }
 

@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- The hub's Layout page: global layout settings and the way into Edit Mode (EditMode.lua), which closes the hub and edits the
 -- HUD on screen. Its Exit reopens this page. Blizzard's Edit Mode layouts are never written: "Reset whole layout" resets our

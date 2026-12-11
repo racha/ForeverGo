@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- Left sheet: the docked panel fills the height between the 10 dp insets, width capped at 60% of the screen and floored
 -- at FLOOR_SCALE. Taint-free, the BlizzMove way: Blizzard's panel manager places the frame first, then a read-only poller
 -- (its own OnUpdate, a clean execution) moves it with SetScale/SetPoint only. Nothing hooks the panel path: an addon

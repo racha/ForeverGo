@@ -140,10 +140,10 @@ object WowTouchLayer {
     /**
      * Which Android control shows. Pure, unit tested. No beacon = loading screen, login or character select (addons aren't
      * running there): only the cursor stays. Outside the touch session only the voice button may stay (Controller: its switch).
-     * A physical controller owns the game: the cursor gesture layer goes too, so a stray touch never moves the game's mouse.
+     * The cursor gesture layer stays in every mode: with a controller, taps still click the game UI (its drags never turn the camera).
      */
     fun shown(id: String, mode: SessionMode, beacon: BeaconState?, padVoice: Boolean) = when {
-        id == "cursor" -> mode != SessionMode.PAD
+        id == "cursor" -> true
         beacon == null -> false
         mode != SessionMode.TOUCH && id != "mic" -> false
         mode == SessionMode.PAD && !padVoice -> false
@@ -210,6 +210,7 @@ object WowTouchLayer {
             panPoll.run()
             val padVoice = TouchSettings.bool(context, TouchOption.PAD_VOICE)
             controls.forEach { (id, view) -> view.visibility = if ((view.tag as? Placed)?.visible != false && shown(id, mode, beacon, padVoice)) View.VISIBLE else View.GONE }
+            controls.forEach { (_, view) -> (view as? VoiceTalkButton)?.drawFace = mode != SessionMode.TOUCH }
         }
     }
 

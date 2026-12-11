@@ -9,7 +9,8 @@ hooksecurefunc = function(name, fn) if name == "GameTooltip_SetDefaultAnchor" th
 UIParent = { GetEffectiveScale = function() return 2 end }
 local session = true
 local ns = { app = {}, Session = function() return session end, Dp = function(v) return v * 3 end }
-assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/Feel.lua"))("ForeverGo", ns)
+ForeverGoUI = ns
+assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/Feel.lua"))("ForeverGo", ns)
 
 local tip = { ClearAllPoints = function(self) self.point = nil end, SetPoint = function(self, ...) self.point = { ... } end }
 hook(tip)

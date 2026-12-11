@@ -2,6 +2,7 @@
 dofile("app/src/test/lua/guard.lua")
 unpack = unpack or table.unpack
 local ADDON = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local combat = false
 local function fail(msg) error(msg, 3) end
@@ -300,10 +301,12 @@ ns.Slotless = {
 -- The migration's slot reads are the real ones.
 do
 	local real = { app = {}, Listen = function() end }
-	assert(loadfile(ADDON .. "Slotless.lua"))("ForeverGo", real)
+	ForeverGoUI = real
+	assert(loadfile(TOUCH .. "Slotless.lua"))("ForeverGo", real)
 	ns.Slotless.FromSlot, ns.Slotless.BarsLoaded, ns.Slotless.Release, ns.Slotless.HoldTip = real.Slotless.FromSlot, real.Slotless.BarsLoaded, real.Slotless.Release, real.Slotless.HoldTip
 end
-local chunk = assert(loadfile(ADDON .. "Buttons.lua"))
+local chunk = assert(loadfile(TOUCH .. "Buttons.lua"))
+ForeverGoUI = ns
 chunk("ForeverGo", ns)
 ns.Fire("FWT_READY")
 

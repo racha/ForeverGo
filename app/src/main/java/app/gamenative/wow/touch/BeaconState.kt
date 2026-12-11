@@ -1,6 +1,6 @@
 package app.gamenative.wow.touch
 
-/** The beacon payload (cells 4-27 as bits 0-23). */
+/** The beacon payload (cells 4-28 as bits 0-24). */
 @JvmInline
 value class BeaconState(val bits: Int) {
     private fun bit(i: Int) = bits shr i and 1 == 1
@@ -25,18 +25,20 @@ value class BeaconState(val bits: Int) {
     val dirty get() = bit(21)
     val press get() = bit(22)
     val error get() = bit(23)
+    /** The addon's mode changed since its UI load (ForeverGo_Touch vs ForeverGo_Controller), or its voice button Edit Mode saved: reload. */
+    val reload get() = bit(24)
 }
 
 object BeaconCodec {
-    const val CELLS = 30
+    const val CELLS = 31
     const val CELL_PX = 4
-    const val PAYLOAD = 24
+    const val PAYLOAD = 25
     private const val FIRST = 4
-    private const val PARITY = 28
-    private const val END = 29
+    private const val PARITY = 29
+    private const val END = 30
     private val SYNC = booleanArrayOf(true, false, true, true)
 
-    /** 30 cells -> payload bits (cell 4 = bit 0), or null on a bad sync, parity or end cell. */
+    /** 31 cells -> payload bits (cell 4 = bit 0), or null on a bad sync, parity or end cell. */
     fun decode(cells: BooleanArray): Int? {
         if (cells.size != CELLS) return null
         if (SYNC.indices.any { cells[it] != SYNC[it] }) return null

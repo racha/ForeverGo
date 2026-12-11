@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 
 -- The ForeverGo settings hub: a full-height side sheet in the Game Settings chrome (Forever Controller Tweaks' window look),
 -- docked per ns.Dock and laid out in dp. One side-tab column on the sheet's inner edge; pages register with AddPage and build

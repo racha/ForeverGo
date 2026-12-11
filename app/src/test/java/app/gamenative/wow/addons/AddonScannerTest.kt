@@ -184,6 +184,8 @@ class AddonScannerTest {
         assertTrue(bundled.bundled)
         assertEquals(listOf("ForeverGo"), bundled.folders)
         assertFalse(found.getValue("Plugin").bundled)
+        assertTrue(isBundledAddonFolder("ForeverGo_Touch") && isBundledAddonFolder("forevergo_controller"))
+        assertFalse(isBundledAddonFolder("ForeverGo_Plugin"))
         val known = InstalledAddon("local:ForeverGo", "ForeverGo", listOf("ForeverGo"), "0.4.0", AddonFlavor.MAIN, null, 1)
         assertTrue(AddonScanner.scan(addons, listOf(known)).single { "ForeverGo" in it.folders }.bundled)
     }

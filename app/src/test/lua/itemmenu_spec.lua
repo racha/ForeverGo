@@ -67,7 +67,8 @@ MenuUtil = { CreateContextMenu = function(owner, gen)
 	return menu
 end }
 
-local chunk = assert(loadfile("app/src/main/assets/wow/addons/ForeverGo/ItemMenu.lua"))
+local chunk = assert(loadfile("app/src/main/assets/wow/addons/ForeverGo_Touch/ItemMenu.lua"))
+ForeverGoUI = ns
 chunk("ForeverGo", ns)
 ready()
 

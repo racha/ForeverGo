@@ -1,5 +1,5 @@
-local _, ns = ...
-if not ns.app then return end
+local ns = ForeverGoUI
+if not (ns and ns.app) then return end
 -- The Go actions: exactly Forever Controller Tweaks' picker actions (its Actions.lua GAME list), same names, icons and
 -- behaviour, each behind a per-character macro "FG:<short>" so it can sit on the Spellwheel or a quick button like any
 -- macro. The macro is made when the action is placed (EnsureMacro), never all up front: the character cap is 30.

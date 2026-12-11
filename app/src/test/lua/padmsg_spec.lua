@@ -1,6 +1,7 @@
 -- Run from the repo root: lua app/src/test/lua/padmsg_spec.lua
 dofile("app/src/test/lua/guard.lua")
 local DIR = "app/src/main/assets/wow/addons/ForeverGo/"
+local TOUCH = "app/src/main/assets/wow/addons/ForeverGo_Touch/"
 
 local function newFrame(name)
 	local f = { name = name, attrs = {} }
@@ -32,7 +33,8 @@ local filters = {}
 ChatFrameUtil = { AddMessageEventFilter = function(event, fn) filters[event] = fn end }
 
 local ns = {}
-local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or DIR) .. name))("ForeverGo", ns) end
+-- Core files from ForeverGo/, touch files from ForeverGo_Touch/.
+local function load(name) assert(loadfile((name == "Settings.lua" and "app/src/test/lua/" or io.open(TOUCH .. name) and TOUCH or DIR) .. name))("ForeverGo", ns) end
 load("Settings.lua")
 load("Core.lua")
 load("Chat.lua")
