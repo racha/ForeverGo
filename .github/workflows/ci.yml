@@ -35,5 +35,8 @@ jobs:
       - name: Lua specs
         run: bash app/src/test/lua/run_all.sh
 
+      # The secrets plugin needs a local.properties; CI has no keys, so it only names the SDK.
       - name: Unit tests
-        run: ./gradlew testModernDebugUnitTest --no-daemon
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew testModernDebugUnitTest --no-daemon
