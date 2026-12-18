@@ -961,4 +961,9 @@
     <string name="fw_install_notif_downloading_all">正在下載全部 %1$s 遊戲資料</string>
     <string name="fw_install_notif_installing">正在安裝 %1$s</string>
     <string name="fw_install_notif_preparing">正在準備下載…</string>
+    <string name="fw_crash_title">ForeverGo 已當機</string>
+    <string name="fw_crash_subtitle">請複製或分享這份已去識別化的當機報告給開發者，以協助修復問題。</string>
+    <string name="fw_crash_copy">複製報告</string>
+    <string name="fw_crash_copied">已複製當機報告</string>
+    <string name="fw_crash_share">分享</string>
 </resources>

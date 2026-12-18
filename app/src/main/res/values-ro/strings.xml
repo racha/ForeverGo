@@ -956,4 +956,9 @@
     <string name="fw_install_notif_downloading_all">Se descarcă toate datele de joc pentru %1$s</string>
     <string name="fw_install_notif_installing">Se instalează %1$s</string>
     <string name="fw_install_notif_preparing">Se pregătește descărcarea…</string>
+    <string name="fw_crash_title">ForeverGo s-a oprit neașteptat</string>
+    <string name="fw_crash_subtitle">Copiază sau distribuie acest raport de eroare curățat dezvoltatorilor pentru a ajuta la remedierea problemei.</string>
+    <string name="fw_crash_copy">Copiază raportul</string>
+    <string name="fw_crash_copied">Raportul de eroare a fost copiat</string>
+    <string name="fw_crash_share">Distribuie</string>
 </resources>

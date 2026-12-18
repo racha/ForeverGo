@@ -906,4 +906,9 @@
     <string name="fw_install_notif_downloading_all">Baixando todos os dados de jogo de %1$s</string>
     <string name="fw_install_notif_installing">Instalando %1$s</string>
     <string name="fw_install_notif_preparing">Preparando download…</string>
+    <string name="fw_crash_title">ForeverGo parou de funcionar</string>
+    <string name="fw_crash_subtitle">Copie ou compartilhe este relatório de falha limpo com os desenvolvedores para ajudar a corrigir o problema.</string>
+    <string name="fw_crash_copy">Copiar relatório</string>
+    <string name="fw_crash_copied">Relatório de falha copiado</string>
+    <string name="fw_crash_share">Compartilhar</string>
 </resources>

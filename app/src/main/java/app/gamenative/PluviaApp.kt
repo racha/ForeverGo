@@ -33,8 +33,10 @@ class PluviaApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
-        // The driver probe must not run launcher migrations or write preferences from a second process.
-        if (getProcessName() == "$packageName:panvk") return
+        // Helper processes (driver probe and isolated crash viewer) must not run launcher migrations,
+        // native probes, or write preferences from a second process.
+        val proc = getProcessName()
+        if (proc == "$packageName:panvk" || proc == "$packageName:crash") return
         app.gamenative.wow.StallWatchdog.start(this)
         app.gamenative.wow.product.GameRegions.load(this)
         app.gamenative.wow.product.GameLanguages.load(this)

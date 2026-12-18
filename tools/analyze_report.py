@@ -178,6 +178,13 @@ def analyze(zip_path: pathlib.Path, repo_root: pathlib.Path) -> None:
                         break
                     print(" ", line)
 
+        # Android ApplicationExitInfo history if present
+        exit_reasons = read_entry(zf, "exit_reasons.txt").strip()
+        if exit_reasons:
+            print("\n--- Android Process Exit History ---")
+            for line in exit_reasons.splitlines()[:20]:
+                print(" ", line)
+
         # Telemetry summary if present
         for tname in ("telemetry.log", "telemetry.prev.log"):
             ttext = read_entry(zf, tname).strip()

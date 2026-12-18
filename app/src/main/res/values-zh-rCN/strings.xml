@@ -981,4 +981,9 @@
     <string name="fw_install_notif_downloading_all">正在下载全部 %1$s 游戏数据</string>
     <string name="fw_install_notif_installing">正在安装 %1$s</string>
     <string name="fw_install_notif_preparing">正在准备下载…</string>
+    <string name="fw_crash_title">ForeverGo 已崩溃</string>
+    <string name="fw_crash_subtitle">请复制或分享这份已脱敏的崩溃报告给开发者，以帮助修复问题。</string>
+    <string name="fw_crash_copy">复制报告</string>
+    <string name="fw_crash_copied">已复制崩溃报告</string>
+    <string name="fw_crash_share">分享</string>
 </resources>

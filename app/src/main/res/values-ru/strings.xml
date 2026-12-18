@@ -829,4 +829,9 @@
     <string name="fw_install_notif_downloading_all">Загрузка всех данных игры %1$s</string>
     <string name="fw_install_notif_installing">Установка %1$s</string>
     <string name="fw_install_notif_preparing">Подготовка к загрузке…</string>
+    <string name="fw_crash_title">Сбой ForeverGo</string>
+    <string name="fw_crash_subtitle">Скопируйте или отправьте этот очищенный отчёт о сбое разработчикам, чтобы помочь исправить ошибку.</string>
+    <string name="fw_crash_copy">Копировать отчёт</string>
+    <string name="fw_crash_copied">Отчёт о сбое скопирован</string>
+    <string name="fw_crash_share">Поделиться</string>
 </resources>

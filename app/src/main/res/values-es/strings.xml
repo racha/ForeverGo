@@ -958,4 +958,9 @@
     <string name="fw_install_notif_downloading_all">Descargando todos los datos del juego de %1$s</string>
     <string name="fw_install_notif_installing">Instalando %1$s</string>
     <string name="fw_install_notif_preparing">Preparando descarga…</string>
+    <string name="fw_crash_title">ForeverGo se ha cerrado</string>
+    <string name="fw_crash_subtitle">Copia o comparte este informe de fallo anonimizado con los desarrolladores para ayudar a corregirlo.</string>
+    <string name="fw_crash_copy">Copiar informe</string>
+    <string name="fw_crash_copied">Informe de fallo copiado</string>
+    <string name="fw_crash_share">Compartir</string>
 </resources>

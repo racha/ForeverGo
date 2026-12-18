@@ -954,4 +954,9 @@
     <string name="fw_install_notif_downloading_all">%1$s のゲームデータをすべてダウンロード中</string>
     <string name="fw_install_notif_installing">%1$s をインストール中</string>
     <string name="fw_install_notif_preparing">ダウンロードを準備中…</string>
+    <string name="fw_crash_title">ForeverGo がクラッシュしました</string>
+    <string name="fw_crash_subtitle">問題修正のため、個人情報を除去したこのクラッシュレポートをコピーまたは共有してください。</string>
+    <string name="fw_crash_copy">レポートをコピー</string>
+    <string name="fw_crash_copied">クラッシュレポートをコピーしました</string>
+    <string name="fw_crash_share">共有</string>
 </resources>

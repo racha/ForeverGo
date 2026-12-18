@@ -906,4 +906,9 @@
     <string name="fw_install_notif_downloading_all">Henter alle %1$s-spildata</string>
     <string name="fw_install_notif_installing">Installerer %1$s</string>
     <string name="fw_install_notif_preparing">Forbereder hentning…</string>
+    <string name="fw_crash_title">ForeverGo gik ned</string>
+    <string name="fw_crash_subtitle">Kopiér eller del denne anonymiserede fejlrapport med udviklerne for at hjælpe med at løse problemet.</string>
+    <string name="fw_crash_copy">Kopiér rapport</string>
+    <string name="fw_crash_copied">Fejlrapport kopieret</string>
+    <string name="fw_crash_share">Del</string>
 </resources>

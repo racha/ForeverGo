@@ -957,4 +957,9 @@
     <string name="fw_install_notif_downloading_all">Pobieranie wszystkich danych gry %1$s</string>
     <string name="fw_install_notif_installing">Instalowanie %1$s</string>
     <string name="fw_install_notif_preparing">Przygotowywanie pobierania…</string>
+    <string name="fw_crash_title">ForeverGo uległo awarii</string>
+    <string name="fw_crash_subtitle">Skopiuj lub udostępnij ten oczyszczony raport awarii twórcom, aby pomóc rozwiązać problem.</string>
+    <string name="fw_crash_copy">Kopiuj raport</string>
+    <string name="fw_crash_copied">Raport awarii skopiowany</string>
+    <string name="fw_crash_share">Udostępnij</string>
 </resources>

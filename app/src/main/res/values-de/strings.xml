@@ -905,4 +905,9 @@
     <string name="fw_install_notif_downloading_all">Alle Spieldaten für %1$s werden heruntergeladen</string>
     <string name="fw_install_notif_installing">%1$s wird installiert</string>
     <string name="fw_install_notif_preparing">Download wird vorbereitet…</string>
+    <string name="fw_crash_title">ForeverGo ist abgestürzt</string>
+    <string name="fw_crash_subtitle">Kopiere oder teile diesen bereinigten Absturzbericht mit den Entwicklern, um das Problem zu beheben.</string>
+    <string name="fw_crash_copy">Bericht kopieren</string>
+    <string name="fw_crash_copied">Absturzbericht kopiert</string>
+    <string name="fw_crash_share">Teilen</string>
 </resources>

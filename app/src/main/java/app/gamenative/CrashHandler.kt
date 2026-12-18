@@ -1,6 +1,10 @@
 package app.gamenative
 
 import android.content.Context
+import android.os.Build
+import android.system.Os
+import android.system.OsConstants
+import app.gamenative.wow.debug.Redactor
 import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
@@ -9,6 +13,7 @@ import java.io.StringWriter
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * A local running crash handler.
@@ -22,7 +27,8 @@ class CrashHandler(
 
     companion object {
         private const val LOG_CAT_COUNT = 256
-        private const val CRASH_FILE_HISTORY_COUNT = 1
+        private const val CRASH_FILE_HISTORY_COUNT = 5
+        private val viewerLaunched = AtomicBoolean(false)
 
         val timestamp: String
             get() = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).format(Date())
@@ -67,7 +73,7 @@ class CrashHandler(
     }
 
     private val crashFileDir by lazy {
-        File(context.getExternalFilesDir(null), "crash_logs").apply {
+        File(context.getExternalFilesDir(null) ?: context.filesDir, "crash_logs").apply {
             if (!exists()) mkdirs()
         }
     }
@@ -90,44 +96,65 @@ class CrashHandler(
     }
 
     override fun uncaughtException(thread: Thread, throwable: Throwable) {
-        saveCrashToFile(throwable)
+        val saved = saveCrashToFile(thread, throwable)
+        if (saved != null && PluviaApp.isActivityInForeground && viewerLaunched.compareAndSet(false, true)) {
+            runCatching {
+                context.startActivity(CrashReportActivity.buildIntent(context, saved.first, saved.second))
+            }
+        }
         defaultHandler?.uncaughtException(thread, throwable)
     }
 
-    private fun saveCrashToFile(throwable: Throwable) {
-        try {
-            val stackTrace = StringWriter().apply {
-                val pw = PrintWriter(this)
-                throwable.printStackTrace(pw)
-            }.toString()
+    internal fun buildRedactedReport(thread: Thread, throwable: Throwable, includeLogcat: Boolean = true): String {
+        val stackTrace = StringWriter().apply {
+            val pw = PrintWriter(this)
+            throwable.printStackTrace(pw)
+        }.toString()
+        val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
+        val versionLine = runCatching {
+            val pkg = context.packageManager.getPackageInfo(context.packageName, 0)
+            "${pkg.versionName} (${pkg.longVersionCode})"
+        }.getOrDefault("${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+        val soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Build.SOC_MODEL else Build.HARDWARE
+        val pageSize = runCatching { Os.sysconf(OsConstants._SC_PAGESIZE) }.getOrDefault(0L)
+        val abi = Build.SUPPORTED_ABIS.firstOrNull().orEmpty()
 
-            val timestamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.getDefault()).format(Date())
-            val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-
-            val crashReport = buildString {
-                appendLine("Timestamp: $timestamp")
-                appendLine("App Version: ${packageInfo.versionName} (${packageInfo.longVersionCode})")
-                appendLine()
-                appendLine("---------- Device Information ----------")
-                appendLine("${android.os.Build.MANUFACTURER} - ${android.os.Build.BRAND} - ${android.os.Build.MODEL}")
-                appendLine("Android Version: ${android.os.Build.VERSION.RELEASE}")
-                appendLine()
-                appendLine("---------- Cause ----------")
-                appendLine("Exception: ${throwable.javaClass.name}")
-                appendLine("Message: ${throwable.message}")
-                appendLine()
-                appendLine("---------- Stack Trace ----------")
-                appendLine(stackTrace)
+        val raw = buildString {
+            appendLine("Timestamp: $stamp")
+            appendLine("App Version: $versionLine")
+            appendLine()
+            appendLine("---------- Device Information ----------")
+            appendLine("${Build.MANUFACTURER} - ${Build.BRAND} - ${Build.MODEL}")
+            appendLine("Android Version: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+            appendLine("Chip: $soc | ABI: $abi | Page size: ${if (pageSize > 0) "${pageSize / 1024} KB" else "unknown"}")
+            appendLine("Thread: ${thread.name}")
+            appendLine()
+            appendLine("---------- Cause ----------")
+            appendLine("Exception: ${throwable.javaClass.name}")
+            appendLine("Message: ${throwable.message}")
+            appendLine()
+            appendLine("---------- Stack Trace ----------")
+            appendLine(stackTrace)
+            if (includeLogcat) {
                 appendLine()
                 appendLine("---------- Logcat ----------")
                 appendLine(recentLogcat)
             }
+        }
+        return runCatching { Redactor.of(context, null, listOf(raw)).clean(raw) }
+            .getOrElse { Redactor(emptyList()).clean(raw) }
+    }
 
-            File(crashFileDir, "pluvia_crash_$timestamp.txt").writeText(crashReport)
-
+    internal fun saveCrashToFile(thread: Thread, throwable: Throwable, includeLogcat: Boolean = true): Pair<File?, String>? {
+        return try {
+            val crashReport = buildRedactedReport(thread, throwable, includeLogcat)
+            val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
+            val outFile = File(crashFileDir, "pluvia_crash_$stamp.txt")
+            outFile.writeText(crashReport)
             cleanupOldCrashFiles()
-        } catch (e: Exception) {
-            defaultHandler?.uncaughtException(Thread.currentThread(), throwable)
+            outFile to crashReport
+        } catch (_: Exception) {
+            null
         }
     }
 }

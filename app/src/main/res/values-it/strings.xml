@@ -957,4 +957,9 @@
     <string name="fw_install_notif_downloading_all">Download di tutti i dati di gioco di %1$s</string>
     <string name="fw_install_notif_installing">Installazione di %1$s</string>
     <string name="fw_install_notif_preparing">Preparazione del download…</string>
+    <string name="fw_crash_title">ForeverGo si è arrestato</string>
+    <string name="fw_crash_subtitle">Copia o condividi questo report di arresto anonimizzato con gli sviluppatori per aiutare a risolvere il problema.</string>
+    <string name="fw_crash_copy">Copia report</string>
+    <string name="fw_crash_copied">Report di arresto copiato</string>
+    <string name="fw_crash_share">Condividi</string>
 </resources>

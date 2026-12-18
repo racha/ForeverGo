@@ -75,6 +75,7 @@ object DebugReport {
         files["summary.txt"] = summaryText(summary + systemExtras + listOfNotNull(graphics, DriverEvidence.summary(context))) +
             configSection + "\n" + LaunchHistory.report(context) + "\n" + GraphicsRecovery.exitReport(context)
         files["diagnostics.txt"] = rawDiagnostics(context)
+        ProcessExitHistory.capture(context)?.takeIf { it.isNotBlank() }?.let { files["exit_reasons.txt"] = it }
         files["logcat.txt"] = logcat()
         putFile("app.log", File(DebugLog.dir(context), "app.log"))
         putFile("app.log.1", File(DebugLog.dir(context), "app.log.1"))

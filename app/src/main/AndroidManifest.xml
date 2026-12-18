@@ -69,6 +69,14 @@
             android:theme="@style/Theme.Pluvia">
         </activity>
 
+        <activity
+            android:name=".CrashReportActivity"
+            android:exported="false"
+            android:process=":crash"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
         <service
             android:name=".wow.PanVkProbeService"
             android:exported="false"
