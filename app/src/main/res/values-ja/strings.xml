@@ -954,4 +954,19 @@
     <string name="fw_install_notif_downloading_all">%1$s のゲームデータをすべてダウンロード中</string>
     <string name="fw_install_notif_installing">%1$s をインストール中</string>
     <string name="fw_install_notif_preparing">ダウンロードを準備中…</string>
+    <string name="fw_preset_section">ゲームプリセット</string>
+    <string name="fw_preset_dialog_title">ゲームグラフィックプリセット</string>
+    <string name="fw_preset_dialog_message">この端末向けの初期グラフィックプリセットを選択してください。後からゲーム内で自由に変更したり、設定 → グラフィックから再適用できます。</string>
+    <string name="fw_preset_settings_subtitle">解像度を変えずに、WoW の Config.wtf に最低・低・中プリセットを適用します。</string>
+    <string name="fw_preset_minimum">最低</string>
+    <string name="fw_preset_minimum_desc">レンダースケール 75%、最低テクスチャ・描画距離、エフェクトオフ。RAM 4〜8 GB または実験的 GPU に最適です。</string>
+    <string name="fw_preset_low">低</string>
+    <string name="fw_preset_low_desc">レンダースケール 100%、標準の描画距離、影オフ。RAM 12 GB 以上の Adreno 端末向けの標準バランスです。</string>
+    <string name="fw_preset_medium">中</string>
+    <string name="fw_preset_medium_desc">レンダースケール 100%、広い描画距離と軽量な影。RAM 12 GB 以上のハイエンド Snapdragon 端末向けです。</string>
+    <string name="fw_preset_recommended">おすすめ</string>
+    <string name="fw_preset_apply">適用</string>
+    <string name="fw_preset_apply_and_play">適用してプレイ</string>
+    <string name="fw_preset_skip">スキップ</string>
+    <string name="fw_preset_applied">プリセットを適用しました。次回の起動から反映されます。</string>
 </resources>

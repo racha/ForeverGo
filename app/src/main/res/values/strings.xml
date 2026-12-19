@@ -862,4 +862,19 @@
     <string name="fw_install_notif_downloading_all">Downloading all %1$s game data</string>
     <string name="fw_install_notif_installing">Installing %1$s</string>
     <string name="fw_install_notif_preparing">Preparing download…</string>
+    <string name="fw_preset_section">Game preset</string>
+    <string name="fw_preset_dialog_title">Game graphics preset</string>
+    <string name="fw_preset_dialog_message">Choose a starting graphics preset for this device. You can change any setting inside the game later or reapply a preset from Settings → Graphics.</string>
+    <string name="fw_preset_settings_subtitle">Apply a Minimum, Low, or Medium preset to WoW\'s Config.wtf without changing your resolution.</string>
+    <string name="fw_preset_minimum">Minimum</string>
+    <string name="fw_preset_minimum_desc">75% render scale, lowest textures and view distance, effects off. Best for 4–8 GB RAM or experimental GPUs.</string>
+    <string name="fw_preset_low">Low</string>
+    <string name="fw_preset_low_desc">100% render scale, standard view distance, shadows off. Default handheld balance for 12 GB+ Adreno devices.</string>
+    <string name="fw_preset_medium">Medium</string>
+    <string name="fw_preset_medium_desc">100% render scale, further view distance and light shadows. For high-end Snapdragon devices with 12 GB+ RAM.</string>
+    <string name="fw_preset_recommended">Recommended</string>
+    <string name="fw_preset_apply">Apply</string>
+    <string name="fw_preset_apply_and_play">Apply &amp; Play</string>
+    <string name="fw_preset_skip">Skip</string>
+    <string name="fw_preset_applied">Preset applied. It takes effect on the next launch.</string>
 </resources>

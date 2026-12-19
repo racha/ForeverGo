@@ -957,4 +957,19 @@
     <string name="fw_install_notif_downloading_all">Pobieranie wszystkich danych gry %1$s</string>
     <string name="fw_install_notif_installing">Instalowanie %1$s</string>
     <string name="fw_install_notif_preparing">Przygotowywanie pobierania…</string>
+    <string name="fw_preset_section">Ustawienie gry</string>
+    <string name="fw_preset_dialog_title">Profil graficzny gry</string>
+    <string name="fw_preset_dialog_message">Wybierz początkowy profil graficzny dla tego urządzenia. Możesz zmienić wszystko w grze później lub zastosować profil ponownie w Ustawienia → Grafika.</string>
+    <string name="fw_preset_settings_subtitle">Zastosuj profil Minimum, Niski lub Średni w pliku Config.wtf gry WoW bez zmiany rozdzielczości.</string>
+    <string name="fw_preset_minimum">Minimum</string>
+    <string name="fw_preset_minimum_desc">Skala renderowania 75%, najniższe tekstury i zasięg widzenia, efekty wyłączone. Najlepszy dla 4–8 GB RAM lub eksperymentalnych GPU.</string>
+    <string name="fw_preset_low">Niski</string>
+    <string name="fw_preset_low_desc">Skala 100%, standardowy zasięg widzenia, cienie wyłączone. Domyślny balans dla urządzeń Adreno z 12 GB+ RAM.</string>
+    <string name="fw_preset_medium">Średni</string>
+    <string name="fw_preset_medium_desc">Skala 100%, większy zasięg widzenia i lekkie cienie. Dla wydajnych urządzeń Snapdragon z 12 GB+ RAM.</string>
+    <string name="fw_preset_recommended">Zalecane</string>
+    <string name="fw_preset_apply">Zastosuj</string>
+    <string name="fw_preset_apply_and_play">Zastosuj i graj</string>
+    <string name="fw_preset_skip">Pomiń</string>
+    <string name="fw_preset_applied">Profil zastosowany. Zacznie działać przy kolejnym uruchomieniu.</string>
 </resources>

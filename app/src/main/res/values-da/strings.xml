@@ -906,4 +906,19 @@
     <string name="fw_install_notif_downloading_all">Henter alle %1$s-spildata</string>
     <string name="fw_install_notif_installing">Installerer %1$s</string>
     <string name="fw_install_notif_preparing">Forbereder hentning…</string>
+    <string name="fw_preset_section">Spilforudindstilling</string>
+    <string name="fw_preset_dialog_title">Grafikforudindstilling til spillet</string>
+    <string name="fw_preset_dialog_message">Vælg en indledende grafikforudindstilling til denne enhed. Du kan ændre alt i spillet senere eller anvende igen under Indstillinger → Grafik.</string>
+    <string name="fw_preset_settings_subtitle">Anvend Minimum, Lav eller Mellem i WoWs Config.wtf uden at ændre din opløsning.</string>
+    <string name="fw_preset_minimum">Minimum</string>
+    <string name="fw_preset_minimum_desc">75 % gengivelsesskala, laveste teksturer og synsafstand, effekter fra. Bedst til 4–8 GB RAM eller eksperimentelle GPU\'er.</string>
+    <string name="fw_preset_low">Lav</string>
+    <string name="fw_preset_low_desc">100 % gengivelsesskala, standard synsafstand, skygger fra. Standardbalance for Adreno-enheder med 12 GB+ RAM.</string>
+    <string name="fw_preset_medium">Mellem</string>
+    <string name="fw_preset_medium_desc">100 % gengivelsesskala, længere synsafstand og lette skygger. Til kraftige Snapdragon-enheder med 12 GB+ RAM.</string>
+    <string name="fw_preset_recommended">Anbefalet</string>
+    <string name="fw_preset_apply">Anvend</string>
+    <string name="fw_preset_apply_and_play">Anvend og spil</string>
+    <string name="fw_preset_skip">Spring over</string>
+    <string name="fw_preset_applied">Forudindstilling anvendt. Træder i kraft ved næste start.</string>
 </resources>

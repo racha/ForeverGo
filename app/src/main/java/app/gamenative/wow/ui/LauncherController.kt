@@ -38,7 +38,9 @@ import app.gamenative.wow.product.GameVersion
 import app.gamenative.wow.product.GameRegions
 import app.gamenative.wow.product.RenderSizes
 import app.gamenative.wow.FrameGeneration
+import app.gamenative.wow.GameGraphicsPresets
 import app.gamenative.wow.GraphicsDrivers
+import app.gamenative.wow.GraphicsPreset
 import app.gamenative.wow.GraphicsRecovery
 import app.gamenative.wow.GraphicsTuning
 import app.gamenative.wow.GraphicsWrapper
@@ -126,6 +128,9 @@ class LauncherController(
 
     /** Ask before trying an unsupported GPU or an older Android version on Mali. */
     var unsupportedDeviceWarning by mutableStateOf(false)
+
+    /** Shown once before the first launch so the player can pick a device-appropriate in-game preset. */
+    var showPresetPrompt by mutableStateOf(false)
 
     /** Set when Play is pressed on a device on for so long that the game's clock stops: how many days it's been on. */
     var restartWarningDays by mutableStateOf<Long?>(null)
@@ -309,13 +314,41 @@ class LauncherController(
         scope.launch { fetchAppUpdate() }
     }
 
-    fun launchGame(confirmedUnsupported: Boolean = false, confirmedRestart: Boolean = false) {
+    fun applyGraphicsPreset(preset: GraphicsPreset, thenLaunch: Boolean = false, onDone: (Boolean) -> Unit = {}) {
+        val root = gamePath.takeIf { it.isNotBlank() }?.let(::File)
+        val product = files.product
+        scope.launch {
+            val wroteConfig = withContext(Dispatchers.IO) {
+                GameGraphicsPresets.apply(context, root, product, preset)
+            }
+            onDone(wroteConfig)
+            if (thenLaunch) launchGame(confirmedUnsupported = true, confirmedPreset = true)
+        }
+    }
+
+    fun skipGraphicsPresetAndLaunch() {
+        GameGraphicsPresets.markPromptSeen(context)
+        launchGame(confirmedUnsupported = true, confirmedPreset = true)
+    }
+
+    fun launchGame(
+        confirmedUnsupported: Boolean = false,
+        confirmedPreset: Boolean = false,
+        confirmedRestart: Boolean = false,
+    ) {
         val product = files.product
         if (isLaunching || product == null) return
         if (GameTransferController.isRunning) return onPreparation(null, -1f)
         if (!supportedGpu && !confirmedUnsupported) {
             onPreparation(null, -1f)
             unsupportedDeviceWarning = true
+            return
+        }
+        val root = gamePath.takeIf { it.isNotBlank() }?.let(::File)
+        if (!confirmedPreset && GameGraphicsPresets.shouldPromptOnLaunch(context, root, product)) {
+            onPreparation(null, -1f)
+            PluviaApp.events.emit(AndroidEvent.ClearBootingSplash)
+            showPresetPrompt = true
             return
         }
         if (!confirmedRestart && DeviceClock.needsRestart(SystemClock.elapsedRealtime())) {

@@ -408,6 +408,7 @@ internal suspend fun prepareLaunch(
     val gamePadEnable = if (touch || wasTouch) "1" else null
     try {
         ensureGameConfig(gameRoot, product, screenSize, gamePadEnable)
+        app.gamenative.wow.GameGraphicsPresets.applyPendingIfAny(context, gameRoot, product)
         app.gamenative.wow.LayoutBackup.backup(context, File(gameRoot, product.flavorDir))
         TouchAddonInstaller.sync(context, gameRoot, product, touch)
         app.gamenative.wow.debug.DebugReport.gameFolder = File(gameRoot, product.flavorDir)

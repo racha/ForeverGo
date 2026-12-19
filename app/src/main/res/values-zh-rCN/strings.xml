@@ -981,4 +981,19 @@
     <string name="fw_install_notif_downloading_all">正在下载全部 %1$s 游戏数据</string>
     <string name="fw_install_notif_installing">正在安装 %1$s</string>
     <string name="fw_install_notif_preparing">正在准备下载…</string>
+    <string name="fw_preset_section">游戏预设</string>
+    <string name="fw_preset_dialog_title">游戏画质预设</string>
+    <string name="fw_preset_dialog_message">为此设备选择一个初始画质预设。您之后可以随时在游戏内调整任意设置，或在设置 → 图形中重新应用。</string>
+    <string name="fw_preset_settings_subtitle">将最低、低或中预设应用到 WoW 的 Config.wtf，不更改当前分辨率。</string>
+    <string name="fw_preset_minimum">最低</string>
+    <string name="fw_preset_minimum_desc">75% 渲染比例、最低纹理与视距、关闭特效。最适合 4–8 GB 内存或实验性 GPU 设备。</string>
+    <string name="fw_preset_low">低</string>
+    <string name="fw_preset_low_desc">100% 渲染比例、标准视距、关闭阴影。12 GB+ Adreno 设备的默认掌机平衡配置。</string>
+    <string name="fw_preset_medium">中</string>
+    <string name="fw_preset_medium_desc">100% 渲染比例、更远视距与轻度阴影。适合 12 GB+ 内存的旗舰骁龙设备。</string>
+    <string name="fw_preset_recommended">推荐</string>
+    <string name="fw_preset_apply">应用</string>
+    <string name="fw_preset_apply_and_play">应用并开始</string>
+    <string name="fw_preset_skip">跳过</string>
+    <string name="fw_preset_applied">预设已应用，将在下次启动时生效。</string>
 </resources>

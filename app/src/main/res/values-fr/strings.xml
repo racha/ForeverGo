@@ -957,4 +957,19 @@
     <string name="fw_install_notif_downloading_all">Téléchargement de toutes les données du jeu %1$s</string>
     <string name="fw_install_notif_installing">Installation de %1$s</string>
     <string name="fw_install_notif_preparing">Préparation du téléchargement…</string>
+    <string name="fw_preset_section">Préréglage du jeu</string>
+    <string name="fw_preset_dialog_title">Préréglage graphique du jeu</string>
+    <string name="fw_preset_dialog_message">Choisissez un préréglage graphique de départ pour cet appareil. Vous pourrez tout modifier en jeu ou réappliquer un préréglage dans Paramètres → Graphismes.</string>
+    <string name="fw_preset_settings_subtitle">Appliquer un préréglage Minimum, Bas ou Moyen dans le fichier Config.wtf de WoW sans changer la résolution.</string>
+    <string name="fw_preset_minimum">Minimum</string>
+    <string name="fw_preset_minimum_desc">Échelle de rendu 75 %, textures et distance d\'affichage au plus bas, effets coupés. Idéal pour 4–8 Go de RAM ou GPU expérimental.</string>
+    <string name="fw_preset_low">Bas</string>
+    <string name="fw_preset_low_desc">Échelle de rendu 100 %, distance d\'affichage standard, ombres désactivées. Équilibre portable par défaut pour Adreno 12 Go+.</string>
+    <string name="fw_preset_medium">Moyen</string>
+    <string name="fw_preset_medium_desc">Échelle de rendu 100 %, distance d\'affichage étendue et ombres légères. Pour appareils Snapdragon haut de gamme 12 Go+.</string>
+    <string name="fw_preset_recommended">Recommandé</string>
+    <string name="fw_preset_apply">Appliquer</string>
+    <string name="fw_preset_apply_and_play">Appliquer et jouer</string>
+    <string name="fw_preset_skip">Ignorer</string>
+    <string name="fw_preset_applied">Préréglage appliqué. Il prendra effet au prochain lancement.</string>
 </resources>

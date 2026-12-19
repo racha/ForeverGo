@@ -961,4 +961,19 @@
     <string name="fw_install_notif_downloading_all">正在下載全部 %1$s 遊戲資料</string>
     <string name="fw_install_notif_installing">正在安裝 %1$s</string>
     <string name="fw_install_notif_preparing">正在準備下載…</string>
+    <string name="fw_preset_section">遊戲預設</string>
+    <string name="fw_preset_dialog_title">遊戲畫質預設</string>
+    <string name="fw_preset_dialog_message">為此裝置選擇一個初始畫質預設。您之後可隨時在遊戲內調整任何設定，或在設定 → 圖形中重新套用。</string>
+    <string name="fw_preset_settings_subtitle">將最低、低或中預設套用到 WoW 的 Config.wtf，不變更目前解析度。</string>
+    <string name="fw_preset_minimum">最低</string>
+    <string name="fw_preset_minimum_desc">75% 渲染比例、最低材質與視距、關閉特效。最適合 4–8 GB 記憶體或實驗性 GPU 裝置。</string>
+    <string name="fw_preset_low">低</string>
+    <string name="fw_preset_low_desc">100% 渲染比例、標準視距、關閉陰影。12 GB+ Adreno 裝置的預設掌機平衡配置。</string>
+    <string name="fw_preset_medium">中</string>
+    <string name="fw_preset_medium_desc">100% 渲染比例、更遠視距與輕度陰影。適合 12 GB+ 記憶體的旗艦 Snapdragon 裝置。</string>
+    <string name="fw_preset_recommended">推薦</string>
+    <string name="fw_preset_apply">套用</string>
+    <string name="fw_preset_apply_and_play">套用並開始</string>
+    <string name="fw_preset_skip">略過</string>
+    <string name="fw_preset_applied">已套用預設，將於下次啟動時生效。</string>
 </resources>

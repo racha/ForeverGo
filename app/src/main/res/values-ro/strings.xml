@@ -956,4 +956,19 @@
     <string name="fw_install_notif_downloading_all">Se descarcă toate datele de joc pentru %1$s</string>
     <string name="fw_install_notif_installing">Se instalează %1$s</string>
     <string name="fw_install_notif_preparing">Se pregătește descărcarea…</string>
+    <string name="fw_preset_section">Presetare joc</string>
+    <string name="fw_preset_dialog_title">Presetare grafică a jocului</string>
+    <string name="fw_preset_dialog_message">Alege o presetare grafică inițială pentru acest dispozitiv. Poți modifica orice setare din joc ulterior sau o poți reaplica din Setări → Grafică.</string>
+    <string name="fw_preset_settings_subtitle">Aplică o presetare Minim, Scăzut sau Mediu în Config.wtf al WoW fără a schimba rezoluția.</string>
+    <string name="fw_preset_minimum">Minim</string>
+    <string name="fw_preset_minimum_desc">Scalare randare 75%, cele mai mici texturi și distanță de vizualizare, efecte oprite. Ideal pentru 4–8 GB RAM sau GPU experimental.</string>
+    <string name="fw_preset_low">Scăzut</string>
+    <string name="fw_preset_low_desc">Scalare 100%, distanță de vizualizare standard, umbre oprite. Echilibru implicit pentru dispozitive Adreno cu 12 GB+ RAM.</string>
+    <string name="fw_preset_medium">Mediu</string>
+    <string name="fw_preset_medium_desc">Scalare 100%, distanță de vizualizare mai mare și umbre ușoare. Pentru dispozitive Snapdragon de top cu 12 GB+ RAM.</string>
+    <string name="fw_preset_recommended">Recomandat</string>
+    <string name="fw_preset_apply">Aplică</string>
+    <string name="fw_preset_apply_and_play">Aplică și joacă</string>
+    <string name="fw_preset_skip">Omite</string>
+    <string name="fw_preset_applied">Presetare aplicată. Va intra în vigoare la următoarea pornire.</string>
 </resources>

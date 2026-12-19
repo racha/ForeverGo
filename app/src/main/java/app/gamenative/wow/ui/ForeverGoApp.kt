@@ -339,10 +339,25 @@ fun ForeverGoApp(
                 confirm = stringResource(R.string.fw_play_anyway),
                 onConfirm = {
                     launcher.restartWarningDays = null
-                    launcher.launchGame(confirmedUnsupported = true, confirmedRestart = true)
+                    launcher.launchGame(confirmedUnsupported = true, confirmedPreset = true, confirmedRestart = true)
                 },
                 onDismiss = { launcher.restartWarningDays = null },
                 dismiss = stringResource(R.string.fw_not_now),
+            )
+        }
+        if (launcher.showPresetPrompt) {
+            GraphicsPresetDialog(
+                gpu = launcher.gpu,
+                confirmLabel = stringResource(R.string.fw_preset_apply_and_play),
+                dismissLabel = stringResource(R.string.fw_preset_skip),
+                onApply = { preset ->
+                    launcher.showPresetPrompt = false
+                    launcher.applyGraphicsPreset(preset, thenLaunch = true)
+                },
+                onDismiss = {
+                    launcher.showPresetPrompt = false
+                    launcher.skipGraphicsPresetAndLaunch()
+                },
             )
         }
         if (launcher.unsupportedDeviceWarning) {

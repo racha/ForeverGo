@@ -829,4 +829,19 @@
     <string name="fw_install_notif_downloading_all">Загрузка всех данных игры %1$s</string>
     <string name="fw_install_notif_installing">Установка %1$s</string>
     <string name="fw_install_notif_preparing">Подготовка к загрузке…</string>
+    <string name="fw_preset_section">Пресет игры</string>
+    <string name="fw_preset_dialog_title">Графический пресет игры</string>
+    <string name="fw_preset_dialog_message">Выберите начальный графический пресет для этого устройства. Вы сможете изменить любые настройки в игре позже или применить пресет снова в Настройки → Графика.</string>
+    <string name="fw_preset_settings_subtitle">Применить пресет Минимум, Низкий или Средний к Config.wtf в WoW без изменения разрешения.</string>
+    <string name="fw_preset_minimum">Минимум</string>
+    <string name="fw_preset_minimum_desc">Масштаб рендера 75%, минимальные текстуры и дальность прорисовки, эффекты выкл. Лучше всего для 4–8 ГБ ОЗУ или экспериментальных GPU.</string>
+    <string name="fw_preset_low">Низкий</string>
+    <string name="fw_preset_low_desc">Масштаб 100%, стандартная дальность прорисовки, тени выкл. Стандартный баланс для устройств Adreno с 12 ГБ+ ОЗУ.</string>
+    <string name="fw_preset_medium">Средний</string>
+    <string name="fw_preset_medium_desc">Масштаб 100%, увеличенная дальность прорисовки и лёгкие тени. Для флагманских устройств Snapdragon с 12 ГБ+ ОЗУ.</string>
+    <string name="fw_preset_recommended">Рекомендуется</string>
+    <string name="fw_preset_apply">Применить</string>
+    <string name="fw_preset_apply_and_play">Применить и играть</string>
+    <string name="fw_preset_skip">Пропустить</string>
+    <string name="fw_preset_applied">Пресет применён. Изменения вступят в силу при следующем запуске.</string>
 </resources>

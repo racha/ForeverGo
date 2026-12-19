@@ -905,4 +905,19 @@
     <string name="fw_install_notif_downloading_all">Alle Spieldaten für %1$s werden heruntergeladen</string>
     <string name="fw_install_notif_installing">%1$s wird installiert</string>
     <string name="fw_install_notif_preparing">Download wird vorbereitet…</string>
+    <string name="fw_preset_section">Spiel-Voreinstellung</string>
+    <string name="fw_preset_dialog_title">Grafik-Voreinstellung im Spiel</string>
+    <string name="fw_preset_dialog_message">Wähle eine Grafik-Startvoreinstellung für dieses Gerät. Du kannst alle Einstellungen später im Spiel ändern oder unter Einstellungen → Grafik erneut anwenden.</string>
+    <string name="fw_preset_settings_subtitle">Wendet Minimum, Niedrig oder Mittel auf WoWs Config.wtf an, ohne die Auflösung zu ändern.</string>
+    <string name="fw_preset_minimum">Minimum</string>
+    <string name="fw_preset_minimum_desc">75 % Renderskalierung, niedrigste Texturen und Sichtweite, Effekte aus. Ideal für 4–8 GB RAM oder experimentelle GPUs.</string>
+    <string name="fw_preset_low">Niedrig</string>
+    <string name="fw_preset_low_desc">100 % Renderskalierung, normale Sichtweite, Schatten aus. Standard-Balance für Adreno-Geräte mit 12 GB+ RAM.</string>
+    <string name="fw_preset_medium">Mittel</string>
+    <string name="fw_preset_medium_desc">100 % Renderskalierung, größere Sichtweite und leichte Schatten. Für High-End-Snapdragon-Geräte mit 12 GB+ RAM.</string>
+    <string name="fw_preset_recommended">Empfohlen</string>
+    <string name="fw_preset_apply">Anwenden</string>
+    <string name="fw_preset_apply_and_play">Anwenden &amp; Spielen</string>
+    <string name="fw_preset_skip">Überspringen</string>
+    <string name="fw_preset_applied">Voreinstellung angewendet. Sie gilt ab dem nächsten Start.</string>
 </resources>

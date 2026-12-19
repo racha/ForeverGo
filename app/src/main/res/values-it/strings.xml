@@ -957,4 +957,19 @@
     <string name="fw_install_notif_downloading_all">Download di tutti i dati di gioco di %1$s</string>
     <string name="fw_install_notif_installing">Installazione di %1$s</string>
     <string name="fw_install_notif_preparing">Preparazione del download…</string>
+    <string name="fw_preset_section">Preimpostazione di gioco</string>
+    <string name="fw_preset_dialog_title">Preimpostazione grafica del gioco</string>
+    <string name="fw_preset_dialog_message">Scegli una preimpostazione grafica iniziale per questo dispositivo. Potrai modificare tutto nel gioco o riapplicarla da Impostazioni → Grafica.</string>
+    <string name="fw_preset_settings_subtitle">Applica una preimpostazione Minimo, Basso o Medio al file Config.wtf di WoW senza cambiare la risoluzione.</string>
+    <string name="fw_preset_minimum">Minimo</string>
+    <string name="fw_preset_minimum_desc">Scala di rendering al 75%, texture e distanza visiva al minimo, effetti disattivati. Ideale per 4–8 GB di RAM o GPU sperimentali.</string>
+    <string name="fw_preset_low">Basso</string>
+    <string name="fw_preset_low_desc">Scala al 100%, distanza visiva standard, ombre disattivate. Equilibrio predefinito per dispositivi Adreno da 12 GB+.</string>
+    <string name="fw_preset_medium">Medio</string>
+    <string name="fw_preset_medium_desc">Scala al 100%, maggiore distanza visiva e ombre leggere. Per dispositivi Snapdragon di fascia alta con 12 GB+ di RAM.</string>
+    <string name="fw_preset_recommended">Consigliato</string>
+    <string name="fw_preset_apply">Applica</string>
+    <string name="fw_preset_apply_and_play">Applica e gioca</string>
+    <string name="fw_preset_skip">Salta</string>
+    <string name="fw_preset_applied">Preimpostazione applicata. Avrà effetto al prossimo avvio.</string>
 </resources>

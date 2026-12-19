@@ -957,4 +957,19 @@
     <string name="fw_install_notif_downloading_all">%1$s 게임 데이터 전체 다운로드 중</string>
     <string name="fw_install_notif_installing">%1$s 설치 중</string>
     <string name="fw_install_notif_preparing">다운로드 준비 중…</string>
+    <string name="fw_preset_section">게임 프리셋</string>
+    <string name="fw_preset_dialog_title">게임 그래픽 프리셋</string>
+    <string name="fw_preset_dialog_message">이 기기에 맞는 초기 그래픽 프리셋을 선택하세요. 나중에 게임 내에서 자유롭게 변경하거나 설정 → 그래픽에서 다시 적용할 수 있습니다.</string>
+    <string name="fw_preset_settings_subtitle">해상도를 변경하지 않고 WoW의 Config.wtf에 최소, 낮음 또는 보통 프리셋을 적용합니다.</string>
+    <string name="fw_preset_minimum">최소</string>
+    <string name="fw_preset_minimum_desc">렌더링 크기 75%, 최저 텍스처 및 가시거리, 효과 끔. 4~8 GB RAM 또는 실험적 GPU에 적합합니다.</string>
+    <string name="fw_preset_low">낮음</string>
+    <string name="fw_preset_low_desc">렌더링 크기 100%, 표준 가시거리, 그림자 끔. 12 GB+ Adreno 기기의 기본 휴대용 균형 설정입니다.</string>
+    <string name="fw_preset_medium">보통</string>
+    <string name="fw_preset_medium_desc">렌더링 크기 100%, 더 넓은 가시거리와 가벼운 그림자. 12 GB+ RAM의 고사양 Snapdragon 기기용입니다.</string>
+    <string name="fw_preset_recommended">추천</string>
+    <string name="fw_preset_apply">적용</string>
+    <string name="fw_preset_apply_and_play">적용 후 플레이</string>
+    <string name="fw_preset_skip">건너뛰기</string>
+    <string name="fw_preset_applied">프리셋이 적용되었습니다. 다음 실행부터 반영됩니다.</string>
 </resources>
