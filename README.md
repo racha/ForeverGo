@@ -48,6 +48,7 @@ Share feature suggestions and device compatibility reports there, too. For confi
 | | |
 | :--- | :--- |
 | **Chip** | Snapdragon with an Adreno 7xx or 8xx GPU. Other GPUs, such as [Arm Mali](MALI.md), Samsung Xclipse and PowerVR, are experimental and may not run the game |
+| **Memory** | 8 GB RAM or more recommended (12 GB+ for smooth multitasking). Devices with 4–6 GB RAM may be closed by Android when loading into the world |
 | **Android** | Android 10 or newer, 64-bit |
 | **Storage** | About 80 GB free for the game, plus about 4 GB for the app |
 | **Account** | A Battle.net account with WoW Forever |

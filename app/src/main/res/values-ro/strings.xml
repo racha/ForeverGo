@@ -956,4 +956,7 @@
     <string name="fw_install_notif_downloading_all">Se descarcă toate datele de joc pentru %1$s</string>
     <string name="fw_install_notif_installing">Se instalează %1$s</string>
     <string name="fw_install_notif_preparing">Se pregătește descărcarea…</string>
+    <string name="fw_low_ram_warning_title">Memorie insuficientă</string>
+    <string name="fw_low_ram_warning_message">Acest dispozitiv are %1$s GB de RAM utilizabil, sub cei 8 GB recomandați pentru WoW Forever. Android poate închide jocul la încărcarea lumii. Închiderea aplicațiilor din fundal și setarea Memoriei la 1024 MB în Setări → Grafică → Avansat pot ajuta.</string>
+    <string name="fw_dont_show_again">Nu mai afișa</string>
 </resources>

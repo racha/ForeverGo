@@ -906,4 +906,7 @@
     <string name="fw_install_notif_downloading_all">Henter alle %1$s-spildata</string>
     <string name="fw_install_notif_installing">Installerer %1$s</string>
     <string name="fw_install_notif_preparing">Forbereder hentning…</string>
+    <string name="fw_low_ram_warning_title">Lav hukommelse</string>
+    <string name="fw_low_ram_warning_message">Denne enhed har %1$s GB brugbar RAM, under de 8 GB der anbefales til WoW Forever. Android kan lukke spillet ved indlæsning af verdenen. Det kan hjælpe at lukke baggrundsapps og sætte Hukommelse til 1024 MB under Indstillinger → Grafik → Avanceret.</string>
+    <string name="fw_dont_show_again">Vis ikke igen</string>
 </resources>

@@ -961,4 +961,7 @@
     <string name="fw_install_notif_downloading_all">正在下載全部 %1$s 遊戲資料</string>
     <string name="fw_install_notif_installing">正在安裝 %1$s</string>
     <string name="fw_install_notif_preparing">正在準備下載…</string>
+    <string name="fw_low_ram_warning_title">記憶體不足</string>
+    <string name="fw_low_ram_warning_message">此裝置可用記憶體為 %1$s GB，低於 WoW Forever 建議的 8 GB。載入遊戲世界時系統可能會關閉遊戲。關閉背景應用程式並在 設定 → 圖形 → 進階 中將記憶體設為 1024 MB 可能會有幫助。</string>
+    <string name="fw_dont_show_again">不再顯示</string>
 </resources>

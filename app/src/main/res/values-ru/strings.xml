@@ -829,4 +829,7 @@
     <string name="fw_install_notif_downloading_all">Загрузка всех данных игры %1$s</string>
     <string name="fw_install_notif_installing">Установка %1$s</string>
     <string name="fw_install_notif_preparing">Подготовка к загрузке…</string>
+    <string name="fw_low_ram_warning_title">Недостаточно памяти</string>
+    <string name="fw_low_ram_warning_message">На устройстве доступно %1$s ГБ ОЗУ — меньше рекомендуемых 8 ГБ для WoW Forever. Android может закрыть игру при загрузке мира. Может помочь закрытие фоновых приложений и выбор 1024 МБ в Настройки → Графика → Дополнительно → Память.</string>
+    <string name="fw_dont_show_again">Больше не показывать</string>
 </resources>

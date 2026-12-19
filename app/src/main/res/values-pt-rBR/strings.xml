@@ -906,4 +906,7 @@
     <string name="fw_install_notif_downloading_all">Baixando todos os dados de jogo de %1$s</string>
     <string name="fw_install_notif_installing">Instalando %1$s</string>
     <string name="fw_install_notif_preparing">Preparando download…</string>
+    <string name="fw_low_ram_warning_title">Pouca memória</string>
+    <string name="fw_low_ram_warning_message">Este aparelho tem %1$s GB de RAM utilizável, abaixo dos 8 GB recomendados para WoW Forever. O Android pode fechar o jogo ao carregar o mundo. Fechar apps em segundo plano e definir Memória como 1024 MB em Configurações → Gráficos → Avançado pode ajudar.</string>
+    <string name="fw_dont_show_again">Não mostrar novamente</string>
 </resources>

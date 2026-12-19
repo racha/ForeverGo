@@ -65,6 +65,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import app.gamenative.wow.product.DeviceClock
+import app.gamenative.wow.product.DeviceMemory
 
 /**
  * Launch, game-update and app-update state for the active install. The logic is moved from upstream's
@@ -126,6 +127,9 @@ class LauncherController(
 
     /** Ask before trying an unsupported GPU or an older Android version on Mali. */
     var unsupportedDeviceWarning by mutableStateOf(false)
+
+    /** Set when Play is pressed on a low-RAM (< 8 GB) device unless dismissed: usable RAM in GB (e.g. "3.3"). */
+    var lowRamWarningGb by mutableStateOf<String?>(null)
 
     /** Set when Play is pressed on a device on for so long that the game's clock stops: how many days it's been on. */
     var restartWarningDays by mutableStateOf<Long?>(null)
@@ -309,7 +313,15 @@ class LauncherController(
         scope.launch { fetchAppUpdate() }
     }
 
-    fun launchGame(confirmedUnsupported: Boolean = false, confirmedRestart: Boolean = false) {
+    fun dismissLowRamWarning() {
+        DeviceMemory.dismissWarning(context)
+    }
+
+    fun launchGame(
+        confirmedUnsupported: Boolean = false,
+        confirmedLowRam: Boolean = false,
+        confirmedRestart: Boolean = false,
+    ) {
         val product = files.product
         if (isLaunching || product == null) return
         if (GameTransferController.isRunning) return onPreparation(null, -1f)
@@ -317,6 +329,14 @@ class LauncherController(
             onPreparation(null, -1f)
             unsupportedDeviceWarning = true
             return
+        }
+        if (!confirmedLowRam && !DeviceMemory.warningDismissed(context)) {
+            val totalMemBytes = DeviceMemory.totalBytes(context)
+            if (DeviceMemory.isLowRam(totalMemBytes)) {
+                onPreparation(null, -1f)
+                lowRamWarningGb = DeviceMemory.displayGb(totalMemBytes)
+                return
+            }
         }
         if (!confirmedRestart && DeviceClock.needsRestart(SystemClock.elapsedRealtime())) {
             onPreparation(null, -1f)

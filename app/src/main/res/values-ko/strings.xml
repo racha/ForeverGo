@@ -957,4 +957,7 @@
     <string name="fw_install_notif_downloading_all">%1$s 게임 데이터 전체 다운로드 중</string>
     <string name="fw_install_notif_installing">%1$s 설치 중</string>
     <string name="fw_install_notif_preparing">다운로드 준비 중…</string>
+    <string name="fw_low_ram_warning_title">메모리 부족</string>
+    <string name="fw_low_ram_warning_message">이 기기의 사용 가능한 RAM은 %1$s GB로, WoW Forever 권장 사양인 8 GB 미만입니다. 월드 로딩 시 Android가 게임을 종료할 수 있습니다. 백그라운드 앱을 닫고 설정 → 그래픽 → 고급에서 메모리를 1024 MB로 설정하면 도움이 될 수 있습니다.</string>
+    <string name="fw_dont_show_again">다시 표시하지 않기</string>
 </resources>

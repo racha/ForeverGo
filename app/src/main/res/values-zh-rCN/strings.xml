@@ -981,4 +981,7 @@
     <string name="fw_install_notif_downloading_all">正在下载全部 %1$s 游戏数据</string>
     <string name="fw_install_notif_installing">正在安装 %1$s</string>
     <string name="fw_install_notif_preparing">正在准备下载…</string>
+    <string name="fw_low_ram_warning_title">内存不足</string>
+    <string name="fw_low_ram_warning_message">此设备可用内存为 %1$s GB，低于 WoW Forever 建议的 8 GB。进入游戏世界时系统可能会关闭游戏。关闭后台应用并在 设置 → 图形 → 高级 中将内存设为 1024 MB 可能会有所帮助。</string>
+    <string name="fw_dont_show_again">不再显示</string>
 </resources>

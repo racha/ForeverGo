@@ -4,6 +4,8 @@ import androidx.compose.ui.res.stringResource
 import app.gamenative.R
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.Row
@@ -12,12 +14,15 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.Alignment
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.Extension
@@ -54,6 +59,7 @@ import app.gamenative.wow.ui.components.FwDialog
 import app.gamenative.wow.ui.components.FwProgress
 import app.gamenative.wow.ui.components.FwRail
 import app.gamenative.wow.ui.components.FwRailItem
+import app.gamenative.wow.ui.components.FwSwitch
 import app.gamenative.wow.ui.components.Links
 import androidx.compose.material3.Text
 import app.gamenative.wow.ui.theme.Fw
@@ -339,11 +345,37 @@ fun ForeverGoApp(
                 confirm = stringResource(R.string.fw_play_anyway),
                 onConfirm = {
                     launcher.restartWarningDays = null
-                    launcher.launchGame(confirmedUnsupported = true, confirmedRestart = true)
+                    launcher.launchGame(confirmedUnsupported = true, confirmedLowRam = true, confirmedRestart = true)
                 },
                 onDismiss = { launcher.restartWarningDays = null },
                 dismiss = stringResource(R.string.fw_not_now),
             )
+        }
+        launcher.lowRamWarningGb?.let { ramGb ->
+            var dontShowAgain by remember(ramGb) { mutableStateOf(false) }
+            FwDialog(
+                title = stringResource(R.string.fw_low_ram_warning_title),
+                message = stringResource(R.string.fw_low_ram_warning_message, ramGb),
+                confirm = stringResource(R.string.fw_try_anyway),
+                onConfirm = {
+                    if (dontShowAgain) launcher.dismissLowRamWarning()
+                    launcher.lowRamWarningGb = null
+                    launcher.launchGame(confirmedUnsupported = true, confirmedLowRam = true)
+                },
+                onDismiss = { launcher.lowRamWarningGb = null },
+            ) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable { dontShowAgain = !dontShowAgain }
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(R.string.fw_dont_show_again), style = Fw.Text, modifier = Modifier.weight(1f))
+                    FwSwitch(checked = dontShowAgain, onCheckedChange = { dontShowAgain = it })
+                }
+            }
         }
         if (launcher.unsupportedDeviceWarning) {
             FwDialog(
