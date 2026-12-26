@@ -548,7 +548,7 @@ internal fun graphicsEnvironment(
         if (!gpu.isMali) append(" MESA_VK_WSI_PRESENT_MODE=mailbox")
         // Proprietary/System Mali drivers lack implicit cross-process sync on AHB swapchain buffers,
         // so VulkanRenderer can sample an AHB before Mali finishes rendering it (1–2 frame rollbacks).
-        if (gpu.isMali && kind == DriverKind.OTHER) append(" MESA_VK_WSI_DEBUG=forcesync")
+        if ((gpu.isMali && kind == DriverKind.OTHER) || options[GraphicsOption.SYNC] == "on") append(" MESA_VK_WSI_DEBUG=forcesync")
         // GameNative's wrapper then shows DXVK Imagination's driver ID, which turns on its tiler path. Standard was never run with it.
         if (gpu.isPowerVr && resolveDxvk(gpu, options[GraphicsOption.DXVK], kind) == DXVK_PATCHED) append(" WRAPPER_DXVK_IMAGINATION_TILER=1")
         // Proprietary/System Vulkan drivers don't use Mesa's disk shader cache under Wine; persist DXVK's VkPipelineCache instead.

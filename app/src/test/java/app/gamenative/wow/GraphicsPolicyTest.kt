@@ -439,6 +439,15 @@ class GraphicsPolicyTest {
         assertFalse(plan(powerVr).env.contains("MESA_VK_WSI_DEBUG"))
     }
 
+    @Test fun adrenoWaitsForFinishedFramesOnlyWhenTurnedOn() {
+        val on = mapOf(GraphicsOption.SYNC to "on")
+        listOf(null, GraphicsDrivers.SYSTEM).forEach { driver ->
+            assertFalse(plan(GpuProfile.ADRENO_740, driver).env.contains("MESA_VK_WSI_DEBUG"))
+            assertEquals("forcesync", plan(GpuProfile.ADRENO_740, driver, on).env("MESA_VK_WSI_DEBUG"))
+        }
+        assertFalse(plan(powerVr, saved = on).env.contains("MESA_VK_WSI_DEBUG"))
+    }
+
     @Test fun memoryCapReachesDxvkOnlyWithPatched() {
         val patched = GraphicsOption.DXVK to "patched"
         val standard = GraphicsOption.DXVK to "standard"

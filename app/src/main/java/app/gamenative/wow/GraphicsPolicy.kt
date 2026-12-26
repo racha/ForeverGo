@@ -92,6 +92,7 @@ internal enum class GraphicsOption(val key: String, vararg values: String) {
     MEMORY("memory", "1024", "1536", "2048", "3072", "4096"),
     SHADER_CACHE("shader_cache", "off"),
     SHADER_HUD("shader_hud", "on"),
+    SYNC("sync", "on"),
     DXVK("dxvk", "standard", "patched");
 
     val overrides: List<String> = values.toList()
@@ -120,6 +121,8 @@ internal fun supportedOverrides(
             GraphicsOption.MEMORY -> gpu.maxDeviceMemory == 0 || value.toInt() < gpu.maxDeviceMemory
             // Mesa's own cache, or DXVK's for the other drivers.
             GraphicsOption.SHADER_CACHE, GraphicsOption.SHADER_HUD -> true
+            // Mali's own driver always waits.
+            GraphicsOption.SYNC -> gpu.isAdreno
             // The patched build has only run on PowerVR.
             GraphicsOption.DXVK -> gpu.isPowerVr
         }

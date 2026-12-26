@@ -31,6 +31,8 @@
     <string name="fw_tuning_shader_cache_detail">Keeps compiled shaders between launches. Turn it off only to rule out a damaged cache. Expect more stutter.</string>
     <string name="fw_tuning_shader_hud">Show shader compilation</string>
     <string name="fw_tuning_shader_hud_detail">DXVK shows a note in the game while it compiles shaders.</string>
+    <string name="fw_tuning_sync" translatable="false">Wait for finished frames (test)</string>
+    <string name="fw_tuning_sync_detail" translatable="false">Shows a frame only after the GPU has finished drawing it. Turn it on to test black flashes. The game may run slower.</string>
     <string name="fw_tuning_dxvk_choice">DXVK</string>
     <string name="fw_tuning_dxvk_choice_detail">The patched version fixes a black screen on Pixel 10 and 11, and Automatic already uses it. DXVK turns the game\'s graphics into something your phone understands.</string>
     <string name="fw_tuning_dxvk_patched">Patched for Pixel</string>

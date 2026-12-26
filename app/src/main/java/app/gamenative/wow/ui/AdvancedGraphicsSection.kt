@@ -117,6 +117,7 @@ private val GraphicsOption.icon: ImageVector
         GraphicsOption.TEXTURE_CACHE, GraphicsOption.SHADER_CACHE -> FwIcons.Storage
         GraphicsOption.MEMORY -> FwIcons.Chip
         GraphicsOption.SHADER_HUD -> FwIcons.Stats
+        GraphicsOption.SYNC -> FwIcons.FrameGen
         GraphicsOption.DXVK -> FwIcons.Addons
     }
 
@@ -130,6 +131,7 @@ private val GraphicsOption.title: Int
         GraphicsOption.MEMORY -> R.string.fw_tuning_memory
         GraphicsOption.SHADER_CACHE -> R.string.fw_tuning_shader_cache
         GraphicsOption.SHADER_HUD -> R.string.fw_tuning_shader_hud
+        GraphicsOption.SYNC -> R.string.fw_tuning_sync
         GraphicsOption.DXVK -> R.string.fw_tuning_dxvk_choice
     }
 
@@ -143,12 +145,13 @@ private val GraphicsOption.detail: Int
         GraphicsOption.MEMORY -> R.string.fw_tuning_memory_detail
         GraphicsOption.SHADER_CACHE -> R.string.fw_tuning_shader_cache_detail
         GraphicsOption.SHADER_HUD -> R.string.fw_tuning_shader_hud_detail
+        GraphicsOption.SYNC -> R.string.fw_tuning_sync_detail
         GraphicsOption.DXVK -> R.string.fw_tuning_dxvk_choice_detail
     }
 
 @StringRes
 private fun valueLabel(option: GraphicsOption, value: String?): Int = when (value) {
-    null -> if (option == GraphicsOption.SHADER_HUD) R.string.fw_off else R.string.fw_wrapper_automatic
+    null -> if (option == GraphicsOption.SHADER_HUD || option == GraphicsOption.SYNC) R.string.fw_off else R.string.fw_wrapper_automatic
     "on" -> R.string.fw_on
     "sysmem" -> R.string.fw_tuning_sysmem
     "gmem" -> R.string.fw_tuning_gmem
