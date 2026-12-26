@@ -119,6 +119,7 @@ public class VulkanRenderer implements WindowManager.OnWindowModificationListene
         short width, short height, short stride, int x, int y);
     private native void nativeUpdateWindowContentAHB(long handle, long id, long ahbPtr,
         short width, short height, int x, int y);
+    private native void nativeSetScreenSize(long handle, int width, int height);
     private native void nativeSetTransform(long handle, float ox, float oy, float sx, float sy);
     private native void nativeSetPointerPos(long handle, short x, short y);
     private native void nativeSetCursorVisible(long handle, boolean visible);
@@ -598,7 +599,31 @@ public class VulkanRenderer implements WindowManager.OnWindowModificationListene
 
     @Override
     public void onDestroyWindow(Window window) {
-        final long id = did(window.getContent());
+        removeSurface(window.getContent());
+    }
+
+    /** Without this every new size of the game keeps 4 or 5 images for good, and after about 30 no new one fits. */
+    @Override
+    public void onReplaceWindowContent(Window window, Drawable oldContent) {
+        removeSurface(oldContent);
+    }
+
+    @Override
+    public void onScreenResized(int width, int height) {
+        xServerView.queueEvent(() -> {
+            viewTransformation.update(surfaceWidth, surfaceHeight, width, height);
+            synchronized (lock) {
+                if (nativeHandle != 0) {
+                    nativeSetScreenSize(nativeHandle, width, height);
+                    updateTransform();
+                }
+            }
+            queueSceneUpdate();
+        });
+    }
+
+    private void removeSurface(Drawable content) {
+        final long id = did(content);
         xServerView.queueEvent(() -> {
             synchronized (lock) { if (nativeHandle != 0) nativeRemoveWindow(nativeHandle, id); }
             queueSceneUpdate();
@@ -611,11 +636,7 @@ public class VulkanRenderer implements WindowManager.OnWindowModificationListene
 
     @Override
     public void onUnmapWindow(Window window) {
-        final long id = did(window.getContent());
-        xServerView.queueEvent(() -> {
-            synchronized (lock) { if (nativeHandle != 0) nativeRemoveWindow(nativeHandle, id); }
-            queueSceneUpdate();
-        });
+        removeSurface(window.getContent());
     }
 
     @Override public void onChangeWindowZOrder(Window window) {

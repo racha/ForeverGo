@@ -180,6 +180,7 @@ public:
     uint64_t getSourceFrameCount() const;
 
     void onSurfaceResized(int width, int height);
+    void setScreenSize(int w, int h);
     void setTransform(float ox, float oy, float sx, float sy);
     void updatePointerPosition(short x, short y);
     void updateWindowContent(int64_t id, void* pixels, short w, short h, short stride, int x, int y);
@@ -489,6 +490,7 @@ private:
     bool  importAHBToWinTex(WinTex& wt, AHardwareBuffer* ahb);
     void  cleanupAllAHBCache();
     void  flushDeleteQueue();
+    void  dropImage(AHardwareBuffer* ahb);
     void  destroyWinTex(WinTex& wt);
     void  ensureCursorTex(short w, short h);
     void  cleanupCursorTex();
