@@ -353,6 +353,13 @@ private:
     VkSwapchainKHR   swapchain   = VK_NULL_HANDLE;
     VkFormat         swapchainFmt;
     VkExtent2D       swapchainExt;
+    VkExtent2D       swapchainFullExt{0, 0};
+    VkExtent2D       lastSurfaceCapsMin{0, 0};
+    VkExtent2D       lastSurfaceCapsMax{0, 0};
+    FramegenView     swapchainView{};
+    bool             swapchainReduced = false;
+    bool             reducedSwapchainDisabled = false;
+    uint32_t         reducedOutOfDateStreak = 0;
 
     std::vector<VkImage>       swapchainImages;
     std::vector<VkImageView>   swapchainViews;
@@ -373,10 +380,12 @@ private:
     void destroyXrTargetResources();
 
     VkRenderPass          renderPass  = VK_NULL_HANDLE;
+    VkRenderPass          renderPassNoClear = VK_NULL_HANDLE;
     VkDescriptorSetLayout dsLayout    = VK_NULL_HANDLE;
     VkPipelineLayout      pipeLayout  = VK_NULL_HANDLE;
 
     VkPipeline            pipeline    = VK_NULL_HANDLE;
+    VkPipeline            passthroughPipeline = VK_NULL_HANDLE;
 
     VkCommandPool                cmdPool = VK_NULL_HANDLE;
     std::vector<VkCommandBuffer> cmdBufs;
@@ -457,6 +466,7 @@ private:
     VkDescriptorPool winTexPool = VK_NULL_HANDLE;
 
     std::atomic<bool> needsRender{false};
+    std::atomic<bool> configDirty{false};
     std::thread       renderThread;
     std::atomic<bool> isRunning{false};
     std::atomic<bool> fbResized{false};
@@ -474,6 +484,10 @@ private:
     void createRenderPass();
     void createDSLayout();
     void createPipeline(bool blend, VkPipeline& out);
+    void createPipelineWithFrag(bool blend, const uint32_t* fragCode, size_t fragSize, VkPipeline& out);
+    bool reducedSwapchainAllowed() const;
+    bool extentFitsSurfaceCaps(VkExtent2D ext) const;
+    FramegenView planSwapchainView(VkExtent2D fullExt);
     void createFramebuffers();
     void createCmdPool();
     void createSampler();

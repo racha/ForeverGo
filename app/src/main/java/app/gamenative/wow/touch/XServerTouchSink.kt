@@ -110,11 +110,33 @@ class XServerTouchSink(private val xServer: XServer, private val touchpadView: T
             return
         }
         if (x == 0f && y == 0f) stickDropLogged = false
+        // Quantize to 1/128 steps (~257 positions per axis, finer than stick pixel radius) so sub-pixel thumb tremor
+        // doesn't flood evshim -> winedevice -> wineserver with 120-240 Hz HID reports while holding a steady direction.
+        val qx = quantizeStick(x)
+        val qy = quantizeStick(y)
+        val returningToZero = qx == 0f && qy == 0f
+        val firstPush = lastStickX == 0f && lastStickY == 0f && !returningToZero
+        val atEdge = abs(qx) >= 1f || abs(qy) >= 1f
+        if (!returningToZero && !firstPush && !atEdge &&
+            abs(qx - lastStickX) < STICK_HYSTERESIS && abs(qy - lastStickY) < STICK_HYSTERESIS) {
+            return
+        }
         // GamepadState follows Android's axes, where down is positive.
-        if (!pad.updateThumbstick(false, x, -y)) return
+        if (!pad.updateThumbstick(false, qx, -qy)) return
+        lastStickX = qx
+        lastStickY = qy
         xServer.winHandler?.sendTouchStickState(pad)
     }
 
+    private fun quantizeStick(v: Float): Float = when {
+        v == 0f -> 0f
+        v >= 1f -> 1f
+        v <= -1f -> -1f
+        else -> kotlin.math.round(v * STICK_STEPS) / STICK_STEPS
+    }
+
+    private var lastStickX = 0f
+    private var lastStickY = 0f
     private var stickDropLogged = false
 
     override fun replugPad(reason: String) = xServer.winHandler?.replugTouchPad(reason) == true
@@ -172,7 +194,7 @@ class XServerTouchSink(private val xServer: XServer, private val touchpadView: T
         val (ix, iy) = fx.toInt() to fy.toInt()
         restX = fx - ix
         restY = fy - iy
-        xServer.injectPointerMoveDelta(ix, iy)
+        if (ix != 0 || iy != 0) xServer.injectPointerMoveDelta(ix, iy)
     }
 
     override fun button(button: MouseButton, down: Boolean) {
@@ -234,5 +256,9 @@ class XServerTouchSink(private val xServer: XServer, private val touchpadView: T
         if (hadLatch) onLatchChanged?.invoke()
     }
 
-    private companion object { const val CLICK_MS = 40L }
+    private companion object {
+        const val CLICK_MS = 40L
+        const val STICK_STEPS = 128f
+        const val STICK_HYSTERESIS = 1.5f / STICK_STEPS
+    }
 }
